@@ -1,0 +1,3573 @@
+[
+  {
+    "id": "school_1",
+    "location": "school",
+    "title": "放課後の合唱",
+    "story": true,
+    "art": "school",
+    "requires": {
+      "notFlags": "school_1"
+    },
+    "text": "閉校したはずの校舎の三階から、合唱が聞こえる。\n音楽室の扉には、内側から板が打ちつけてあった。",
+    "choices": [
+      {
+        "label": "扉の隙間からのぞく",
+        "check": {
+          "stat": "dex",
+          "diff": 8
+        },
+        "success": {
+          "text": "中にはだれもいない。黒板にチョークで「卒業式の練習　あと一人」。",
+          "effects": {
+            "flag": "school_1",
+            "exp": 4,
+            "san": -2
+          }
+        },
+        "failure": {
+          "text": "のぞいた瞬間、隙間の向こうにも目があった。",
+          "effects": {
+            "flag": "school_1",
+            "san": -5
+          }
+        }
+      },
+      {
+        "label": "歌詞を聞き取る",
+        "check": {
+          "stat": "int",
+          "diff": 8
+        },
+        "success": {
+          "text": "古い校歌だ。けれど最後の一節だけ違う。「みなそこに　ねむる　ともがらよ」",
+          "effects": {
+            "flag": "school_1",
+            "exp": 5
+          }
+        },
+        "failure": {
+          "text": "気づけば日が傾いていた。歌に時間を吸い取られたようだ。",
+          "effects": {
+            "flag": "school_1",
+            "san": -3
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "school_2",
+    "location": "school",
+    "title": "名簿にない生徒",
+    "story": true,
+    "art": "letter",
+    "requires": {
+      "flags": "school_1",
+      "notFlags": "school_2",
+      "minDay": 2
+    },
+    "text": "職員室の引き出しに、古い卒業生名簿があった。\n一人分だけ、名前が黒く塗りつぶされている。\n背後で、椅子を引く音がした。",
+    "choices": [
+      {
+        "label": "塗りつぶしを爪で削る",
+        "check": {
+          "stat": "dex",
+          "diff": 9
+        },
+        "success": {
+          "text": "削ると出てきたのは――あなた自身の名前だった。\nこの学校に通った覚えはない。",
+          "effects": {
+            "flag": "school_2",
+            "item": "roster",
+            "san": -4,
+            "exp": 6
+          }
+        },
+        "failure": {
+          "text": "爪が割れた。それでも名前は出てこない。",
+          "effects": {
+            "flag": "school_2",
+            "item": "roster",
+            "hp": -4
+          }
+        }
+      },
+      {
+        "label": "名簿をつかんで振り返る",
+        "result": {
+          "text": "そこには、ずぶ濡れの制服の子どもが立っていた。",
+          "effects": {
+            "flag": "school_2",
+            "item": "roster",
+            "battle": "wet_child"
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "school_3",
+    "location": "school",
+    "title": "音楽室の鏡",
+    "story": true,
+    "art": "mirror",
+    "scare": true,
+    "requires": {
+      "flags": "school_2",
+      "items": "roster",
+      "notFlags": "school_done",
+      "minDay": 6
+    },
+    "text": "名簿を抱えて音楽室へ。打ちつけられていた板は外れていた。\n壁一面の鏡に、黒い合唱隊が映っている。部屋にはあなたしかいないのに。",
+    "choices": [
+      {
+        "label": "名簿の名前を読み上げる",
+        "check": {
+          "stat": "int",
+          "diff": 11
+        },
+        "success": {
+          "text": "名前を呼ぶたび、影がひとつずつ消えていく。\n最後に残った大きな影が、歌いながら迫ってきた！",
+          "effects": {
+            "exp": 5,
+            "battle": "choir_shadow",
+            "next": "school_3b"
+          }
+        },
+        "failure": {
+          "text": "声が震えて読み上げられない。影がいっせいに振り向いた！",
+          "effects": {
+            "san": -6,
+            "battle": "choir_shadow",
+            "next": "school_3b"
+          }
+        }
+      },
+      {
+        "label": "鏡を叩き割る",
+        "check": {
+          "stat": "str",
+          "diff": 10
+        },
+        "success": {
+          "text": "鏡が砕け、影が部屋に溢れ出す！",
+          "effects": {
+            "hp": -2,
+            "battle": "choir_shadow",
+            "next": "school_3b"
+          }
+        },
+        "failure": {
+          "text": "鏡は割れず、拳が血まみれになった。影が笑う！",
+          "effects": {
+            "hp": -6,
+            "battle": "choir_shadow",
+            "next": "school_3b"
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "school_3b",
+    "location": "school",
+    "title": "最後の一人",
+    "hidden": true,
+    "art": "school",
+    "text": "歌声が止んだ。\nピアノの上に、白く光る印が残されていた。名簿の塗りつぶしは消え、ただの空欄になっている。",
+    "choices": [
+      {
+        "label": "印を手に取る",
+        "result": {
+          "text": "冷たい光が手のひらにしみこむ。胸の奥のざわめきが、少しだけ静まった。",
+          "effects": {
+            "seal": 1,
+            "flag": "school_done",
+            "exp": 10,
+            "maxsan": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hospital_1",
+    "location": "hospital",
+    "title": "閉鎖病棟のカルテ",
+    "story": true,
+    "requires": {
+      "notFlags": "hospital_1"
+    },
+    "text": "受付の奥、「閉鎖」と書かれた病棟の床に、カルテが散らばっている。\nどれも同じ日付だった。",
+    "choices": [
+      {
+        "label": "カルテを読む",
+        "check": {
+          "stat": "int",
+          "diff": 8
+        },
+        "success": {
+          "text": "六十年前の日付。症状の欄には、どれも「目が増える」とだけ。",
+          "effects": {
+            "flag": "hospital_1",
+            "item": "karte",
+            "exp": 5
+          }
+        },
+        "failure": {
+          "text": "読んでいるうちに、自分の手の甲にまばたきするものが見えた。……錯覚だ。たぶん。",
+          "effects": {
+            "flag": "hospital_1",
+            "item": "karte",
+            "san": -5
+          }
+        }
+      },
+      {
+        "label": "拾い集めて持ち帰る",
+        "result": {
+          "text": "紙は湿っていて、魚の匂いがした。",
+          "effects": {
+            "flag": "hospital_1",
+            "item": "karte",
+            "san": -2
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "hospital_2",
+    "location": "hospital",
+    "title": "夜勤の看護師",
+    "story": true,
+    "requires": {
+      "flags": "hospital_1",
+      "notFlags": "hospital_2",
+      "minDay": 3
+    },
+    "text": "ナースステーションに、古い制服の看護師が座っていた。\n「地下の霊安室に、まだお一人残っていらっしゃるの」\n胸の名札の日付は、昭和のものだった。",
+    "choices": [
+      {
+        "label": "詳しく話を聞く",
+        "check": {
+          "stat": "luk",
+          "diff": 8
+        },
+        "success": {
+          "text": "看護師は霊安室への近道を教えてくれた。「どうか、眠らせてあげて」",
+          "effects": {
+            "flag": "hospital_2",
+            "exp": 5
+          }
+        },
+        "failure": {
+          "text": "話の途中で、看護師の首がゆっくり後ろへ回った。",
+          "effects": {
+            "flag": "hospital_2",
+            "san": -6
+          }
+        }
+      },
+      {
+        "label": "名札のことを尋ねる",
+        "result": {
+          "text": "看護師はさびしそうに笑い、ふっと消えた。机の上に、地下の見取り図が残っていた。",
+          "effects": {
+            "flag": "hospital_2",
+            "san": -3,
+            "exp": 4
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "hospital_3",
+    "location": "hospital",
+    "title": "地下の霊安室",
+    "story": true,
+    "scare": true,
+    "requires": {
+      "flags": "hospital_2",
+      "notFlags": "hospital_done",
+      "minDay": 8
+    },
+    "text": "地下への階段は、吐く息が白くなるほど冷たい。\n並んだストレッチャーのひとつだけ、白い布が上下している。",
+    "choices": [
+      {
+        "label": "布をめくる",
+        "result": {
+          "text": "布の下から、縫い目だらけの腕が伸びてきた！",
+          "effects": {
+            "san": -3,
+            "battle": "ward_patient",
+            "next": "hospital_3b"
+          }
+        }
+      },
+      {
+        "label": "線香を手向けてから向き合う",
+        "requires": {
+          "items": "incense"
+        },
+        "result": {
+          "text": "煙がゆらめき、気持ちが落ち着く。それでも布の主は起き上がった。",
+          "effects": {
+            "remove": "incense",
+            "san": 5,
+            "battle": "ward_patient",
+            "next": "hospital_3b"
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "hospital_3b",
+    "location": "hospital",
+    "title": "眠りについた者",
+    "hidden": true,
+    "text": "布の下には、古い手術着だけが残った。\nポケットの中で、白い印が光っている。",
+    "choices": [
+      {
+        "label": "印を手に取る",
+        "result": {
+          "text": "手術着から、かすかに「ありがとう」と声がした。",
+          "effects": {
+            "seal": 1,
+            "flag": "hospital_done",
+            "exp": 10,
+            "maxhp": 5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shrine_1",
+    "location": "shrine",
+    "title": "割れた狐面",
+    "story": true,
+    "requires": {
+      "notFlags": "shrine_1"
+    },
+    "text": "境内に狐の面が割れて落ちていた。\n拝殿の賽銭箱からは、黒い水があふれている。",
+    "choices": [
+      {
+        "label": "面を組み合わせる",
+        "check": {
+          "stat": "dex",
+          "diff": 8
+        },
+        "success": {
+          "text": "面の裏に墨で「九つの印をもって縛れ」と書かれていた。",
+          "effects": {
+            "flag": "shrine_1",
+            "exp": 5
+          }
+        },
+        "failure": {
+          "text": "割れた縁で指を切った。血が面の目の穴に吸い込まれる。",
+          "effects": {
+            "flag": "shrine_1",
+            "hp": -3
+          }
+        }
+      },
+      {
+        "label": "賽銭箱をのぞく",
+        "result": {
+          "text": "黒い水の底から、何かが見上げていた。あわてて顔を上げると、手の中に古い硬貨が握られていた。",
+          "effects": {
+            "flag": "shrine_1",
+            "san": -4,
+            "money": 30
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "shrine_2",
+    "location": "shrine",
+    "title": "神主の日記",
+    "story": true,
+    "art": "letter",
+    "requires": {
+      "flags": "shrine_1",
+      "notFlags": "shrine_2",
+      "minDay": 3
+    },
+    "text": "社務所の机に、神主の日記が開いたまま置かれていた。\n神主は先月から行方がわからないという。",
+    "choices": [
+      {
+        "label": "日記を読む",
+        "check": {
+          "stat": "int",
+          "diff": 9
+        },
+        "success": {
+          "text": "「御神体はもう飢えている。供物では足りぬ。祝詞と刃で縛れ」",
+          "effects": {
+            "flag": "shrine_2",
+            "item": "diary",
+            "exp": 6
+          }
+        },
+        "failure": {
+          "text": "最後の頁を読もうとすると、字が水のようににじんで目が回った。",
+          "effects": {
+            "flag": "shrine_2",
+            "item": "diary",
+            "san": -5
+          }
+        }
+      },
+      {
+        "label": "日記を持ち帰る",
+        "result": {
+          "text": "日記はずっしりと重い。まるで水を吸っているようだ。",
+          "effects": {
+            "flag": "shrine_2",
+            "item": "diary"
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "shrine_3",
+    "location": "shrine",
+    "title": "本殿の奥",
+    "story": true,
+    "art": "shrine:dark",
+    "scare": true,
+    "requires": {
+      "flags": "shrine_2",
+      "items": "diary",
+      "notFlags": "shrine_done",
+      "minDay": 8
+    },
+    "text": "本殿の扉を開ける。奥に祀られた木像が、汗をかくように濡れている。\n木像の口が、ゆっくりと開いた。",
+    "choices": [
+      {
+        "label": "日記の祝詞を唱える",
+        "check": {
+          "stat": "int",
+          "diff": 11
+        },
+        "success": {
+          "text": "祝詞に応えるように、祭壇の短刀が手の中へ飛び込んできた！",
+          "effects": {
+            "item": "holy_sword",
+            "exp": 5,
+            "battle": "hungry_god",
+            "next": "shrine_3b"
+          }
+        },
+        "failure": {
+          "text": "舌がもつれる。木像が笑った。",
+          "effects": {
+            "san": -6,
+            "battle": "hungry_god",
+            "next": "shrine_3b"
+          }
+        }
+      },
+      {
+        "label": "正面から挑む",
+        "result": {
+          "text": "あなたは身構えた。",
+          "effects": {
+            "battle": "hungry_god",
+            "next": "shrine_3b"
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "shrine_3b",
+    "location": "shrine",
+    "title": "乾いた御神体",
+    "hidden": true,
+    "text": "木像はひび割れ、ただの木切れになった。中から白い印がこぼれ落ちる。\n祭壇の奥には、真っ白な装束がたたまれていた。",
+    "choices": [
+      {
+        "label": "印と装束を受け取る",
+        "result": {
+          "text": "装束に袖を通すと、背筋が伸びる思いがした。",
+          "effects": {
+            "seal": 1,
+            "flag": "shrine_done",
+            "item": "miko_robe",
+            "exp": 10
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shotengai_1",
+    "location": "shotengai",
+    "title": "閉まらない店",
+    "story": true,
+    "art": "doll",
+    "requires": {
+      "notFlags": "shotengai_1"
+    },
+    "text": "夜中でも明かりのついている人形屋「ひな屋」。\nショーウィンドウの人形が、来るたびに増えている。",
+    "choices": [
+      {
+        "label": "人形の数を数える",
+        "check": {
+          "stat": "int",
+          "diff": 8
+        },
+        "success": {
+          "text": "三十七体。町の掲示板の行方不明者と、同じ数だ。",
+          "effects": {
+            "flag": "shotengai_1",
+            "exp": 5,
+            "san": -2
+          }
+        },
+        "failure": {
+          "text": "数えるたびに一体ずつ増える。数えるのをやめられない。",
+          "effects": {
+            "flag": "shotengai_1",
+            "san": -5
+          }
+        }
+      },
+      {
+        "label": "店に入る",
+        "result": {
+          "text": "主人が奥から出てきて、にこりと笑った。「まだ並べ終わっていませんので」\n気づくと店の外に立っていた。",
+          "effects": {
+            "flag": "shotengai_1",
+            "san": -2
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "shotengai_2",
+    "location": "shotengai",
+    "title": "人形屋の主人",
+    "story": true,
+    "art": "doll",
+    "requires": {
+      "flags": "shotengai_1",
+      "notFlags": "shotengai_2",
+      "minDay": 4
+    },
+    "text": "店の裏口から中をのぞくと、主人が人形の首を縫っていた。\nその顔は、ミオによく似ている。",
+    "choices": [
+      {
+        "label": "首を奪って逃げる",
+        "check": {
+          "stat": "dex",
+          "diff": 10
+        },
+        "success": {
+          "text": "首をつかんで走った。背中で主人の笑い声が響く。",
+          "effects": {
+            "flag": "shotengai_2",
+            "item": "doll_head",
+            "exp": 6
+          }
+        },
+        "failure": {
+          "text": "糸が腕に絡みつく。引きちぎって逃げたが、腕に赤い筋が残った。",
+          "effects": {
+            "flag": "shotengai_2",
+            "item": "doll_head",
+            "hp": -5
+          }
+        }
+      },
+      {
+        "label": "主人に話しかける",
+        "check": {
+          "stat": "luk",
+          "diff": 9
+        },
+        "success": {
+          "text": "主人は手を止めた。「印を探しているなら、私を壊しなさい。私にはもう止められない」\n主人は首を差し出した。",
+          "effects": {
+            "flag": "shotengai_2",
+            "item": "doll_head",
+            "exp": 6
+          }
+        },
+        "failure": {
+          "text": "主人は答えず、棚の人形がいっせいに立ち上がった。",
+          "effects": {
+            "flag": "shotengai_2",
+            "item": "doll_head",
+            "battle": "dolls"
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "shotengai_3",
+    "location": "shotengai",
+    "title": "シャッターの向こう",
+    "story": true,
+    "art": "shotengai:dark",
+    "scare": true,
+    "requires": {
+      "flags": "shotengai_2",
+      "notFlags": "shotengai_done",
+      "minDay": 10
+    },
+    "text": "ひな屋のシャッターが半分だけ開いている。\n中は天井まで人形で埋まり、その中心に主人が吊られていた。糸を引いているのは、主人ではない何かだ。",
+    "choices": [
+      {
+        "label": "踏み込む",
+        "result": {
+          "text": "人形の山が崩れ、主人がこちらへ歩いてくる。",
+          "effects": {
+            "battle": "doll_master",
+            "next": "shotengai_3b"
+          }
+        }
+      },
+      {
+        "label": "人形の首を返す",
+        "requires": {
+          "items": "doll_head"
+        },
+        "result": {
+          "text": "首を床に置くと、人形たちの動きが鈍った。心が少し軽くなる。",
+          "effects": {
+            "remove": "doll_head",
+            "san": 6,
+            "exp": 4,
+            "battle": "doll_master",
+            "next": "shotengai_3b"
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "shotengai_3b",
+    "location": "shotengai",
+    "title": "糸の切れた店",
+    "hidden": true,
+    "text": "糸が切れ、人形たちはただの人形に戻った。\n崩れた山の中に印と、見覚えのある髪留めが落ちていた。",
+    "choices": [
+      {
+        "label": "拾い上げる",
+        "result": {
+          "text": "ミオがいつもつけていた髪留めだ。握ると、少しだけ勇気が湧いた。",
+          "effects": {
+            "seal": 1,
+            "flag": "shotengai_done",
+            "item": "mio_ribbon",
+            "exp": 10
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "station_1",
+    "location": "station",
+    "title": "来ないはずの電車",
+    "story": true,
+    "requires": {
+      "notFlags": "station_1"
+    },
+    "text": "時刻表にない電車がホームに止まった。\n車内は満員なのに、だれひとり動かない。",
+    "choices": [
+      {
+        "label": "乗り込む",
+        "check": {
+          "stat": "luk",
+          "diff": 8
+        },
+        "success": {
+          "text": "電車は一駅分走って、元の駅に戻った。乗客は全員、濡れていた。",
+          "effects": {
+            "flag": "station_1",
+            "exp": 5,
+            "san": -2
+          }
+        },
+        "failure": {
+          "text": "気がつくとホームのベンチにいた。一時間分の記憶がない。",
+          "effects": {
+            "flag": "station_1",
+            "san": -5
+          }
+        }
+      },
+      {
+        "label": "窓の外から見る",
+        "result": {
+          "text": "乗客たちの顔は、全員こちらを向いていた。",
+          "effects": {
+            "flag": "station_1",
+            "san": -3
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "station_2",
+    "location": "station",
+    "title": "切符の行き先",
+    "story": true,
+    "art": "station",
+    "requires": {
+      "flags": "station_1",
+      "notFlags": "station_2",
+      "minDay": 5
+    },
+    "text": "券売機が、勝手に一枚の切符を吐き出した。\n「灰ヶ沢 → 水底」",
+    "choices": [
+      {
+        "label": "切符を受け取る",
+        "result": {
+          "text": "切符は濡れて冷たい。",
+          "effects": {
+            "flag": "station_2",
+            "item": "ticket",
+            "san": -2
+          }
+        }
+      },
+      {
+        "label": "券売機の路線図を調べる",
+        "check": {
+          "stat": "int",
+          "diff": 9
+        },
+        "success": {
+          "text": "路線図の端に、存在しない駅があった。位置はダム湖のまんなかだ。",
+          "effects": {
+            "flag": "station_2",
+            "item": "ticket",
+            "exp": 6
+          }
+        },
+        "failure": {
+          "text": "取り出し口に指を挟まれた。機械の奥で何かが笑う。",
+          "effects": {
+            "flag": "station_2",
+            "item": "ticket",
+            "hp": -4
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "station_3",
+    "location": "station",
+    "title": "終点・水底",
+    "story": true,
+    "art": "station:dark",
+    "scare": true,
+    "requires": {
+      "flags": "station_2",
+      "items": "ticket",
+      "notFlags": "station_done",
+      "minDay": 12
+    },
+    "text": "終電のあと、改札機の明かりがひとつだけ点いている。\n「切符を拝見します」と、改札機がしゃべった。",
+    "choices": [
+      {
+        "label": "切符を通す",
+        "result": {
+          "text": "改札機がゆがみ、巨大な顔になった！",
+          "effects": {
+            "battle": "gate_face",
+            "next": "station_3b"
+          }
+        }
+      },
+      {
+        "label": "改札を飛び越える",
+        "check": {
+          "stat": "dex",
+          "diff": 11
+        },
+        "success": {
+          "text": "不意をついた！ 改札の顔が怒りに震える。",
+          "effects": {
+            "exp": 6,
+            "battle": "gate_face",
+            "next": "station_3b"
+          }
+        },
+        "failure": {
+          "text": "足を引っかけて転んだ。顔が見下ろしてくる。",
+          "effects": {
+            "hp": -6,
+            "battle": "gate_face",
+            "next": "station_3b"
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "station_3b",
+    "location": "station",
+    "title": "行き先の変更",
+    "hidden": true,
+    "text": "顔が砕けると、切符の行き先が「灰ヶ沢」に戻っていた。\n改札の奥に印と、手書きの地図が落ちている。",
+    "choices": [
+      {
+        "label": "印と地図を拾う",
+        "result": {
+          "text": "地図にはダムの点検路への道が描かれていた。",
+          "effects": {
+            "seal": 1,
+            "flag": [
+              "station_done",
+              "dam_open"
+            ],
+            "item": "map",
+            "exp": 10
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "danchi_1",
+    "location": "danchi",
+    "title": "表札のない部屋",
+    "story": true,
+    "art": "door",
+    "requires": {
+      "notFlags": "danchi_1"
+    },
+    "text": "団地の四階。404号室だけ表札がない。\n新聞受けから、水がぽたぽたとしたたっている。",
+    "choices": [
+      {
+        "label": "新聞受けをのぞく",
+        "result": {
+          "text": "向こうからも、だれかがのぞいていた。",
+          "effects": {
+            "flag": "danchi_1",
+            "san": -4,
+            "exp": 3
+          }
+        }
+      },
+      {
+        "label": "隣の住人に聞く",
+        "check": {
+          "stat": "luk",
+          "diff": 8
+        },
+        "success": {
+          "text": "「あそこは何十年も空き家よ。鍵は回覧板が知ってるわ」",
+          "effects": {
+            "flag": "danchi_1",
+            "exp": 5
+          }
+        },
+        "failure": {
+          "text": "出てきた住人は、口が耳まで裂けていた。",
+          "effects": {
+            "flag": "danchi_1",
+            "battle": "grinning_neighbor"
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "danchi_2",
+    "location": "danchi",
+    "title": "回覧板",
+    "story": true,
+    "art": "letter",
+    "requires": {
+      "flags": "danchi_1",
+      "notFlags": "danchi_2",
+      "minDay": 5
+    },
+    "text": "ドアノブに回覧板がかかっていた。住人の名前がずらりと並ぶ。\n最後の欄に、あなたの名前と「四月四日　入居予定」。",
+    "choices": [
+      {
+        "label": "回覧板を調べる",
+        "check": {
+          "stat": "int",
+          "diff": 9
+        },
+        "success": {
+          "text": "裏に錆びた鍵がテープで留められていた。「404」と刻まれている。",
+          "effects": {
+            "flag": "danchi_2",
+            "item": "old_key",
+            "exp": 6
+          }
+        },
+        "failure": {
+          "text": "名前の字が、見ているうちに増えていく。それでも鍵は見つけた。",
+          "effects": {
+            "flag": "danchi_2",
+            "item": "old_key",
+            "san": -5
+          }
+        }
+      },
+      {
+        "label": "自分の名前を消す",
+        "result": {
+          "text": "何度消しても、名前は浮かび上がる。紙の下から鍵が落ちた。",
+          "effects": {
+            "flag": "danchi_2",
+            "item": "old_key",
+            "san": -3
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "danchi_3",
+    "location": "danchi",
+    "title": "404号室",
+    "story": true,
+    "art": "door:dark",
+    "scare": true,
+    "requires": {
+      "flags": "danchi_2",
+      "items": "old_key",
+      "notFlags": "danchi_done",
+      "minDay": 12
+    },
+    "text": "鍵を回す。部屋の中では食卓が整えられ、湯気の立つ夕食が並んでいた。\n家族らしき者たちが座っている。席がひとつ、空いている。",
+    "choices": [
+      {
+        "label": "席には座らない",
+        "result": {
+          "text": "「どうして座らないの」家族がいっせいに立ち上がった！",
+          "effects": {
+            "battle": "room404",
+            "next": "danchi_3b"
+          }
+        }
+      },
+      {
+        "label": "一口だけ食べる",
+        "check": {
+          "stat": "luk",
+          "diff": 12
+        },
+        "success": {
+          "text": "懐かしい味がした。体に力が戻る。家族の何人かが満足そうに消えた。",
+          "effects": {
+            "hp": 12,
+            "exp": 5,
+            "battle": "room404",
+            "next": "danchi_3b"
+          }
+        },
+        "failure": {
+          "text": "口の中が泥の味でいっぱいになった。",
+          "effects": {
+            "san": -8,
+            "battle": "room404",
+            "next": "danchi_3b"
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "danchi_3b",
+    "location": "danchi",
+    "title": "空き家",
+    "hidden": true,
+    "text": "部屋は急に古びて、ほこりだらけの空き家になった。\n食卓の上に印と、曇った手鏡が残っていた。",
+    "choices": [
+      {
+        "label": "拾い上げる",
+        "result": {
+          "text": "手鏡には、あなたの顔だけが映っていた。ほっとした。",
+          "effects": {
+            "seal": 1,
+            "flag": "danchi_done",
+            "item": "kagami",
+            "exp": 10
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "library_1",
+    "location": "library",
+    "title": "貸出カード",
+    "story": true,
+    "art": "letter",
+    "requires": {
+      "notFlags": "library_1"
+    },
+    "text": "郷土史の本に挟まった貸出カード。\n借り手の名前が六十年おきに並び、最後の名前は「ミオ」だった。",
+    "choices": [
+      {
+        "label": "借り手の名前を調べる",
+        "check": {
+          "stat": "int",
+          "diff": 8
+        },
+        "success": {
+          "text": "カードの名前の人物は、全員が「行方不明」として町報に載っていた。",
+          "effects": {
+            "flag": "library_1",
+            "exp": 5
+          }
+        },
+        "failure": {
+          "text": "字が虫のように這い回り、紙から逃げていく。",
+          "effects": {
+            "flag": "library_1",
+            "san": -4
+          }
+        }
+      },
+      {
+        "label": "司書に尋ねる",
+        "result": {
+          "text": "司書は顔を上げずに言った。「その本はね、借りた人の代わりに戻ってくるの」",
+          "effects": {
+            "flag": "library_1",
+            "san": -2,
+            "exp": 3
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "library_2",
+    "location": "library",
+    "title": "郷土史の空白",
+    "story": true,
+    "requires": {
+      "flags": "library_1",
+      "notFlags": "library_2",
+      "minDay": 6
+    },
+    "text": "郷土史から、ダム建設の章だけが切り取られている。\nあの湖の下に、何があったのか。",
+    "choices": [
+      {
+        "label": "切り取られた頁を探す",
+        "check": {
+          "stat": "int",
+          "diff": 10
+        },
+        "success": {
+          "text": "製本の隙間に写しが残っていた。湖の下に沈んだ「水分村」、湖底の祠、そしてダムの点検路。",
+          "effects": {
+            "flag": [
+              "library_2",
+              "dam_open"
+            ],
+            "item": "photo",
+            "exp": 7
+          }
+        },
+        "failure": {
+          "text": "探すうちに夜になった。見つけたのは、目を塗られた古い写真だけ。点検路の場所は何とか読み取れた。",
+          "effects": {
+            "flag": [
+              "library_2",
+              "dam_open"
+            ],
+            "item": "photo",
+            "san": -5
+          }
+        }
+      },
+      {
+        "label": "司書室に忍び込む",
+        "check": {
+          "stat": "dex",
+          "diff": 10
+        },
+        "success": {
+          "text": "金庫の中に、点検路への地図があった。",
+          "effects": {
+            "flag": [
+              "library_2",
+              "dam_open"
+            ],
+            "item": "map",
+            "exp": 6
+          }
+        },
+        "failure": {
+          "text": "本棚の陰から、頁の塊が這い出してきた！",
+          "effects": {
+            "flag": [
+              "library_2",
+              "dam_open"
+            ],
+            "battle": "page_eater"
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "library_3",
+    "location": "library",
+    "title": "禁帯出書庫",
+    "story": true,
+    "art": "library:dark",
+    "scare": true,
+    "requires": {
+      "flags": "library_2",
+      "notFlags": "library_done",
+      "minDay": 14
+    },
+    "text": "地下書庫の扉が開いている。\n奥から、紙のこすれる音が近づいてくる。",
+    "choices": [
+      {
+        "label": "奥へ進む",
+        "result": {
+          "text": "書架が倒れ、頁でできた巨人が身を起こした！",
+          "effects": {
+            "battle": "library_keeper",
+            "next": "library_3b"
+          }
+        }
+      },
+      {
+        "label": "古い写真を見せる",
+        "requires": {
+          "items": "photo"
+        },
+        "result": {
+          "text": "巨人が一瞬ひるんだ。写真の村を、覚えているのだ。",
+          "effects": {
+            "san": 4,
+            "exp": 4,
+            "battle": "library_keeper",
+            "next": "library_3b"
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "library_3b",
+    "location": "library",
+    "title": "舞い散る頁",
+    "hidden": true,
+    "text": "番人は崩れ、頁が雪のように舞った。\nその中に印と、一枚の手記。「印は九つ。最後は湖にある」",
+    "choices": [
+      {
+        "label": "印と手記を受け取る",
+        "result": {
+          "text": "手記を読むと、頭が冴えわたった。",
+          "effects": {
+            "seal": 1,
+            "flag": "library_done",
+            "stats": {
+              "int": 1
+            },
+            "exp": 10
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "forest_1",
+    "location": "forest",
+    "title": "木に打たれた釘",
+    "story": true,
+    "requires": {
+      "notFlags": "forest_1"
+    },
+    "text": "森の入り口の杉に、五寸釘が無数に打ち込まれている。\nどれも新しい。",
+    "choices": [
+      {
+        "label": "釘を抜く",
+        "check": {
+          "stat": "str",
+          "diff": 8
+        },
+        "success": {
+          "text": "抜いた釘の頭に、町の人の名前が刻まれていた。",
+          "effects": {
+            "flag": "forest_1",
+            "exp": 5
+          }
+        },
+        "failure": {
+          "text": "釘で手を深く切った。",
+          "effects": {
+            "flag": "forest_1",
+            "hp": -4
+          }
+        }
+      },
+      {
+        "label": "釘の向きをたどる",
+        "check": {
+          "stat": "int",
+          "diff": 8
+        },
+        "success": {
+          "text": "すべての釘が、森の奥の一点を指している。",
+          "effects": {
+            "flag": "forest_1",
+            "exp": 5
+          }
+        },
+        "failure": {
+          "text": "たどるうちに迷い、何時間も同じ杉の前に戻ってきた。",
+          "effects": {
+            "flag": "forest_1",
+            "hp": -3,
+            "san": -2
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "forest_2",
+    "location": "forest",
+    "title": "迷い道の祠",
+    "story": true,
+    "art": "well",
+    "requires": {
+      "flags": "forest_1",
+      "notFlags": "forest_2",
+      "minDay": 6
+    },
+    "text": "霧の中に、小さな祠があった。\n供えられているのは、子どもの小さな靴だ。",
+    "choices": [
+      {
+        "label": "手を合わせる",
+        "result": {
+          "text": "霧が晴れ、祠の裏に細い道が現れた。",
+          "effects": {
+            "flag": "forest_2",
+            "san": 5,
+            "exp": 3
+          }
+        }
+      },
+      {
+        "label": "靴を手に取る",
+        "result": {
+          "text": "「かえして」背後でずぶ濡れの子どもが言った。",
+          "effects": {
+            "flag": "forest_2",
+            "battle": "wet_child"
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "forest_3",
+    "location": "forest",
+    "title": "首吊りの大樹",
+    "story": true,
+    "art": "forest:dark",
+    "scare": true,
+    "requires": {
+      "flags": "forest_2",
+      "notFlags": "forest_done",
+      "minDay": 15
+    },
+    "text": "森の最奥。何十本もの縄が垂れた大樹が立っている。\n縄の先が、風もないのにこちらへ向いた。",
+    "choices": [
+      {
+        "label": "武器を構えて近づく",
+        "result": {
+          "text": "大樹がきしみ、幹の中から顔が浮かぶ。",
+          "effects": {
+            "battle": "hanging_tree",
+            "next": "forest_3b"
+          }
+        }
+      },
+      {
+        "label": "鉈で縄を断ち切る",
+        "requires": {
+          "items": "nata"
+        },
+        "result": {
+          "text": "縄を何本か断ち切った。大樹がうめく。",
+          "effects": {
+            "exp": 5,
+            "san": 3,
+            "battle": "hanging_tree",
+            "next": "forest_3b"
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "forest_3b",
+    "location": "forest",
+    "title": "倒れた大樹",
+    "hidden": true,
+    "text": "大樹は音を立てて倒れた。根元の土の中に、白い印が埋まっていた。",
+    "choices": [
+      {
+        "label": "印を掘り出す",
+        "result": {
+          "text": "土は温かかった。森に鳥の声が戻ってくる。",
+          "effects": {
+            "seal": 1,
+            "flag": "forest_done",
+            "exp": 10,
+            "maxhp": 5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dam_1",
+    "location": "dam",
+    "title": "湖面の鳥居",
+    "story": true,
+    "requires": {
+      "notFlags": "dam_1"
+    },
+    "text": "水位が下がり、湖面から鳥居の頭がのぞいている。",
+    "choices": [
+      {
+        "label": "ボートで近づく",
+        "check": {
+          "stat": "dex",
+          "diff": 9
+        },
+        "success": {
+          "text": "鳥居の額に「水分村」の文字。ここが沈んだ村の入り口だ。",
+          "effects": {
+            "flag": "dam_1",
+            "exp": 6
+          }
+        },
+        "failure": {
+          "text": "ボートがひっくり返った。水の中で、だれかに足をつかまれた。",
+          "effects": {
+            "flag": "dam_1",
+            "hp": -6,
+            "san": -3
+          }
+        }
+      },
+      {
+        "label": "岸から眺める",
+        "result": {
+          "text": "鳥居の下で、何かが泳いでいる。人の形をしていた。",
+          "effects": {
+            "flag": "dam_1",
+            "san": -3,
+            "exp": 3
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "dam_2",
+    "location": "dam",
+    "title": "沈んだ村の鐘",
+    "story": true,
+    "art": "dam",
+    "requires": {
+      "flags": "dam_1",
+      "notFlags": "dam_2",
+      "minDay": 10
+    },
+    "text": "点検路の先に、湖から引き上げられた古い鐘が置かれていた。\n鐘には、舌（打ち鳴らす棒）がない。",
+    "choices": [
+      {
+        "label": "鐘を調べる",
+        "check": {
+          "stat": "int",
+          "diff": 10
+        },
+        "success": {
+          "text": "鐘の内側に「舌は水底の祠に」。水際の祠を探ると、冷たい鉄の棒が見つかった。",
+          "effects": {
+            "flag": "dam_2",
+            "item": "bell_clapper",
+            "exp": 7
+          }
+        },
+        "failure": {
+          "text": "水際を探していると、水の中から何かが立ち上がった！",
+          "effects": {
+            "flag": "dam_2",
+            "item": "bell_clapper",
+            "battle": "drowned"
+          }
+        }
+      },
+      {
+        "label": "湖に潜って探す",
+        "result": {
+          "text": "凍えるような水の底で、鉄の棒をつかんだ。",
+          "effects": {
+            "flag": "dam_2",
+            "item": "bell_clapper",
+            "hp": -8,
+            "san": -3
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "dam_3",
+    "location": "dam",
+    "title": "水底からの呼び声",
+    "story": true,
+    "art": "dam:dark",
+    "scare": true,
+    "requires": {
+      "flags": "dam_2",
+      "items": "bell_clapper",
+      "notFlags": "dam_done",
+      "minDay": 18
+    },
+    "text": "鐘に舌を戻すと、湖面が大きく割れた。\n鐘をかぶった巨体が、ゆっくりと水から上がってくる。",
+    "choices": [
+      {
+        "label": "鐘を鳴らして迎え撃つ",
+        "result": {
+          "text": "ゴォン――。鐘守りが咆哮した！",
+          "effects": {
+            "battle": "bell_keeper",
+            "next": "dam_3b"
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "dam_3b",
+    "location": "dam",
+    "title": "鐘の中",
+    "hidden": true,
+    "text": "鐘守りは湖に沈んだ。鐘の中に、ひときわ強く光る印があった。\n湖面が少しだけ静まる。",
+    "choices": [
+      {
+        "label": "印を手に取る",
+        "result": {
+          "text": "湖の底のざわめきが遠のいた。目覚めまでの時間が、わずかに延びた気がする。",
+          "effects": {
+            "seal": 1,
+            "flag": "dam_done",
+            "item": "bone_spear",
+            "exp": 15,
+            "doom": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r_phone",
+    "location": [
+      "shotengai",
+      "station",
+      "danchi",
+      "school"
+    ],
+    "title": "鳴る公衆電話",
+    "art": "phone",
+    "cooldown": 3,
+    "text": "だれもいない公衆電話が鳴っている。",
+    "choices": [
+      {
+        "label": "受話器を取る",
+        "check": {
+          "stat": "luk",
+          "diff": 7
+        },
+        "success": {
+          "text": "「……ミオだよ……まだ……まにあう……」声はすぐに途切れた。",
+          "effects": {
+            "san": 3,
+            "exp": 3
+          }
+        },
+        "failure": {
+          "text": "聞こえるのは、水の流れる音だけだった。ずっと。",
+          "effects": {
+            "san": -4
+          }
+        }
+      },
+      {
+        "label": "無視する",
+        "result": {
+          "text": "背中で、ずっと鳴り続けていた。",
+          "effects": {
+            "san": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r_eyes",
+    "location": "*",
+    "title": "視線",
+    "art": "eye",
+    "weight": 0.8,
+    "cooldown": 2,
+    "text": "だれかに見られている。それも、すぐ後ろから。",
+    "choices": [
+      {
+        "label": "振り返る",
+        "check": {
+          "stat": "dex",
+          "diff": 7
+        },
+        "success": {
+          "text": "何もいない。足元に小銭が落ちていた。",
+          "effects": {
+            "money": 20,
+            "exp": 2
+          }
+        },
+        "failure": {
+          "text": "振り返ると、顔のない男が立っていた。",
+          "effects": {
+            "battle": "faceless"
+          }
+        }
+      },
+      {
+        "label": "走って逃げる",
+        "result": {
+          "text": "息が切れるまで走った。",
+          "effects": {
+            "hp": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r_dogs",
+    "location": "*",
+    "title": "影の犬",
+    "art": "town",
+    "requires": {
+      "time": "夜"
+    },
+    "weight": 1.4,
+    "text": "街灯の下に、犬の影だけが伸びている。犬はいない。",
+    "choices": [
+      {
+        "label": "迎え撃つ",
+        "result": {
+          "text": "影が地面から剥がれ、飛びかかってきた！",
+          "effects": {
+            "battle": "shadow_dog"
+          }
+        }
+      },
+      {
+        "label": "物陰に隠れる",
+        "check": {
+          "stat": "dex",
+          "diff": 7
+        },
+        "success": {
+          "text": "影は鼻を鳴らし、通り過ぎていった。",
+          "effects": {
+            "exp": 3
+          }
+        },
+        "failure": {
+          "text": "見つかった！",
+          "effects": {
+            "battle": "shadow_dog"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r_wallet",
+    "location": "*",
+    "title": "落とし物",
+    "art": "letter",
+    "cooldown": 5,
+    "text": "道に、ぐっしょり濡れた財布が落ちている。",
+    "choices": [
+      {
+        "label": "交番へ届ける",
+        "result": {
+          "text": "交番は無人だった。机に「お礼」と書かれた封筒が置いてある。",
+          "effects": {
+            "money": 30,
+            "exp": 2
+          }
+        }
+      },
+      {
+        "label": "中身をもらう",
+        "result": {
+          "text": "中には札束と写真。写真の人々は、みんなこちらを見ていた。",
+          "effects": {
+            "money": 60,
+            "san": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r_rain",
+    "location": "*",
+    "title": "晴れた日の雨",
+    "art": "eye",
+    "requires": {
+      "minDay": 3
+    },
+    "cooldown": 3,
+    "text": "晴れているのに、ひとりの女のまわりだけ雨が降っている。\n赤い傘の下で、女が笑った。",
+    "choices": [
+      {
+        "label": "話しかける",
+        "result": {
+          "text": "女の傘がゆっくりと持ち上がる。",
+          "effects": {
+            "battle": "umbrella_woman"
+          }
+        }
+      },
+      {
+        "label": "清めの塩をまく",
+        "requires": {
+          "items": "salt"
+        },
+        "result": {
+          "text": "女は悲鳴をあげて消えた。",
+          "effects": {
+            "remove": "salt",
+            "exp": 6
+          }
+        }
+      },
+      {
+        "label": "目を合わせずに通り過ぎる",
+        "check": {
+          "stat": "luk",
+          "diff": 8
+        },
+        "success": {
+          "text": "雨音が遠ざかっていった。",
+          "effects": {
+            "exp": 2
+          }
+        },
+        "failure": {
+          "text": "女がすぐ隣を歩いていた。",
+          "effects": {
+            "battle": "umbrella_woman"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r_oldman",
+    "location": [
+      "shotengai",
+      "danchi",
+      "shrine",
+      "home"
+    ],
+    "title": "縁側の老人",
+    "art": "home",
+    "cooldown": 4,
+    "text": "縁側で、老人が手招きしている。\n「若いの、ミナソコ様の話を聞いていかんか」",
+    "choices": [
+      {
+        "label": "最後まで話を聞く",
+        "result": {
+          "text": "老人の話は恐ろしく、しかし役に立った。「印を集めた者だけが、あれの前に立てる」",
+          "effects": {
+            "exp": 6,
+            "san": -2
+          }
+        }
+      },
+      {
+        "label": "お茶をいただく",
+        "result": {
+          "text": "熱いお茶と漬物。体がほっとゆるんだ。",
+          "effects": {
+            "hp": 6,
+            "san": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r_bugs",
+    "location": [
+      "danchi",
+      "home",
+      "hospital",
+      "school"
+    ],
+    "title": "黒い虫",
+    "cooldown": 3,
+    "text": "床板のすき間から、黒い虫がぞろぞろと湧いてきた。",
+    "choices": [
+      {
+        "label": "踏みつぶす",
+        "result": {
+          "text": "虫の群れが波のように襲いかかる！",
+          "effects": {
+            "battle": "bug_swarm"
+          }
+        }
+      },
+      {
+        "label": "急いで逃げる",
+        "check": {
+          "stat": "dex",
+          "diff": 6
+        },
+        "success": {
+          "text": "なんとか外へ逃げ出した。",
+          "effects": {
+            "exp": 2
+          }
+        },
+        "failure": {
+          "text": "何匹かに噛まれた。",
+          "effects": {
+            "hp": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r_nosebleed",
+    "location": "*",
+    "title": "鼻血",
+    "art": "hand",
+    "weight": 0.6,
+    "cooldown": 6,
+    "text": "ふと気づくと、鼻血が出ていた。\n地面に落ちた血が、文字の形に広がっていく。",
+    "choices": [
+      {
+        "label": "血をぬぐう",
+        "result": {
+          "text": "ハンカチが真っ赤になった。",
+          "effects": {
+            "hp": -2,
+            "san": -2,
+            "exp": 2
+          }
+        }
+      },
+      {
+        "label": "文字を読もうとする",
+        "check": {
+          "stat": "int",
+          "diff": 9
+        },
+        "success": {
+          "text": "「ミ・ナ・ソ・コ」。読んだ瞬間、知らない知識が頭に流れ込んだ。",
+          "effects": {
+            "stats": {
+              "int": 1
+            },
+            "san": -4
+          }
+        },
+        "failure": {
+          "text": "読めない。読めないのに、頭が割れるように痛い。",
+          "effects": {
+            "san": -6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r_crows",
+    "location": [
+      "school",
+      "shrine",
+      "station",
+      "forest",
+      "dam"
+    ],
+    "title": "目玉のカラス",
+    "art": "eye",
+    "cooldown": 3,
+    "text": "電線のカラスたちが、いっせいに振り向いた。\n顔の真ん中に、大きな目玉がひとつ。",
+    "choices": [
+      {
+        "label": "追い払う",
+        "result": {
+          "text": "カラスが群れで襲ってきた！",
+          "effects": {
+            "battle": "crow_swarm"
+          }
+        }
+      },
+      {
+        "label": "静かに離れる",
+        "check": {
+          "stat": "dex",
+          "diff": 7
+        },
+        "success": {
+          "text": "気づかれずに離れられた。",
+          "effects": {
+            "exp": 2
+          }
+        },
+        "failure": {
+          "text": "一羽が鳴き、群れが舞い上がった！",
+          "effects": {
+            "battle": "crow_swarm"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r_vending",
+    "location": [
+      "shotengai",
+      "station",
+      "school",
+      "hospital"
+    ],
+    "title": "自動販売機",
+    "cooldown": 3,
+    "text": "錆びた自動販売機。「あたり付き」の文字が点滅している。",
+    "choices": [
+      {
+        "label": "お金を入れる（20円）",
+        "requires": {
+          "money": 20
+        },
+        "check": {
+          "stat": "luk",
+          "diff": 8
+        },
+        "success": {
+          "text": "当たり！ 二本出てきた。",
+          "effects": {
+            "money": -20,
+            "items": [
+              "drink",
+              "drink"
+            ]
+          }
+        },
+        "failure": {
+          "text": "出てきたのは、濡れた手紙だった。読めない。",
+          "effects": {
+            "money": -20,
+            "san": -2
+          }
+        }
+      },
+      {
+        "label": "返却口をあさる",
+        "result": {
+          "text": "十円玉が一枚。",
+          "effects": {
+            "money": 10
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r_carrier",
+    "location": [
+      "danchi",
+      "shotengai",
+      "station"
+    ],
+    "title": "夜の配達",
+    "art": "station",
+    "requires": {
+      "time": "夜",
+      "minDay": 4
+    },
+    "cooldown": 3,
+    "text": "チリン、と自転車のベルが鳴る。\n首のない配達人が、荷物を差し出している。",
+    "choices": [
+      {
+        "label": "荷物を受け取る",
+        "check": {
+          "stat": "luk",
+          "diff": 9
+        },
+        "success": {
+          "text": "中身は救急箱だった。配達人は満足そうに去っていく。",
+          "effects": {
+            "item": "firstaid",
+            "exp": 3
+          }
+        },
+        "failure": {
+          "text": "受け取った箱は空っぽで、中から笑い声がした。",
+          "effects": {
+            "san": -5
+          }
+        }
+      },
+      {
+        "label": "断る",
+        "result": {
+          "text": "配達人の自転車が、こちらへ向きを変えた。",
+          "effects": {
+            "battle": "headless_carrier"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r_drowned",
+    "location": [
+      "dam",
+      "station",
+      "danchi"
+    ],
+    "title": "水たまり",
+    "art": "hand",
+    "requires": {
+      "minDay": 8
+    },
+    "cooldown": 3,
+    "text": "雨も降っていないのに、大きな水たまりができている。\n水面に映るあなたの後ろに、だれかが立っている。",
+    "choices": [
+      {
+        "label": "振り返って構える",
+        "result": {
+          "text": "水たまりから、ずぶ濡れの何かが立ち上がった！",
+          "effects": {
+            "battle": "drowned"
+          }
+        }
+      },
+      {
+        "label": "水たまりを避けて走る",
+        "check": {
+          "stat": "dex",
+          "diff": 9
+        },
+        "success": {
+          "text": "走り抜けた。足音はついてこなかった。",
+          "effects": {
+            "exp": 3
+          }
+        },
+        "failure": {
+          "text": "足首をつかまれた！",
+          "effects": {
+            "battle": "drowned"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sc_specimen",
+    "location": "school",
+    "title": "理科室の標本",
+    "art": "eye",
+    "cooldown": 4,
+    "text": "理科室のホルマリン漬けの目玉が、瓶の中でこちらを向いた。",
+    "choices": [
+      {
+        "label": "標本を調べる",
+        "check": {
+          "stat": "int",
+          "diff": 8
+        },
+        "success": {
+          "text": "ラベルには人の名前。この町の行方不明者だ。記録を書き写した。",
+          "effects": {
+            "exp": 6,
+            "san": -2
+          }
+        },
+        "failure": {
+          "text": "目玉がまばたきした。",
+          "effects": {
+            "san": -5
+          }
+        }
+      },
+      {
+        "label": "薬品棚をあさる",
+        "requires": {
+          "notFlags": "sc_shelf"
+        },
+        "result": {
+          "text": "使えそうな薬と包帯を見つけた。",
+          "effects": {
+            "items": [
+              "bandage",
+              "pills"
+            ],
+            "flag": "sc_shelf"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sc_ball",
+    "location": "school",
+    "title": "体育館のボール",
+    "cooldown": 3,
+    "text": "真っ暗な体育館から、バスケットボールが一つ転がってきた。",
+    "choices": [
+      {
+        "label": "投げ返す",
+        "check": {
+          "stat": "str",
+          "diff": 7
+        },
+        "success": {
+          "text": "「ナイス！」と、闇の中から明るい声がした。",
+          "effects": {
+            "exp": 4,
+            "san": 2
+          }
+        },
+        "failure": {
+          "text": "戻ってきたのは、ボールではなかった。",
+          "effects": {
+            "san": -6
+          }
+        }
+      },
+      {
+        "label": "拾わない",
+        "result": {
+          "text": "ボールは足元でずっと止まっていた。",
+          "effects": {
+            "san": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sc_letter",
+    "location": "school",
+    "title": "屋上の手紙",
+    "art": "letter",
+    "once": true,
+    "requires": {
+      "minDay": 4
+    },
+    "text": "屋上のフェンスに、手紙が結ばれていた。ミオの字だ。",
+    "choices": [
+      {
+        "label": "手紙を読む",
+        "result": {
+          "text": "「印は九つ。最後は湖。わたしを見つけても、目を見ないで」",
+          "effects": {
+            "exp": 5,
+            "maxsan": 2
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "hp_number",
+    "location": "hospital",
+    "title": "待合室の番号札",
+    "cooldown": 3,
+    "text": "待合室に呼び出しの声が響く。「四十四番の方」\n手の中に、いつの間にか「44」の札が握られていた。",
+    "choices": [
+      {
+        "label": "診察室へ入る",
+        "check": {
+          "stat": "luk",
+          "diff": 8
+        },
+        "success": {
+          "text": "だれもいない。机の上に、処方された薬が置いてあった。",
+          "effects": {
+            "item": "pills",
+            "exp": 3
+          }
+        },
+        "failure": {
+          "text": "診察台の上の患者が、こちらを見た。",
+          "effects": {
+            "battle": "stitched"
+          }
+        }
+      },
+      {
+        "label": "札を捨てる",
+        "result": {
+          "text": "捨てても捨てても、札は手の中に戻ってくる。",
+          "effects": {
+            "san": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hp_storage",
+    "location": "hospital",
+    "title": "薬品庫",
+    "cooldown": 5,
+    "text": "薬品庫の鍵が開いている。",
+    "choices": [
+      {
+        "label": "急いで持ち出す",
+        "check": {
+          "stat": "dex",
+          "diff": 8
+        },
+        "success": {
+          "text": "救急箱と薬を手に入れた。",
+          "effects": {
+            "items": [
+              "firstaid",
+              "pills"
+            ]
+          }
+        },
+        "failure": {
+          "text": "棚が倒れてきた。拾えたのは絆創膏だけ。",
+          "effects": {
+            "hp": -3,
+            "item": "bandage"
+          }
+        }
+      },
+      {
+        "label": "やめておく",
+        "result": {
+          "text": "扉の奥で、何かが残念そうにため息をついた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "hp_wheelchair",
+    "location": "hospital",
+    "title": "ついてくる車椅子",
+    "cooldown": 3,
+    "text": "だれも乗っていない車椅子が、きい、きい、と後をついてくる。",
+    "choices": [
+      {
+        "label": "座ってみる",
+        "result": {
+          "text": "見知らぬ患者の記憶が流れ込んできた。恐ろしいが、学ぶことも多い。",
+          "effects": {
+            "san": -4,
+            "exp": 7
+          }
+        }
+      },
+      {
+        "label": "押し返す",
+        "check": {
+          "stat": "str",
+          "diff": 7
+        },
+        "success": {
+          "text": "車椅子は廊下の奥へ消えた。",
+          "effects": {
+            "exp": 3
+          }
+        },
+        "failure": {
+          "text": "車椅子が足にぶつかってきた。",
+          "effects": {
+            "hp": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hp_stitched",
+    "location": "hospital",
+    "title": "包帯の患者",
+    "requires": {
+      "minDay": 5
+    },
+    "cooldown": 3,
+    "text": "包帯だらけの患者が、廊下をこちらへ歩いてくる。点滴の袋の中身は黒い。",
+    "choices": [
+      {
+        "label": "戦う",
+        "result": {
+          "text": "患者がうなり声を上げた！",
+          "effects": {
+            "battle": "stitched"
+          }
+        }
+      },
+      {
+        "label": "病室に隠れる",
+        "check": {
+          "stat": "dex",
+          "diff": 8
+        },
+        "success": {
+          "text": "足音が通り過ぎた。",
+          "effects": {
+            "exp": 3
+          }
+        },
+        "failure": {
+          "text": "ドアが開いた。",
+          "effects": {
+            "battle": "stitched"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sr_pray",
+    "location": "shrine",
+    "title": "お参り",
+    "cooldown": 2,
+    "text": "拝殿の前に立つ。湖から吹く風が冷たい。",
+    "choices": [
+      {
+        "label": "お賽銭を入れて祈る（10円）",
+        "requires": {
+          "money": 10
+        },
+        "check": {
+          "stat": "luk",
+          "diff": 7
+        },
+        "success": {
+          "text": "鈴の音が澄んで響いた。心が晴れる。",
+          "effects": {
+            "money": -10,
+            "san": 6,
+            "exp": 2
+          }
+        },
+        "failure": {
+          "text": "鈴が鳴らない。それでも少し落ち着いた。",
+          "effects": {
+            "money": -10,
+            "san": 2
+          }
+        }
+      },
+      {
+        "label": "手を合わせるだけ",
+        "result": {
+          "text": "静かな気持ちになった。",
+          "effects": {
+            "san": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sr_omikuji",
+    "location": "shrine",
+    "title": "おみくじ",
+    "cooldown": 3,
+    "text": "おみくじの箱がある。",
+    "choices": [
+      {
+        "label": "引く（5円）",
+        "requires": {
+          "money": 5
+        },
+        "check": {
+          "stat": "luk",
+          "diff": 8
+        },
+        "success": {
+          "text": "大吉。「待ち人　水の底より来る」……縁起がいいのか悪いのか。",
+          "effects": {
+            "money": -5,
+            "san": 4,
+            "exp": 3
+          }
+        },
+        "failure": {
+          "text": "凶。紙の裏に、細い字で「みている」。",
+          "effects": {
+            "money": -5,
+            "san": -3
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "sr_water",
+    "location": "shrine",
+    "title": "御神水",
+    "art": "well",
+    "cooldown": 6,
+    "text": "手水舎の脇に、湧き水が流れている。",
+    "choices": [
+      {
+        "label": "汲んでいく",
+        "result": {
+          "text": "冷たく澄んだ水を瓶に詰めた。",
+          "effects": {
+            "item": "holy_water"
+          }
+        }
+      },
+      {
+        "label": "その場で飲む",
+        "result": {
+          "text": "体の芯まで洗われるようだ。",
+          "effects": {
+            "hp": 10,
+            "san": 5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sr_training",
+    "location": "shrine",
+    "title": "石段の修行",
+    "art": "shrine",
+    "cooldown": 5,
+    "text": "神社の長い石段。神主が毎朝上り下りしていたという。",
+    "choices": [
+      {
+        "label": "石段を駆け上がる",
+        "check": {
+          "stat": "str",
+          "diff": 8
+        },
+        "success": {
+          "text": "足腰が強くなった気がする。",
+          "effects": {
+            "stats": {
+              "str": 1
+            },
+            "exp": 3
+          }
+        },
+        "failure": {
+          "text": "途中で息が上がった。それでも少しは鍛えられた。",
+          "effects": {
+            "exp": 4,
+            "hp": -2
+          }
+        }
+      },
+      {
+        "label": "座禅を組む",
+        "check": {
+          "stat": "int",
+          "diff": 8
+        },
+        "success": {
+          "text": "心が澄みわたる。",
+          "effects": {
+            "maxsan": 3,
+            "exp": 3
+          }
+        },
+        "failure": {
+          "text": "雑念ばかりが浮かぶ。",
+          "effects": {
+            "exp": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sg_antique",
+    "location": "shotengai",
+    "title": "骨董屋の老婆",
+    "cooldown": 4,
+    "text": "骨董屋の老婆が、店先で煙管をくゆらせている。\n「何か探しものかい」",
+    "choices": [
+      {
+        "label": "数珠を買う（150円）",
+        "requires": {
+          "money": 150,
+          "notItems": "juzu"
+        },
+        "result": {
+          "text": "「いい目をしてるね。それは本物だよ」",
+          "effects": {
+            "money": -150,
+            "item": "juzu"
+          }
+        }
+      },
+      {
+        "label": "世間話をする",
+        "check": {
+          "stat": "int",
+          "diff": 8
+        },
+        "success": {
+          "text": "「印はね、持ち主の苦しみを鎮めたときに残るものさ」",
+          "effects": {
+            "exp": 5,
+            "san": 2
+          }
+        },
+        "failure": {
+          "text": "老婆はにやにや笑うだけだった。",
+          "effects": {
+            "exp": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sg_fortune",
+    "location": "shotengai",
+    "title": "路地の占い師",
+    "cooldown": 3,
+    "text": "路地の奥に、黒い布をかぶった占い師がいる。",
+    "choices": [
+      {
+        "label": "占ってもらう（30円）",
+        "requires": {
+          "money": 30
+        },
+        "result": {
+          "text": "「あなたの影は、まだあなたのものだね。大事にしなさい」",
+          "effects": {
+            "money": -30,
+            "san": 5,
+            "exp": 3
+          }
+        }
+      },
+      {
+        "label": "通り過ぎる",
+        "result": {
+          "text": "背中に「もう遅いよ」と声がかかった。",
+          "effects": {
+            "san": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sg_fridge",
+    "location": "shotengai",
+    "title": "閉店した肉屋",
+    "art": "shotengai:dark",
+    "requires": {
+      "minDay": 6
+    },
+    "cooldown": 4,
+    "text": "閉店した肉屋の奥から、どん、どん、と音がする。\n業務用冷蔵庫の扉が、内側から叩かれている。",
+    "choices": [
+      {
+        "label": "扉を開ける",
+        "result": {
+          "text": "中身が這い出してきた！",
+          "effects": {
+            "battle": "fridge_thing"
+          }
+        }
+      },
+      {
+        "label": "閉じたままにする",
+        "result": {
+          "text": "音は夜まで続いた。",
+          "effects": {
+            "san": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sg_lottery",
+    "location": "shotengai",
+    "title": "福引き",
+    "cooldown": 5,
+    "text": "商店街の福引きが、だれもいないのに回っている。",
+    "choices": [
+      {
+        "label": "回してみる",
+        "check": {
+          "stat": "luk",
+          "diff": 9
+        },
+        "success": {
+          "text": "金の玉！ 景品の救急箱と商品券をもらった。",
+          "effects": {
+            "item": "firstaid",
+            "money": 50
+          }
+        },
+        "failure": {
+          "text": "白い玉。ティッシュ……ではなく、絆創膏をもらった。",
+          "effects": {
+            "item": "bandage"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sg_part",
+    "location": "shotengai",
+    "title": "店番の手伝い",
+    "cooldown": 2,
+    "weight": 1.2,
+    "text": "八百屋の店主が腰を痛めて困っている。",
+    "choices": [
+      {
+        "label": "荷運びを手伝う",
+        "check": {
+          "stat": "str",
+          "diff": 7
+        },
+        "success": {
+          "text": "たっぷり礼をもらった。",
+          "effects": {
+            "money": 60,
+            "exp": 3
+          }
+        },
+        "failure": {
+          "text": "荷物を落としてしまった。少しだけもらえた。",
+          "effects": {
+            "money": 20,
+            "hp": -2
+          }
+        }
+      },
+      {
+        "label": "帳簿付けを手伝う",
+        "check": {
+          "stat": "int",
+          "diff": 7
+        },
+        "success": {
+          "text": "帳簿がきれいに片づいた。",
+          "effects": {
+            "money": 50,
+            "exp": 3
+          }
+        },
+        "failure": {
+          "text": "計算が合わない。少しだけもらえた。",
+          "effects": {
+            "money": 20
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "st_locker",
+    "location": "station",
+    "title": "コインロッカー",
+    "cooldown": 5,
+    "text": "一つだけ、扉の開いたコインロッカーがある。",
+    "choices": [
+      {
+        "label": "中を見る",
+        "check": {
+          "stat": "luk",
+          "diff": 8
+        },
+        "success": {
+          "text": "封筒に入った現金と、栄養ドリンク。",
+          "effects": {
+            "money": 80,
+            "item": "drink"
+          }
+        },
+        "failure": {
+          "text": "奥から赤ん坊の泣き声がした。中は空っぽだ。",
+          "effects": {
+            "san": -5
+          }
+        }
+      },
+      {
+        "label": "閉める",
+        "result": {
+          "text": "扉を閉めると、中から叩く音がした。",
+          "effects": {
+            "san": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "st_lastrain",
+    "location": "station",
+    "title": "最終電車の乗客",
+    "art": "station",
+    "requires": {
+      "time": "夜"
+    },
+    "cooldown": 3,
+    "text": "最終電車の座席に、うつむいた乗客がひとり。\n「となり、どうぞ」",
+    "choices": [
+      {
+        "label": "隣に座る",
+        "result": {
+          "text": "乗客は、あなたのこれからのことを語った。聞きたくないことばかりだった。",
+          "effects": {
+            "san": -4,
+            "exp": 7
+          }
+        }
+      },
+      {
+        "label": "次の駅で降りる",
+        "result": {
+          "text": "降りた駅は、さっきと同じ駅だった。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "st_child",
+    "location": "station",
+    "title": "線路の子ども",
+    "cooldown": 6,
+    "text": "線路の上に、小さな子どもが座り込んでいる。遠くで警笛が鳴った。",
+    "choices": [
+      {
+        "label": "助ける",
+        "check": {
+          "stat": "dex",
+          "diff": 8
+        },
+        "success": {
+          "text": "抱き上げた瞬間、子どもは消えた。手の中にお守りが残った。",
+          "effects": {
+            "item": "omamori",
+            "exp": 5
+          }
+        },
+        "failure": {
+          "text": "つまずいて膝を強く打った。子どもはいつの間にかいなかった。",
+          "effects": {
+            "hp": -6
+          }
+        }
+      },
+      {
+        "label": "見ないふりをする",
+        "result": {
+          "text": "警笛の音が、悲鳴のように聞こえた。",
+          "effects": {
+            "san": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dc_elevator",
+    "location": "danchi",
+    "title": "十三階",
+    "art": "door",
+    "cooldown": 4,
+    "text": "五階建ての団地のエレベーターに、「13」のボタンがある。",
+    "choices": [
+      {
+        "label": "押す",
+        "result": {
+          "text": "扉が開くと、そこは湖の底のように青い廊下だった。落ちていた封筒を拾って、急いで閉じた。",
+          "effects": {
+            "san": -5,
+            "exp": 7,
+            "money": 40
+          }
+        }
+      },
+      {
+        "label": "階段を使う",
+        "result": {
+          "text": "階段は思ったより長かった。",
+          "effects": {
+            "hp": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dc_laundry",
+    "location": "danchi",
+    "title": "ベランダの洗濯物",
+    "cooldown": 4,
+    "text": "どのベランダにも、同じ子ども服が干してある。",
+    "choices": [
+      {
+        "label": "数を数える",
+        "check": {
+          "stat": "int",
+          "diff": 7
+        },
+        "success": {
+          "text": "全部で六十着。六十年前の今日、村が沈んだ日の数だ。",
+          "effects": {
+            "exp": 4
+          }
+        },
+        "failure": {
+          "text": "数えるたびに数が合わない。",
+          "effects": {
+            "san": -3
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "dc_dinner",
+    "location": "danchi",
+    "title": "隣人の夕食会",
+    "art": "door",
+    "requires": {
+      "time": "夜"
+    },
+    "cooldown": 3,
+    "text": "「よかったら、晩ごはんでもどう？」隣人が手招きしている。",
+    "choices": [
+      {
+        "label": "ごちそうになる",
+        "check": {
+          "stat": "luk",
+          "diff": 9
+        },
+        "success": {
+          "text": "普通の肉じゃがだった。おいしかった。",
+          "effects": {
+            "hp": 15,
+            "san": 3
+          }
+        },
+        "failure": {
+          "text": "鍋の中から指が出てきた。隣人の口が裂けていく。",
+          "effects": {
+            "battle": "grinning_neighbor"
+          }
+        }
+      },
+      {
+        "label": "丁寧に断る",
+        "result": {
+          "text": "隣人は笑顔のまま、ドアを閉めなかった。",
+          "effects": {
+            "san": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lb_study",
+    "location": "library",
+    "title": "閲覧室",
+    "art": "library",
+    "cooldown": 5,
+    "weight": 1.2,
+    "text": "静かな閲覧室で、資料を読みふける。",
+    "choices": [
+      {
+        "label": "民俗学の本を読む",
+        "check": {
+          "stat": "int",
+          "diff": 8
+        },
+        "success": {
+          "text": "知識が身についた。",
+          "effects": {
+            "stats": {
+              "int": 1
+            },
+            "exp": 3
+          }
+        },
+        "failure": {
+          "text": "難しすぎた。それでも少しは学べた。",
+          "effects": {
+            "exp": 4
+          }
+        }
+      },
+      {
+        "label": "護身術の本を読む",
+        "check": {
+          "stat": "dex",
+          "diff": 8
+        },
+        "success": {
+          "text": "体の動かし方がわかった気がする。",
+          "effects": {
+            "stats": {
+              "dex": 1
+            },
+            "exp": 3
+          }
+        },
+        "failure": {
+          "text": "本のとおりには動けなかった。",
+          "effects": {
+            "exp": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lb_whisper",
+    "location": "library",
+    "title": "司書のささやき",
+    "cooldown": 4,
+    "text": "背後から、司書がささやいた。\n「ねえ、その本、もう返した？」",
+    "choices": [
+      {
+        "label": "返したと答える",
+        "result": {
+          "text": "「そう。じゃあ、あれはだれが借りたのかしら」",
+          "effects": {
+            "san": -3,
+            "exp": 2
+          }
+        }
+      },
+      {
+        "label": "司書の机を調べる",
+        "requires": {
+          "notItems": "glasses"
+        },
+        "check": {
+          "stat": "int",
+          "diff": 9
+        },
+        "success": {
+          "text": "引き出しに、度の強い眼鏡が入っていた。",
+          "effects": {
+            "item": "glasses",
+            "exp": 3
+          }
+        },
+        "failure": {
+          "text": "司書がすぐ後ろに立っていた。",
+          "effects": {
+            "san": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lb_pages",
+    "location": "library",
+    "title": "動く頁",
+    "requires": {
+      "minDay": 6
+    },
+    "cooldown": 4,
+    "text": "書架の本が、ひとりでにめくれている。",
+    "choices": [
+      {
+        "label": "本を閉じる",
+        "result": {
+          "text": "本の中から頁の塊が飛び出してきた！",
+          "effects": {
+            "battle": "page_eater"
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr_herbs",
+    "location": "forest",
+    "title": "山菜",
+    "cooldown": 3,
+    "text": "木陰に山菜が群生している。",
+    "choices": [
+      {
+        "label": "食べられるものを選ぶ",
+        "check": {
+          "stat": "int",
+          "diff": 7
+        },
+        "success": {
+          "text": "おいしい山菜だった。体に力がわく。",
+          "effects": {
+            "hp": 12,
+            "exp": 2
+          }
+        },
+        "failure": {
+          "text": "毒のある草が混じっていた。",
+          "effects": {
+            "hp": -5
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr_hut",
+    "location": "forest",
+    "title": "猟師小屋",
+    "requires": {
+      "notItems": "shotgun",
+      "minDay": 5
+    },
+    "cooldown": 3,
+    "text": "森の中に、朽ちかけた猟師小屋がある。",
+    "choices": [
+      {
+        "label": "中を探す",
+        "check": {
+          "stat": "luk",
+          "diff": 8
+        },
+        "success": {
+          "text": "壁に古い猟銃が掛けてあった。手入れすれば使えそうだ。",
+          "effects": {
+            "item": "shotgun",
+            "exp": 5
+          }
+        },
+        "failure": {
+          "text": "床下から影の犬が飛び出してきた！",
+          "effects": {
+            "battle": "shadow_dog"
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr_training",
+    "location": "forest",
+    "title": "森の鍛錬",
+    "cooldown": 5,
+    "weight": 1.2,
+    "text": "人のいない森の中。体を鍛えるにはちょうどいい。",
+    "choices": [
+      {
+        "label": "木を相手に打ち込む",
+        "check": {
+          "stat": "str",
+          "diff": 8
+        },
+        "success": {
+          "text": "腕っぷしが強くなった。",
+          "effects": {
+            "stats": {
+              "str": 1
+            },
+            "exp": 3
+          }
+        },
+        "failure": {
+          "text": "手を痛めたが、少しは鍛えられた。",
+          "effects": {
+            "exp": 4,
+            "hp": -2
+          }
+        }
+      },
+      {
+        "label": "倒木の上を走る",
+        "check": {
+          "stat": "dex",
+          "diff": 8
+        },
+        "success": {
+          "text": "身のこなしが軽くなった。",
+          "effects": {
+            "stats": {
+              "dex": 1
+            },
+            "exp": 3
+          }
+        },
+        "failure": {
+          "text": "転んだが、少しは鍛えられた。",
+          "effects": {
+            "exp": 4,
+            "hp": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr_treewoman",
+    "location": "forest",
+    "title": "樹の女",
+    "art": "forest",
+    "requires": {
+      "minDay": 5
+    },
+    "cooldown": 3,
+    "text": "一本の木の幹に、女の顔が浮かんでいる。",
+    "choices": [
+      {
+        "label": "戦う",
+        "result": {
+          "text": "女がゆっくりと幹から身を起こす。",
+          "effects": {
+            "battle": "tree_woman"
+          }
+        }
+      },
+      {
+        "label": "そっと離れる",
+        "check": {
+          "stat": "dex",
+          "diff": 9
+        },
+        "success": {
+          "text": "気づかれなかった。",
+          "effects": {
+            "exp": 3
+          }
+        },
+        "failure": {
+          "text": "足元に根が絡みついた！",
+          "effects": {
+            "battle": "tree_woman"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dm_fisher",
+    "location": "dam",
+    "title": "釣り人",
+    "cooldown": 3,
+    "text": "ダムの縁で、老人が釣り糸を垂れている。\n「この湖じゃ、目玉しか釣れねえよ」",
+    "choices": [
+      {
+        "label": "釣りを手伝う",
+        "check": {
+          "stat": "dex",
+          "diff": 8
+        },
+        "success": {
+          "text": "大物がかかった。老人は礼にと小遣いをくれた。",
+          "effects": {
+            "money": 60,
+            "exp": 3
+          }
+        },
+        "failure": {
+          "text": "釣れたのは魚ではなかった！",
+          "effects": {
+            "battle": "drowned"
+          }
+        }
+      },
+      {
+        "label": "話を聞く",
+        "result": {
+          "text": "「六十年前、わしは村が沈むのを見た。鐘が鳴っとった」",
+          "effects": {
+            "exp": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dm_corpse",
+    "location": "dam",
+    "title": "打ち上げられたもの",
+    "requires": {
+      "minDay": 10
+    },
+    "cooldown": 3,
+    "text": "岸に、何かが打ち上げられている。人の形をしている。",
+    "choices": [
+      {
+        "label": "近づく",
+        "result": {
+          "text": "それが起き上がった！",
+          "effects": {
+            "battle": "drowned"
+          }
+        }
+      },
+      {
+        "label": "今は立ち去る",
+        "result": {
+          "text": "嫌な予感がして、その場を離れた。",
+          "effects": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "hm_call",
+    "location": "home",
+    "title": "ミオからの電話",
+    "art": "phone",
+    "once": true,
+    "requires": {
+      "minDay": 10
+    },
+    "text": "夜、借家の黒電話が鳴った。\n「……来ないで。でも……来て」\nミオの声だった。",
+    "choices": [
+      {
+        "label": "「必ず行く」と答える",
+        "result": {
+          "text": "電話は切れた。でも胸の奥に、小さな火がともった。",
+          "effects": {
+            "san": 8,
+            "maxsan": 3,
+            "exp": 5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hm_closet",
+    "location": "home",
+    "title": "押し入れの音",
+    "art": "door",
+    "cooldown": 4,
+    "text": "押し入れの中から、かりかりと引っかく音がする。",
+    "choices": [
+      {
+        "label": "開ける",
+        "check": {
+          "stat": "str",
+          "diff": 6
+        },
+        "success": {
+          "text": "鼠だった。ほっとした。",
+          "effects": {
+            "exp": 2
+          }
+        },
+        "failure": {
+          "text": "黒い虫があふれ出した！",
+          "effects": {
+            "battle": "bug_swarm"
+          }
+        }
+      },
+      {
+        "label": "ガムテープでふさぐ",
+        "result": {
+          "text": "音は朝まで続いた。",
+          "effects": {
+            "san": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hm_training",
+    "location": "home",
+    "title": "借家での鍛錬",
+    "art": "home",
+    "cooldown": 4,
+    "weight": 1.3,
+    "text": "狭い部屋で、できることをする。",
+    "choices": [
+      {
+        "label": "腕立て伏せ",
+        "check": {
+          "stat": "str",
+          "diff": 8
+        },
+        "success": {
+          "text": "力がついた。",
+          "effects": {
+            "stats": {
+              "str": 1
+            }
+          }
+        },
+        "failure": {
+          "text": "すぐにへばった。",
+          "effects": {
+            "exp": 3
+          }
+        }
+      },
+      {
+        "label": "ミオの手紙を読み返す",
+        "check": {
+          "stat": "int",
+          "diff": 8
+        },
+        "success": {
+          "text": "手がかりに気づいた。",
+          "effects": {
+            "stats": {
+              "int": 1
+            }
+          }
+        },
+        "failure": {
+          "text": "涙で字がにじんだ。",
+          "effects": {
+            "exp": 3,
+            "san": 2
+          }
+        }
+      },
+      {
+        "label": "部屋の片付け",
+        "check": {
+          "stat": "luk",
+          "diff": 8
+        },
+        "success": {
+          "text": "畳の下からへそくりが出てきた。",
+          "effects": {
+            "money": 50,
+            "stats": {
+              "luk": 1
+            }
+          }
+        },
+        "failure": {
+          "text": "ほこりまみれになった。",
+          "effects": {
+            "exp": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hm_mirror",
+    "location": "home",
+    "title": "洗面所の鏡",
+    "art": "mirror",
+    "requires": {
+      "minDay": 7
+    },
+    "cooldown": 5,
+    "text": "顔を洗って鏡を見る。\n映った自分が、一拍遅れてまばたきした。",
+    "choices": [
+      {
+        "label": "見つめ返す",
+        "check": {
+          "stat": "int",
+          "diff": 9
+        },
+        "success": {
+          "text": "鏡の自分が先に目をそらした。勝った気がする。",
+          "effects": {
+            "exp": 5,
+            "maxsan": 1
+          }
+        },
+        "failure": {
+          "text": "鏡の中の自分が笑った。自分は笑っていないのに。",
+          "effects": {
+            "san": -5
+          }
+        }
+      },
+      {
+        "label": "鏡に布をかける",
+        "result": {
+          "text": "その夜はぐっすり眠れた。",
+          "effects": {
+            "san": 2
+          }
+        }
+      }
+    ]
+  }
+]

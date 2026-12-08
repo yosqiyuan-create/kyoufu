@@ -1,0 +1,114 @@
+[
+  {
+    "id": "home",
+    "name": "借家",
+    "art": "home",
+    "text": "町はずれの古い借家。畳はしめっている。",
+    "services": [
+      {
+        "label": "眠る",
+        "text": "布団にもぐり、目を閉じる。天井のしみが、顔の形に見えた。",
+        "effects": {
+          "hp": "45%",
+          "san": "25%"
+        }
+      }
+    ]
+  },
+  {
+    "id": "school",
+    "name": "灰ヶ沢中学校",
+    "art": "school",
+    "text": "三年前に閉校した中学校。鍵はなぜか開いている。"
+  },
+  {
+    "id": "hospital",
+    "name": "灰ヶ沢病院",
+    "art": "hospital",
+    "text": "町で唯一の病院。廊下の蛍光灯が一本だけ瞬いている。",
+    "services": [
+      {
+        "label": "治療を受ける",
+        "cost": 40,
+        "text": "無口な医師が、黙って傷を縫った。",
+        "effects": {
+          "hp": "100%"
+        }
+      },
+      {
+        "label": "薬をもらう",
+        "cost": 30,
+        "text": "白い錠剤を三つ。飲むと頭の中の雑音が静まった。",
+        "effects": {
+          "san": "40%"
+        }
+      }
+    ]
+  },
+  {
+    "id": "shrine",
+    "name": "水分神社",
+    "art": "shrine",
+    "text": "湖を見下ろす古い神社。狛犬の片方には頭がない。",
+    "services": [
+      {
+        "label": "お祓いを受ける",
+        "cost": 50,
+        "text": "榊が振られるたび、肩が軽くなっていく。",
+        "effects": {
+          "san": "60%"
+        }
+      }
+    ]
+  },
+  {
+    "id": "shotengai",
+    "name": "かすみ通り商店街",
+    "art": "shotengai",
+    "text": "シャッターの目立つ商店街。開いている店は数えるほど。",
+    "services": [
+      {
+        "label": "雑貨屋に入る",
+        "shop": true,
+        "free": true,
+        "title": "雑貨屋 よろづ",
+        "art": "shotengai"
+      }
+    ]
+  },
+  {
+    "id": "station",
+    "name": "灰ヶ沢駅",
+    "art": "station",
+    "text": "一日に四本しか電車が来ない無人駅。"
+  },
+  {
+    "id": "danchi",
+    "name": "湖畔団地",
+    "art": "danchi",
+    "text": "五棟並んだ古い団地。住人は少ないはずなのに、洗濯物が多い。"
+  },
+  {
+    "id": "library",
+    "name": "町立図書館",
+    "art": "library",
+    "text": "郷土資料がそろった小さな図書館。司書がひとりいる。"
+  },
+  {
+    "id": "forest",
+    "name": "裏山の森",
+    "art": "forest",
+    "text": "神社の裏から続く森。昼でも暗い。"
+  },
+  {
+    "id": "dam",
+    "name": "灰ヶ沢ダム",
+    "art": "dam",
+    "text": "町の上に広がるダム湖。この下に、かつての村が眠っている。",
+    "requires": {
+      "flags": [
+        "dam_open"
+      ]
+    }
+  }
+]

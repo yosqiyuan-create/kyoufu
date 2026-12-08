@@ -1,0 +1,403 @@
+[
+  {
+    "id": "umbrella",
+    "name": "こうもり傘",
+    "type": "weapon",
+    "atk": 1,
+    "price": 30,
+    "text": "骨の折れた古い傘。ないよりはまし。"
+  },
+  {
+    "id": "bokuto",
+    "name": "木刀",
+    "type": "weapon",
+    "atk": 3,
+    "price": 90,
+    "text": "修学旅行の土産物。手になじむ。"
+  },
+  {
+    "id": "kitchen_knife",
+    "name": "出刃包丁",
+    "type": "weapon",
+    "atk": 3,
+    "price": 110,
+    "text": "よく研がれている。",
+    "bonus": {
+      "dex": 1
+    }
+  },
+  {
+    "id": "bat",
+    "name": "金属バット",
+    "type": "weapon",
+    "atk": 5,
+    "price": 220,
+    "text": "へこみがある。前の持ち主は何を叩いたのか。",
+    "shopDay": 4
+  },
+  {
+    "id": "pipe",
+    "name": "鉄パイプ",
+    "type": "weapon",
+    "atk": 6,
+    "price": 300,
+    "text": "重い。振るたびに腕が鳴る。",
+    "shopDay": 8,
+    "bonus": {
+      "dex": -1
+    }
+  },
+  {
+    "id": "nata",
+    "name": "鉈",
+    "type": "weapon",
+    "atk": 8,
+    "price": 480,
+    "text": "枝打ち用の鉈。刃に古い錆。",
+    "shopDay": 13
+  },
+  {
+    "id": "shotgun",
+    "name": "古い猟銃",
+    "type": "weapon",
+    "atk": 12,
+    "price": 0,
+    "text": "弾は数発しかないが、手入れすれば使える。",
+    "value": 300,
+    "noShop": true,
+    "bonus": {
+      "dex": -1
+    }
+  },
+  {
+    "id": "holy_sword",
+    "name": "清めの短刀",
+    "type": "weapon",
+    "atk": 7,
+    "price": 0,
+    "text": "神社に伝わる短刀。霊にもよく効く。",
+    "holy": 5,
+    "value": 400,
+    "noShop": true
+  },
+  {
+    "id": "bone_spear",
+    "name": "骨の槍",
+    "type": "weapon",
+    "atk": 10,
+    "price": 0,
+    "text": "湖底の骨を削った槍。持つと少し寒い。",
+    "holy": 3,
+    "value": 300,
+    "noShop": true,
+    "bonus": {
+      "luk": -1
+    }
+  },
+  {
+    "id": "coat",
+    "name": "厚手のコート",
+    "type": "armor",
+    "def": 1,
+    "price": 60,
+    "text": "冷える夜にはこれが一番。"
+  },
+  {
+    "id": "leather",
+    "name": "革ジャンパー",
+    "type": "armor",
+    "def": 2,
+    "price": 160,
+    "text": "擦り切れているが丈夫。",
+    "shopDay": 3
+  },
+  {
+    "id": "helmet_set",
+    "name": "工事用ヘルメットと胸当て",
+    "type": "armor",
+    "def": 4,
+    "price": 360,
+    "text": "見た目は悪いが命には代えられない。",
+    "shopDay": 9,
+    "bonus": {
+      "dex": -1
+    }
+  },
+  {
+    "id": "vest",
+    "name": "防刃ベスト",
+    "type": "armor",
+    "def": 5,
+    "price": 520,
+    "text": "警備会社の払い下げ品。",
+    "shopDay": 15
+  },
+  {
+    "id": "miko_robe",
+    "name": "白い装束",
+    "type": "armor",
+    "def": 3,
+    "price": 0,
+    "text": "神社の奥にあった装束。心が落ち着く。",
+    "ward": 2,
+    "value": 250,
+    "noShop": true
+  },
+  {
+    "id": "omamori",
+    "name": "交通安全のお守り",
+    "type": "charm",
+    "price": 40,
+    "text": "気休めでも、気は休まる。",
+    "ward": 1
+  },
+  {
+    "id": "juzu",
+    "name": "数珠",
+    "type": "charm",
+    "price": 150,
+    "text": "祖母の形見に似ている。",
+    "holy": 2,
+    "shopDay": 5
+  },
+  {
+    "id": "lucky_cat",
+    "name": "招き猫の根付",
+    "type": "charm",
+    "price": 120,
+    "text": "金色の塗りがはげかけている。",
+    "bonus": {
+      "luk": 2
+    },
+    "shopDay": 2
+  },
+  {
+    "id": "glasses",
+    "name": "度の強い眼鏡",
+    "type": "charm",
+    "price": 130,
+    "text": "かけると細かい字がよく読める。",
+    "bonus": {
+      "int": 2
+    },
+    "shopDay": 6
+  },
+  {
+    "id": "sneakers",
+    "name": "新しい運動靴",
+    "type": "charm",
+    "price": 140,
+    "text": "足が軽い。",
+    "bonus": {
+      "dex": 2
+    },
+    "shopDay": 6
+  },
+  {
+    "id": "kagami",
+    "name": "曇った手鏡",
+    "type": "charm",
+    "price": 0,
+    "text": "映るのは自分だけ……のはず。",
+    "ward": 3,
+    "holy": 2,
+    "value": 300,
+    "noShop": true
+  },
+  {
+    "id": "mio_ribbon",
+    "name": "ミオの髪留め",
+    "type": "charm",
+    "price": 0,
+    "text": "握ると、なつかしい声が聞こえる気がする。",
+    "ward": 2,
+    "bonus": {
+      "luk": 2
+    },
+    "value": 0,
+    "noShop": true
+  },
+  {
+    "id": "bandage",
+    "name": "絆創膏",
+    "type": "use",
+    "price": 15,
+    "text": "小さな傷に。",
+    "effects": {
+      "hp": 8
+    }
+  },
+  {
+    "id": "firstaid",
+    "name": "救急箱",
+    "type": "use",
+    "price": 60,
+    "text": "ひと通りの手当てができる。",
+    "effects": {
+      "hp": 25
+    },
+    "shopDay": 2
+  },
+  {
+    "id": "drink",
+    "name": "栄養ドリンク",
+    "type": "use",
+    "price": 35,
+    "text": "甘ったるい。",
+    "effects": {
+      "hp": 12,
+      "san": 3
+    }
+  },
+  {
+    "id": "pills",
+    "name": "精神安定剤",
+    "type": "use",
+    "price": 70,
+    "text": "飲むと世界が少し遠くなる。",
+    "effects": {
+      "san": 15
+    },
+    "shopDay": 3
+  },
+  {
+    "id": "incense",
+    "name": "線香",
+    "type": "use",
+    "price": 25,
+    "text": "煙の匂いで落ち着く。",
+    "effects": {
+      "san": 8
+    }
+  },
+  {
+    "id": "cigarette",
+    "name": "古い煙草",
+    "type": "use",
+    "price": 20,
+    "text": "しけっている。",
+    "effects": {
+      "san": 6,
+      "hp": -2
+    }
+  },
+  {
+    "id": "onigiri",
+    "name": "おにぎり",
+    "type": "use",
+    "price": 12,
+    "text": "梅干し入り。",
+    "effects": {
+      "hp": 5,
+      "san": 2
+    }
+  },
+  {
+    "id": "salt",
+    "name": "清めの塩",
+    "type": "use",
+    "price": 40,
+    "text": "霊に投げつける。",
+    "damage": 14,
+    "spiritOnly": true,
+    "field": false
+  },
+  {
+    "id": "ofuda",
+    "name": "お札",
+    "type": "use",
+    "price": 120,
+    "text": "霊を強く打つ。",
+    "damage": 30,
+    "spiritOnly": true,
+    "field": false,
+    "shopDay": 7
+  },
+  {
+    "id": "firecracker",
+    "name": "爆竹",
+    "type": "use",
+    "price": 50,
+    "text": "大きな音で相手をひるませ、逃げる隙を作る。",
+    "damage": 6,
+    "escape": true,
+    "field": false
+  },
+  {
+    "id": "molotov",
+    "name": "火炎瓶",
+    "type": "use",
+    "price": 150,
+    "text": "危険な代物。",
+    "damage": 28,
+    "field": false,
+    "shopDay": 10
+  },
+  {
+    "id": "holy_water",
+    "name": "御神水",
+    "type": "use",
+    "price": 0,
+    "text": "神社の湧き水。心も体も洗われる。",
+    "effects": {
+      "hp": 20,
+      "san": 20
+    },
+    "value": 120,
+    "noShop": true
+  },
+  {
+    "id": "old_key",
+    "name": "錆びた鍵",
+    "type": "key",
+    "text": "「4」と刻まれた古い鍵。"
+  },
+  {
+    "id": "ticket",
+    "name": "黄ばんだ切符",
+    "type": "key",
+    "text": "行き先は「水底」。そんな駅はない。"
+  },
+  {
+    "id": "diary",
+    "name": "神主の日記",
+    "type": "key",
+    "text": "最後の頁は水でにじんで読めない。"
+  },
+  {
+    "id": "roster",
+    "name": "古い名簿",
+    "type": "key",
+    "text": "卒業生の名簿。一人分だけ名前が塗りつぶされている。"
+  },
+  {
+    "id": "karte",
+    "name": "カルテの束",
+    "type": "key",
+    "text": "同じ日付、同じ症状。「目が増える」。"
+  },
+  {
+    "id": "photo",
+    "name": "古い集合写真",
+    "type": "key",
+    "text": "沈む前の村の写真。全員の目が黒く塗られている。"
+  },
+  {
+    "id": "bell_clapper",
+    "name": "鐘の舌",
+    "type": "key",
+    "text": "沈んだ村の鐘の一部。冷たい。"
+  },
+  {
+    "id": "doll_head",
+    "name": "人形の首",
+    "type": "key",
+    "text": "ミオに似ている気がする。"
+  },
+  {
+    "id": "map",
+    "name": "手書きの地図",
+    "type": "key",
+    "text": "ダムの点検路への道が描かれている。"
+  }
+]

@@ -1,0 +1,510 @@
+[
+  {
+    "id": "shadow_dog",
+    "name": "影の犬",
+    "art": "dog",
+    "hp": 14,
+    "atk": 4,
+    "def": 0,
+    "dex": 4,
+    "exp": 6,
+    "money": 10,
+    "intro": "路地の暗がりから、影だけの犬が這い出してきた。",
+    "drops": [
+      {
+        "item": "onigiri",
+        "rate": 0.2
+      }
+    ]
+  },
+  {
+    "id": "crow_swarm",
+    "name": "目玉のカラス",
+    "art": "swarm",
+    "hp": 12,
+    "atk": 3,
+    "def": 0,
+    "dex": 6,
+    "exp": 5,
+    "money": 5,
+    "intro": "電線のカラスがいっせいに振り向いた。すべての顔が目玉だった。",
+    "fear": 2
+  },
+  {
+    "id": "bug_swarm",
+    "name": "黒い虫の群れ",
+    "art": "swarm",
+    "hp": 18,
+    "atk": 4,
+    "def": 0,
+    "dex": 3,
+    "exp": 7,
+    "money": 0,
+    "intro": "床下から、黒い虫が波のように湧き出した。",
+    "fear": 2
+  },
+  {
+    "id": "umbrella_woman",
+    "name": "傘の女",
+    "art": "ghost:umbrella",
+    "hp": 20,
+    "atk": 5,
+    "def": 1,
+    "dex": 4,
+    "exp": 10,
+    "money": 15,
+    "spirit": true,
+    "fear": 3,
+    "intro": "晴れているのに、赤い傘の女が立っている。",
+    "skills": [
+      {
+        "name": "雨音",
+        "rate": 0.2,
+        "text": "耳元で雨音が鳴りやまない。",
+        "san": 4
+      }
+    ],
+    "drops": [
+      {
+        "item": "umbrella",
+        "rate": 0.3
+      }
+    ]
+  },
+  {
+    "id": "faceless",
+    "name": "顔のない通行人",
+    "art": "human:faceless",
+    "hp": 22,
+    "atk": 6,
+    "def": 1,
+    "dex": 3,
+    "exp": 11,
+    "money": 25,
+    "intro": "すれ違った男には、顔がなかった。",
+    "fear": 2
+  },
+  {
+    "id": "grinning_neighbor",
+    "name": "笑う隣人",
+    "art": "human:grin",
+    "hp": 26,
+    "atk": 7,
+    "def": 1,
+    "dex": 4,
+    "exp": 13,
+    "money": 30,
+    "intro": "「こんばんは」隣人は口が裂けるほど笑っている。",
+    "fear": 3,
+    "skills": [
+      {
+        "name": "笑い声",
+        "rate": 0.2,
+        "text": "笑い声が頭の中で反響する。",
+        "san": 4
+      }
+    ]
+  },
+  {
+    "id": "stitched",
+    "name": "縫い合わされた患者",
+    "art": "human:stitched",
+    "hp": 32,
+    "atk": 7,
+    "def": 2,
+    "dex": 2,
+    "exp": 16,
+    "money": 20,
+    "intro": "包帯の下は、何人分もの体を縫い合わせたものだった。",
+    "fear": 3,
+    "drops": [
+      {
+        "item": "firstaid",
+        "rate": 0.4
+      }
+    ]
+  },
+  {
+    "id": "headless_carrier",
+    "name": "首なし配達人",
+    "art": "human:headless:cap",
+    "hp": 28,
+    "atk": 8,
+    "def": 2,
+    "dex": 5,
+    "exp": 15,
+    "money": 40,
+    "intro": "自転車のベルが鳴る。配達人には首がなかった。",
+    "drops": [
+      {
+        "item": "drink",
+        "rate": 0.5
+      }
+    ]
+  },
+  {
+    "id": "drowned",
+    "name": "水底の使い",
+    "art": "fish",
+    "hp": 30,
+    "atk": 8,
+    "def": 2,
+    "dex": 3,
+    "exp": 16,
+    "money": 30,
+    "intro": "ずぶ濡れの何かが、水たまりから立ち上がった。",
+    "fear": 3,
+    "drops": [
+      {
+        "item": "holy_water",
+        "rate": 0.15
+      }
+    ]
+  },
+  {
+    "id": "fridge_thing",
+    "name": "冷蔵庫の中身",
+    "art": "meat",
+    "hp": 34,
+    "atk": 9,
+    "def": 3,
+    "dex": 2,
+    "exp": 18,
+    "money": 35,
+    "intro": "業務用冷蔵庫の扉が内側から開いた。",
+    "fear": 4
+  },
+  {
+    "id": "dolls",
+    "name": "並ぶ人形たち",
+    "art": "dolls",
+    "hp": 30,
+    "atk": 6,
+    "def": 1,
+    "dex": 6,
+    "exp": 17,
+    "money": 20,
+    "spirit": true,
+    "fear": 4,
+    "intro": "棚の人形がいっせいに首をかしげた。",
+    "skills": [
+      {
+        "name": "合唱",
+        "rate": 0.25,
+        "text": "人形たちが声をそろえて名前を呼ぶ。",
+        "san": 5
+      }
+    ]
+  },
+  {
+    "id": "wet_child",
+    "name": "濡れた子ども",
+    "art": "ghost:faceless",
+    "hp": 22,
+    "atk": 5,
+    "def": 0,
+    "dex": 7,
+    "exp": 12,
+    "money": 0,
+    "spirit": true,
+    "fear": 4,
+    "intro": "「あそぼ」ずぶ濡れの子どもが手を伸ばす。"
+  },
+  {
+    "id": "tree_woman",
+    "name": "樹の女",
+    "art": "tree",
+    "hp": 40,
+    "atk": 8,
+    "def": 2,
+    "dex": 3,
+    "exp": 22,
+    "money": 0,
+    "spirit": true,
+    "fear": 4,
+    "intro": "幹に埋まった女が、ゆっくりと顔を上げた。",
+    "skills": [
+      {
+        "name": "根",
+        "rate": 0.25,
+        "text": "地面から根が伸び、足に絡みつく！",
+        "hp": 10
+      }
+    ],
+    "drops": [
+      {
+        "item": "incense",
+        "rate": 0.6
+      }
+    ]
+  },
+  {
+    "id": "page_eater",
+    "name": "頁喰い",
+    "art": "page",
+    "hp": 36,
+    "atk": 7,
+    "def": 1,
+    "dex": 5,
+    "exp": 20,
+    "money": 10,
+    "spirit": true,
+    "fear": 5,
+    "intro": "本の頁が寄り集まり、口のある塊になった。",
+    "skills": [
+      {
+        "name": "忘却",
+        "rate": 0.25,
+        "text": "覚えていたはずのことが、喰われていく。",
+        "san": 6
+      }
+    ]
+  },
+  {
+    "id": "choir_shadow",
+    "name": "合唱する影",
+    "art": "ghost",
+    "hp": 36,
+    "atk": 7,
+    "def": 2,
+    "dex": 4,
+    "exp": 30,
+    "money": 20,
+    "spirit": true,
+    "fear": 5,
+    "intro": "音楽室の影たちが、口を開けて歌い出した。",
+    "skills": [
+      {
+        "name": "讃美歌",
+        "rate": 0.25,
+        "text": "聞いたことのない歌が胸を締めつける。",
+        "san": 6
+      }
+    ],
+    "defeat": "歌声がふつりと途切れた。"
+  },
+  {
+    "id": "ward_patient",
+    "name": "霊安室の主",
+    "art": "human:stitched:dark",
+    "hp": 46,
+    "atk": 9,
+    "def": 3,
+    "dex": 3,
+    "exp": 34,
+    "money": 50,
+    "fear": 5,
+    "intro": "ストレッチャーの上で、白い布がむくりと起き上がった。",
+    "skills": [
+      {
+        "name": "抱擁",
+        "rate": 0.2,
+        "text": "冷たい腕に締めつけられる！",
+        "hp": 12
+      }
+    ],
+    "drops": [
+      {
+        "item": "firstaid",
+        "rate": 1
+      }
+    ]
+  },
+  {
+    "id": "hungry_god",
+    "name": "飢えた御神体",
+    "art": "face",
+    "hp": 48,
+    "atk": 9,
+    "def": 3,
+    "dex": 3,
+    "exp": 36,
+    "money": 0,
+    "spirit": true,
+    "fear": 6,
+    "intro": "本殿の奥で、木彫りの顔が口を開けた。",
+    "skills": [
+      {
+        "name": "喰らう",
+        "rate": 0.2,
+        "text": "見えない歯が肩に食い込む！",
+        "hp": 12
+      },
+      {
+        "name": "睨む",
+        "rate": 0.2,
+        "text": "その目に見られると、自分が薄くなる。",
+        "san": 6
+      }
+    ]
+  },
+  {
+    "id": "doll_master",
+    "name": "人形屋の主人",
+    "art": "human:grin:dark",
+    "hp": 50,
+    "atk": 10,
+    "def": 3,
+    "dex": 5,
+    "exp": 36,
+    "money": 80,
+    "fear": 5,
+    "intro": "主人の背中から、無数の糸が伸びていた。",
+    "skills": [
+      {
+        "name": "糸",
+        "rate": 0.25,
+        "text": "見えない糸が体を引き絞る！",
+        "hp": 11
+      }
+    ]
+  },
+  {
+    "id": "gate_face",
+    "name": "改札の顔",
+    "art": "face:bars",
+    "hp": 52,
+    "atk": 9,
+    "def": 4,
+    "dex": 2,
+    "exp": 38,
+    "money": 40,
+    "spirit": true,
+    "fear": 6,
+    "intro": "改札機が、巨大な顔に変わった。「切符を拝見」",
+    "skills": [
+      {
+        "name": "拝見",
+        "rate": 0.25,
+        "text": "「あなたの行き先は、水底です」",
+        "san": 7
+      }
+    ]
+  },
+  {
+    "id": "room404",
+    "name": "404号室の家族",
+    "art": "human:faceless:dark",
+    "hp": 52,
+    "atk": 9,
+    "def": 3,
+    "dex": 4,
+    "exp": 38,
+    "money": 60,
+    "fear": 5,
+    "intro": "食卓を囲んだ「家族」がいっせいにこちらを見た。",
+    "skills": [
+      {
+        "name": "おかえり",
+        "rate": 0.25,
+        "text": "「おかえり」その声に、帰りたくなってしまう。",
+        "san": 7
+      }
+    ]
+  },
+  {
+    "id": "library_keeper",
+    "name": "禁書の番人",
+    "art": "page",
+    "hp": 56,
+    "atk": 10,
+    "def": 3,
+    "dex": 4,
+    "exp": 40,
+    "money": 30,
+    "spirit": true,
+    "fear": 6,
+    "intro": "書架の奥から、頁でできた巨人が身を起こした。",
+    "skills": [
+      {
+        "name": "記述",
+        "rate": 0.25,
+        "text": "あなたの名前が頁に書き込まれていく。",
+        "san": 7
+      }
+    ]
+  },
+  {
+    "id": "hanging_tree",
+    "name": "首吊りの大樹",
+    "art": "tree:dark",
+    "hp": 60,
+    "atk": 11,
+    "def": 4,
+    "dex": 2,
+    "exp": 44,
+    "money": 0,
+    "spirit": true,
+    "fear": 6,
+    "intro": "大樹の枝から垂れた縄が、いっせいにこちらを向いた。",
+    "skills": [
+      {
+        "name": "縄",
+        "rate": 0.25,
+        "text": "縄が首に巻きついた！",
+        "hp": 14
+      }
+    ]
+  },
+  {
+    "id": "bell_keeper",
+    "name": "鐘守り",
+    "art": "fish",
+    "hp": 70,
+    "atk": 12,
+    "def": 4,
+    "dex": 4,
+    "exp": 52,
+    "money": 60,
+    "fear": 7,
+    "intro": "水の中から、鐘をかぶった巨体が現れた。",
+    "skills": [
+      {
+        "name": "鐘の音",
+        "rate": 0.25,
+        "text": "ゴォン……頭蓋の内側で鐘が鳴る。",
+        "san": 8
+      },
+      {
+        "name": "引きずり込む",
+        "rate": 0.15,
+        "text": "水の中へ引きずり込まれる！",
+        "hp": 16
+      }
+    ]
+  },
+  {
+    "id": "minasoko",
+    "name": "ミナソコ様",
+    "art": "boss",
+    "hp": 360,
+    "atk": 16,
+    "def": 4,
+    "dex": 5,
+    "exp": 0,
+    "money": 0,
+    "spirit": true,
+    "fear": 8,
+    "intro": "ミナソコ様が、目を開けた。",
+    "skills": [
+      {
+        "name": "凝視",
+        "rate": 0.25,
+        "text": "百の目がいっせいにあなたを見た。",
+        "san": 9
+      },
+      {
+        "name": "水圧",
+        "rate": 0.2,
+        "text": "湖の重さがのしかかる！",
+        "hp": 18
+      },
+      {
+        "name": "呑む",
+        "rate": 0.08,
+        "text": "泥が傷口のようにふさがっていく。",
+        "heal": 20
+      }
+    ]
+  }
+]

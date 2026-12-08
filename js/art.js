@@ -1,4 +1,4 @@
-/* 恐怖の町 - 白黒ドット絵の生成（すべてプログラムで描画するオリジナル絵） */
+/* 恐怖の町 - 白黒ペン画風イラストの生成（すべてプログラムで描画するオリジナル絵） */
 'use strict';
 const Art = (() => {
   const INK = [12, 10, 10], PAPER = [232, 226, 210];
@@ -6,22 +6,28 @@ const Art = (() => {
   function hash(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
+  // 描画バッファ：論理座標（128×80 など）で描き、内部では K 倍の解像度で濃淡を持つ
+  const K = 6;
   class Buf {
-    constructor(w, h, r) { this.w = w; this.h = h; this.d = new Float32Array(w * h); this.r = r; }
-    set(x, y, v) { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= this.w || y >= this.h) return; this.d[y * this.w + x] = v; }
-    add(x, y, v) { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= this.w || y >= this.h) return; const i = y * this.w + x; this.d[i] = Math.min(1, Math.max(0, this.d[i] + v)); }
+    constructor(w, h, r) { this.w = w; this.h = h; this.W = w * K; this.H = h * K; this.d = new Float32Array(this.W * this.H); this.r = r; }
+    px(X, Y, v) { X |= 0; Y |= 0; if (X < 0 || Y < 0 || X >= this.W || Y >= this.H) return; this.d[Y * this.W + X] = v; }
+    pxa(X, Y, v) { X |= 0; Y |= 0; if (X < 0 || Y < 0 || X >= this.W || Y >= this.H) return; const i = Y * this.W + X; this.d[i] = Math.min(1, Math.max(0, this.d[i] + v)); }
+    dot(X, Y, rad, v) { const r2 = rad * rad, R = Math.ceil(rad); for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) if (i * i + j * j <= r2) this.px(X + i, Y + j, v); }
+    set(x, y, v) { this.dot(x * K + K / 2, y * K + K / 2, K * .45, v); }
+    add(x, y, v) { for (let j = 0; j < K; j++) for (let i = 0; i < K; i++) this.pxa(x * K + i, y * K + j, v); }
     fill(v) { this.d.fill(v); return this; }
-    rect(x, y, w, h, v) { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.set(i, j, v); }
-    frame(x, y, w, h, v = 1) { this.line(x, y, x + w - 1, y, v); this.line(x, y + h - 1, x + w - 1, y + h - 1, v); this.line(x, y, x, y + h - 1, v); this.line(x + w - 1, y, x + w - 1, y + h - 1, v); }
-    ellipse(cx, cy, rx, ry, v) { for (let j = -ry; j <= ry; j++) for (let i = -rx; i <= rx; i++) if ((i * i) / (rx * rx + .01) + (j * j) / (ry * ry + .01) <= 1) this.set(cx + i, cy + j, v); }
-    ring(cx, cy, rx, ry, v) { const n = Math.max(24, (rx + ry) * 4); for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2; this.set(cx + Math.cos(a) * rx, cy + Math.sin(a) * ry, v); } }
-    line(x0, y0, x1, y1, v, th = 1) { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1); for (let k = 0; k <= n; k++) { const x = x0 + (x1 - x0) * k / n, y = y0 + (y1 - y0) * k / n; if (th <= 1) this.set(x, y, v); else this.rect(Math.round(x - th / 2), Math.round(y - th / 2), th, th, v); } }
-    poly(pts, v) { let minY = 1e9, maxY = -1e9; for (const p of pts) { minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]); } for (let y = Math.floor(minY); y <= maxY; y++) { const xs = []; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; if ((a[1] <= y && b[1] > y) || (b[1] <= y && a[1] > y)) xs.push(a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0])); } xs.sort((p, q) => p - q); for (let i = 0; i + 1 < xs.length; i += 2) for (let x = Math.ceil(xs[i]); x <= xs[i + 1]; x++) this.set(x, y, v); } }
-    grad(x, y, w, h, v0, v1, horiz) { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const t = horiz ? i / Math.max(1, w - 1) : j / Math.max(1, h - 1); this.set(x + i, y + j, v0 + (v1 - v0) * t); } }
+    rect(x, y, w, h, v) { const X0 = Math.round(x * K), Y0 = Math.round(y * K), X1 = Math.round((x + w) * K), Y1 = Math.round((y + h) * K); for (let Y = Y0; Y < Y1; Y++) for (let X = X0; X < X1; X++) this.px(X, Y, v); }
+    frame(x, y, w, h, v = 1) { this.line(x, y, x + w - .2, y, v); this.line(x, y + h - .2, x + w - .2, y + h - .2, v); this.line(x, y, x, y + h - .2, v); this.line(x + w - .2, y, x + w - .2, y + h - .2, v); }
+    ellipse(cx, cy, rx, ry, v) { const CX = (cx + .5) * K, CY = (cy + .5) * K, RX = (rx + .5) * K, RY = (ry + .5) * K; for (let Y = Math.floor(CY - RY); Y <= CY + RY; Y++) for (let X = Math.floor(CX - RX); X <= CX + RX; X++) { const a = (X - CX) / RX, b = (Y - CY) / RY; if (a * a + b * b <= 1) this.px(X, Y, v); } }
+    ring(cx, cy, rx, ry, v) { const n = Math.max(48, (rx + ry) * 10); let px = null; for (let k = 0; k <= n; k++) { const a = k / n * Math.PI * 2, x = cx + Math.cos(a) * rx, y = cy + Math.sin(a) * ry; if (px) this.line(px[0], px[1], x, y, v); px = [x, y]; } }
+    line(x0, y0, x1, y1, v, th = 1) { const rad = th <= 1 ? .8 + this.r() * .3 : th * K * .42; const X0 = (x0 + .5) * K, Y0 = (y0 + .5) * K, X1 = (x1 + .5) * K, Y1 = (y1 + .5) * K; const n = Math.max(Math.abs(X1 - X0), Math.abs(Y1 - Y0), 1); for (let k = 0; k <= n; k++) { const t = k / n, X = X0 + (X1 - X0) * t, Y = Y0 + (Y1 - Y0) * t; const taper = th <= 1 ? rad * (.55 + .45 * Math.sin(Math.PI * t)) : rad; this.dot(X, Y, Math.max(.6, taper), v); } }
+    poly(pts, v) { const P = pts.map(p => [(p[0] + .5) * K, (p[1] + .5) * K]); let minY = 1e9, maxY = -1e9; for (const p of P) { minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]); } for (let y = Math.floor(minY); y <= maxY; y++) { const xs = []; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; if ((a[1] <= y && b[1] > y) || (b[1] <= y && a[1] > y)) xs.push(a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0])); } xs.sort((p, q) => p - q); for (let i = 0; i + 1 < xs.length; i += 2) for (let x = Math.ceil(xs[i]); x <= xs[i + 1]; x++) this.px(x, y, v); } }
+    grad(x, y, w, h, v0, v1, horiz) { const X0 = Math.round(x * K), Y0 = Math.round(y * K), WW = Math.round(w * K), HH = Math.round(h * K); for (let j = 0; j < HH; j++) for (let i = 0; i < WW; i++) { const t = horiz ? i / Math.max(1, WW - 1) : j / Math.max(1, HH - 1); this.px(X0 + i, Y0 + j, v0 + (v1 - v0) * t); } }
     noise(x, y, w, h, amt) { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.add(i, j, (this.r() - .5) * amt); }
-    hatch(x, y, w, h, gap, v, slope = 1) { for (let k = -h; k < w + h; k += gap) for (let j = 0; j < h; j++) { const i = k + Math.round(j * slope); if (i >= 0 && i < w && this.r() > .15) this.set(x + i, y + j, v); } }
+    hatch(x, y, w, h, gap, v, slope = 1) { for (let k = -h * Math.abs(slope) - gap; k < w + h * Math.abs(slope); k += gap * .8) { let sx = x + k, sy = y, ex = x + k + h * slope, ey = y + h; if (this.r() < .12) continue; const c = this.clip(sx, sy, ex, ey, x, y, x + w, y + h); if (c) this.line(c[0], c[1], c[2], c[3], v); } }
+    clip(x0, y0, x1, y1, a, b, c, d) { let t0 = 0, t1 = 1; const dx = x1 - x0, dy = y1 - y0; const p = [-dx, dx, -dy, dy], q = [x0 - a, c - x0, y0 - b, d - y0]; for (let i = 0; i < 4; i++) { if (p[i] === 0) { if (q[i] < 0) return null; } else { const t = q[i] / p[i]; if (p[i] < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t); } } if (t0 > t1) return null; return [x0 + dx * t0, y0 + dy * t0, x0 + dx * t1, y0 + dy * t1]; }
     scratch(n, x, y, w, h, len, v = 1) { for (let k = 0; k < n; k++) { const sx = x + this.r() * w, sy = y + this.r() * h, a = this.r() * Math.PI * 2, l = len * (.5 + this.r()); this.line(sx, sy, sx + Math.cos(a) * l, sy + Math.sin(a) * l, v); } }
-    vignette(s = .7) { const cx = this.w / 2, cy = this.h / 2, m = Math.hypot(cx, cy); for (let j = 0; j < this.h; j++) for (let i = 0; i < this.w; i++) { const d = Math.hypot(i - cx, j - cy) / m; if (d > .55) this.add(i, j, (d - .55) * s * 2.2); } }
+    vignette(s = .7) { const cx = this.W / 2, cy = this.H / 2, m = Math.hypot(cx, cy); for (let Y = 0; Y < this.H; Y++) for (let X = 0; X < this.W; X++) { const d = Math.hypot(X - cx, Y - cy) / m; if (d > .6) this.pxa(X, Y, (d - .6) * s * 1.4); } }
     speed(cx, cy, n, inner, v = 1) { for (let k = 0; k < n; k++) { const a = this.r() * Math.PI * 2, r0 = inner + this.r() * 8; this.line(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0, cx + Math.cos(a) * 200, cy + Math.sin(a) * 200, v); } }
   }
 
@@ -72,18 +78,127 @@ const Art = (() => {
   S.death = b => { b.fill(.95); b.grad(0, 40, 128, 40, .9, 1); for (let k = 0; k < 30; k++) b.line(b.r() * 128, 0, b.r() * 128, 80, .8); S.hand ? null : 0; b.rect(56, 22, 16, 58, .1); b.frame(56, 22, 16, 58); for (let f = 0; f < 4; f++) { b.rect(54 + f * 5, 8 + f % 2 * 3, 4, 16, .1); b.frame(54 + f * 5, 8 + f % 2 * 3, 4, 16); } };
 
   // ---- 敵 ----
+  // ---- 描き込み用の部品 ----
+  function sphere(b, cx, cy, rx, ry, base, amp, lx = -.45, ly = -.55) {
+    const CX = (cx + .5) * K, CY = (cy + .5) * K, RX = rx * K, RY = ry * K;
+    for (let Y = Math.floor(CY - RY); Y <= CY + RY; Y++) for (let X = Math.floor(CX - RX); X <= CX + RX; X++) {
+      const nx = (X - CX) / RX, ny = (Y - CY) / RY, r2 = nx * nx + ny * ny; if (r2 > 1) continue;
+      const nz = Math.sqrt(1 - r2), lit = Math.max(0, nx * lx + ny * ly + nz * .7);
+      b.px(X, Y, Math.min(1, Math.max(0, base + amp * (1 - lit))));
+    }
+  }
+  function cyl(b, x0, y0, x1, y1, base, amp) { const X0 = Math.round(x0 * K), X1 = Math.round(x1 * K), Y0 = Math.round(y0 * K), Y1 = Math.round(y1 * K); for (let Y = Y0; Y < Y1; Y++) for (let X = X0; X < X1; X++) { if (b.d[Y * b.W + X] < 0) continue; const u = (X - X0) / Math.max(1, X1 - X0) * 2 - 1; b.px(X, Y, Math.min(1, base + amp * (Math.abs(u + .35) ** 1.6))); } }
+  function glow(b, cx, cy, r, v0, v1) { const CX = cx * K, CY = cy * K, R = r * K; for (let Y = 0; Y < b.H; Y++) for (let X = 0; X < b.W; X++) { const d = Math.min(1, Math.hypot(X - CX, Y - CY) / R); b.px(X, Y, v0 + (v1 - v0) * d * d); } }
+  function curve(b, x0, y0, cx, cy, x1, y1, v, th = 1) { const n = 14; let p = [x0, y0]; for (let k = 1; k <= n; k++) { const t = k / n, u = 1 - t; const q = [u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1]; b.line(p[0], p[1], q[0], q[1], v, th); p = q; } }
+  function strands(b, cx, top, w, n, len, v, sway = 6) { for (let k = 0; k < n; k++) { const t = k / (n - 1) - .5, x0 = cx + t * w * .6, x1 = cx + t * w * 1.3 + (b.r() - .5) * sway, l = len * (.75 + b.r() * .35); curve(b, x0, top, x0 + t * w * .9 + (b.r() - .5) * sway, top + l * .5, x1, top + l, v); } }
+  function fur(b, cx, cy, rx, ry, n, len, v) { for (let k = 0; k < n; k++) { const a = b.r() * Math.PI * 2, x = cx + Math.cos(a) * rx, y = cy + Math.sin(a) * ry, l = len * (.4 + b.r()); b.line(x, y, x + Math.cos(a + (b.r() - .5)) * l, y + Math.sin(a + (b.r() - .5)) * l, v); } }
+  function folds(b, x0, y0, x1, y1, n, v) { for (let k = 0; k < n; k++) { const x = x0 + b.r() * (x1 - x0), y = y0 + b.r() * (y1 - y0) * .5, l = (y1 - y0) * (.3 + b.r() * .5); curve(b, x, y, x + (b.r() - .5) * 8, y + l / 2, x + (b.r() - .5) * 6, Math.min(y1, y + l), v); } }
+  function socket(b, x, y, rx, ry, pupil = true) { sphere(b, x, y, rx + 1, ry + 1, .55, .45); b.ellipse(x, y, rx, ry, .97); if (pupil) { b.ellipse(x, y, Math.max(.6, rx * .3), Math.max(.6, ry * .4), .05); } }
+  function teeth(b, x, y, w, h, n) { b.ellipse(x, y, w, h, 1); for (let k = 0; k < n; k++) { const tx = x - w + (k + .5) * (2 * w / n); b.poly([[tx - w / n * .8, y - h], [tx + w / n * .8, y - h], [tx, y - h * .1]], .08); b.poly([[tx - w / n * .7, y + h], [tx + w / n * .7, y + h], [tx + .3, y + h * .2]], .12); } }
+  function rainLines(b, n, v = .9) { for (let k = 0; k < n; k++) { const x = b.r() * b.w * 1.2, y = b.r() * b.h; b.line(x, y, x - 3, y + 9, v); } }
+
+  // ---- 敵 ----
   const E = {};
-  E.ghost = (b, o) => { b.fill(.7); b.hatch(0, 0, 80, 80, 4, 1, 1.5); if (o.umbrella) { b.poly([[4, 16], [40, 0], [76, 16]], 1); b.line(40, 0, 40, 40, 1, 2); } b.poly([[26, 34], [54, 34], [64, 80], [16, 80]], .95); for (let k = -14; k <= 14; k++) b.line(40 + k * .7, 8, 40 + k * 1.4 + (b.r() - .5) * 4, 46 + b.r() * 26, 1); b.ellipse(40, 25, 7, 10, .02); b.ring(40, 25, 7, 10, 1); b.rect(33, 14, 14, 4, 1); for (let k = 0; k < 5; k++) b.line(34 + k * 3, 17, 34 + k * 3, 21 + (k % 2) * 4, 1); if (!o.faceless) { b.ellipse(37, 25, 1, 2, 1); b.ellipse(43, 25, 1, 2, 1); b.ellipse(40, 31, 2, 2, 1); b.line(38, 27, 37, 34, .6); } };
-  E.dog = (b, o) => { b.fill(.05); b.poly([[10, 40], [56, 34], [64, 44], [60, 58], [16, 58]], 1); b.poly([[52, 28], [72, 26], [78, 36], [70, 44], [56, 42]], 1); b.poly([[56, 28], [58, 18], [62, 27]], 1); b.poly([[64, 27], [68, 17], [70, 27]], 1); for (let k = 0; k < 4; k++) b.rect(16 + k * 12, 56, 3, 18, 1); b.line(10, 42, 2, 30, 1, 2); b.ellipse(66, 33, 2, 1, 0); b.set(67, 33, 1); for (let k = 0; k < 5; k++) b.line(68 + k * 2, 40, 68 + k * 2, 43, 0); b.scratch(16, 10, 30, 60, 30, 4, 1); };
-  E.swarm = (b, o) => { b.fill(.03); for (let k = 0; k < 240; k++) { const a = b.r() * Math.PI * 2, r = Math.pow(b.r(), .6) * 34; const x = 40 + Math.cos(a) * r, y = 40 + Math.sin(a) * r * .8; b.ellipse(x, y, 1, 1, 1); b.set(x - 2, y - 1, 1); b.set(x + 2, y - 1, 1); } eye(b, 40, 40, 5, 3, 0, false); };
-  E.human = (b, o) => { b.fill(o.dark ? .85 : .08); const v = o.dark ? .05 : 1; if (!o.headless) { b.ellipse(40, 18, 10, 12, o.dark ? .9 : .1); b.ring(40, 18, 10, 12, v); } else { for (let k = 0; k < 8; k++) b.line(34 + k * 1.5, 12, 34 + k * 1.5, 8 + b.r() * 4, v); } b.poly([[24, 30], [56, 30], [64, 80], [16, 80]], v); b.line(24, 32, 10, 64, v, 4); b.line(56, 32, 70, 64, v, 4); if (o.stitched) { for (let k = 0; k < 6; k++) { b.line(30, 36 + k * 7, 50, 34 + k * 7, o.dark ? 1 : 0); for (let j = 0; j < 6; j++) b.line(32 + j * 3, 34 + k * 7, 33 + j * 3, 38 + k * 7, o.dark ? 1 : 0); } } if (!o.headless) { if (o.grin) { b.ellipse(40, 23, 7, 3, v); for (let k = 0; k < 6; k++) b.line(34 + k * 2.4, 21, 34 + k * 2.4, 25, o.dark ? .9 : 0); eye(b, 35, 15, 2, 2, 1, false); eye(b, 45, 15, 2, 2, -1, false); } else if (o.faceless) { b.line(34, 18, 46, 18, .5); } else { b.ellipse(35, 16, 2, 1, v); b.ellipse(45, 16, 2, 1, v); b.line(37, 24, 43, 24, v); } } if (o.cap) b.rect(29, 6, 22, 5, v); };
-  E.dolls = (b, o) => { b.fill(.92); for (let k = 0; k < 6; k++) { const x = 12 + (k % 3) * 28, y = 16 + Math.floor(k / 3) * 34, s = .5 + b.r() * .3; b.ellipse(x, y, 9 * s + 3, 10 * s + 3, .05); b.ring(x, y, 9 * s + 3, 10 * s + 3, 1); b.rect(x - 7, y - 9, 14, 5, 1); b.ellipse(x - 3, y, 1, 2, 1); b.ellipse(x + 3, y, 1, 2, 1); b.line(x - 2, y + 5, x + 2, y + 5, 1); b.poly([[x - 7, y + 10], [x + 7, y + 10], [x + 10, y + 24], [x - 10, y + 24]], .7); } b.vignette(.5); };
-  E.tree = (b, o) => { b.fill(.1); b.rect(32, 0, 16, 80, .95); b.hatch(32, 0, 16, 80, 3, .2, 0); for (let k = 0; k < 10; k++) { const y = 10 + k * 7; b.line(40, y, 40 + (b.r() - .5) * 80, y - 10 - b.r() * 10, .95, 2); } b.ellipse(40, 30, 7, 9, .1); b.ellipse(37, 28, 1, 2, 1); b.ellipse(43, 28, 1, 2, 1); b.ellipse(40, 35, 2, 3, 1); for (let k = -6; k <= 6; k++) b.line(40 + k, 22, 40 + k * 1.6, 60, .9); };
-  E.face = (b, o) => { b.fill(.95); b.ellipse(40, 40, 32, 36, .1); b.ring(40, 40, 32, 36, 1); b.hatch(8, 4, 20, 72, 3, 1, .3); eye(b, 27, 30, 8, 5, 2); eye(b, 53, 30, 8, 5, -2); b.ellipse(40, 58, 16, 8, 1); for (let k = 0; k < 9; k++) { b.rect(27 + k * 3, 51, 2, 4, .1); b.rect(27 + k * 3, 62, 2, 4, .1); } if (o.bars) for (let k = 0; k < 8; k++) b.rect(2 + k * 10, 0, 3, 80, 1); };
-  E.page = (b, o) => { b.fill(.15); for (let k = 0; k < 12; k++) { const x = 10 + b.r() * 50, y = 6 + b.r() * 60; b.poly([[x, y], [x + 14, y - 2], [x + 16, y + 16], [x + 2, y + 18]], .02); for (let j = 0; j < 4; j++) b.line(x + 3, y + 3 + j * 3, x + 12, y + 2 + j * 3, .9); } b.ellipse(40, 44, 14, 10, 1); for (let k = 0; k < 10; k++) b.line(28 + k * 2.6, 38, 29 + k * 2.6, 44, 0); eye(b, 40, 22, 6, 4, 0); };
-  E.fish = (b, o) => { b.fill(.55); for (let k = 0; k < 10; k++) b.line(0, 60 + k * 2, 80, 60 + k * 2 + (b.r() - .5) * 3, k % 2); b.poly([[22, 70], [26, 24], [40, 12], [54, 24], [58, 70]], .1); b.ring(40, 40, 18, 30, 1); for (let k = 0; k < 6; k++) b.line(26, 30 + k * 6, 54, 30 + k * 6, .6); eye(b, 32, 24, 4, 4, 0, false); eye(b, 48, 24, 4, 4, 0, false); b.line(32, 34, 48, 34, 1, 2); b.line(22, 40, 4, 58, 1, 3); b.line(58, 40, 76, 58, 1, 3); };
-  E.meat = (b, o) => { b.fill(.9); b.rect(6, 4, 68, 72, .2); b.frame(6, 4, 68, 72); for (let k = 0; k < 3; k++) { b.line(14 + k * 24, 4, 14 + k * 24, 18, 1); b.ellipse(14 + k * 24, 34, 9, 15, .55); b.ring(14 + k * 24, 34, 9, 15, 1); b.hatch(5 + k * 24, 20, 18, 28, 3, 1, .5); } b.ellipse(40, 60, 18, 10, .9); eye(b, 34, 58, 3, 2, 0, false); eye(b, 46, 58, 3, 2, 0, false); b.line(34, 64, 46, 64, 0); };
-  E.boss = (b, o) => { b.fill(1); b.speed(40, 40, 60, 30, .3); b.ellipse(40, 46, 36, 34, .2); b.hatch(4, 12, 72, 68, 3, 1, .6); const pts = [[40, 36, 12, 7], [22, 26, 5, 3], [58, 26, 5, 3], [18, 50, 4, 3], [62, 50, 4, 3], [40, 16, 4, 2], [30, 62, 3, 2], [50, 62, 3, 2]]; for (const p of pts) eye(b, p[0], p[1], p[2], p[3], 0); for (let k = 0; k < 14; k++) { const x = 6 + k * 5; b.line(x, 76, x + (b.r() - .5) * 10, 60 + b.r() * 10, 0, 2); } };
+  E.ghost = (b, o) => {
+    glow(b, 40, 30, 70, .35, .92); rainLines(b, 90, .75);
+    if (o.umbrella) { sphere(b, 40, 14, 36, 13, .55, .4); b.rect(0, 14, 80, 14, 0); b.rect(0, 14, 80, 14, .55); for (let k = 0; k < 9; k++) curve(b, 40, 2, 40 + (k - 4) * 5, 6, 40 + (k - 4) * 9, 14, 1); b.line(40, 2, 40, 44, 1, 1.5); for (let k = 0; k < 9; k++) b.line(40 + (k - 4) * 9, 14, 40 + (k - 4) * 9 + 1, 17, 1); b.rect(0, 15, 80, 10, .3); }
+    b.poly([[25, 36], [55, 36], [66, 80], [14, 80]], .55); { const sv = b.d.slice(); cyl(b, 14, 36, 66, 80, .45, .55); for (let i = 0; i < sv.length; i++) if (Math.abs(sv[i] - .55) > .001) b.d[i] = sv[i]; } folds(b, 18, 40, 62, 80, 14, 1); curve(b, 30, 38, 40, 52, 50, 38, .05); b.line(40, 52, 40, 80, 1);
+    strands(b, 40, 9, 24, 42, 64, 1, 8);
+    sphere(b, 40, 25, 7.5, 10, .02, .45, -.2, -.6);
+    strands(b, 40, 9, 16, 22, 14, 1, 2);
+    if (!o.faceless) { socket(b, 36.5, 25, 2, 1.4); socket(b, 43.5, 25, 2, 1.4); b.ellipse(40, 32, 1.6, 2.2, .95); b.line(36, 27, 35.5, 33, .7); b.line(44, 27, 44.5, 31, .7); }
+    else { for (let k = 0; k < 5; k++) b.line(35, 22 + k * 2.5, 45, 22.5 + k * 2.5, .6); }
+    b.vignette(.6);
+  };
+  E.dog = (b, o) => {
+    glow(b, 40, 46, 60, .12, .7); b.hatch(0, 62, 80, 18, 2, .9, .2);
+    for (let k = 0; k < 4; k++) { const x = 18 + k * 11 + (k > 1 ? 4 : 0); b.line(x, 52, x - 1, 70, .9, 2.4); b.line(x - 1, 70, x + 2, 73, .9, 1.5); }
+    sphere(b, 36, 46, 24, 11, .55, .45, -.2, -.8); fur(b, 36, 46, 24, 11, 220, 3.5, 1);
+    for (let k = 0; k < 6; k++) curve(b, 26 + k * 4, 40, 27 + k * 4, 46, 25 + k * 4, 54, .95);
+    sphere(b, 62, 36, 10, 8, .5, .45); fur(b, 62, 36, 10, 8, 90, 2.5, 1);
+    b.poly([[54, 30], [55, 18], [61, 28]], .9); b.poly([[63, 28], [67, 17], [70, 29]], .9);
+    b.poly([[64, 38], [79, 37], [78, 44], [64, 44]], .7); teeth(b, 71, 41, 7, 2, 7);
+    socket(b, 64, 33, 2.4, 1.6); for (let k = 0; k < 4; k++) b.line(70 + k * 2, 44, 70 + k * 2 + (b.r() - .5), 50 + b.r() * 6, .8);
+    curve(b, 13, 44, 4, 36, 6, 24, .9, 2); b.vignette(.7);
+  };
+  E.swarm = (b, o) => {
+    glow(b, 40, 40, 55, .08, .6);
+    for (let k = 0; k < 170; k++) { const a = b.r() * Math.PI * 2, r = Math.pow(b.r(), .7) * 36; const x = 40 + Math.cos(a) * r, y = 40 + Math.sin(a) * r * .8, d = b.r() * Math.PI;
+      sphere(b, x, y, 1.6, 1.1, .6, .4); for (let l = -1; l <= 1; l++) { b.line(x, y, x + Math.cos(d + l * .5) * 3, y + Math.sin(d + l * .5) * 3, 1); b.line(x, y, x - Math.cos(d + l * .5) * 3, y - Math.sin(d + l * .5) * 3, 1); } }
+    socket(b, 40, 40, 6, 4); b.vignette(.5);
+  };
+  E.human = (b, o) => {
+    const dk = !!o.dark; glow(b, 40, 22, 70, dk ? .55 : .05, dk ? .98 : .6);
+    for (let k = 0; k < 7; k++) b.line(k * 13, 0, k * 13 - 4, 80, dk ? .9 : .35);
+    b.poly([[23, 30], [57, 30], [65, 80], [15, 80]], .55); { const sv = b.d.slice(); cyl(b, 15, 30, 65, 80, .35, .6); for (let i = 0; i < sv.length; i++) if (Math.abs(sv[i] - .55) > .001) b.d[i] = sv[i]; }
+    folds(b, 18, 34, 62, 80, 18, 1); b.line(40, 31, 40, 80, 1); for (let k = 0; k < 4; k++) b.ellipse(41.5, 40 + k * 9, .8, .8, 1);
+    curve(b, 23, 32, 13, 48, 11, 64, .7, 4); curve(b, 57, 32, 67, 48, 69, 64, .7, 4);
+    for (const hx of [11, 69]) for (let f = 0; f < 4; f++) b.line(hx - 1.5 + f, 64, hx - 2 + f * 1.3, 70 + (f % 2) * 2, 1, 1.2);
+    if (o.stitched) { for (let k = 0; k < 6; k++) { curve(b, 26, 36 + k * 7, 40, 34 + k * 7 + (b.r() - .5) * 4, 54, 36 + k * 7, 1); for (let j = 0; j < 9; j++) b.line(27.5 + j * 3, 34.5 + k * 7, 28.5 + j * 3, 38 + k * 7, .05); } }
+    if (o.headless) { sphere(b, 40, 28, 7, 3, .3, .5); b.ellipse(40, 27, 4, 1.6, 1); for (let k = 0; k < 5; k++) b.line(37 + k * 1.5, 27, 37 + k * 1.5 + (b.r() - .5), 33 + b.r() * 8, .9); }
+    else {
+      b.rect(37, 24, 6, 7, .5); sphere(b, 40, 17, 9.5, 11.5, .05, .5);
+      if (o.cap) { sphere(b, 40, 8, 10, 4, .55, .4); b.rect(29, 9, 25, 2.2, .95); }
+      else strands(b, 40, 5, 20, 26, 9, 1, 2);
+      if (o.grin) { teeth(b, 40, 22, 8, 2.6, 9); curve(b, 31, 20, 28, 16, 30, 13, 1); curve(b, 49, 20, 52, 16, 50, 13, 1); socket(b, 35.5, 14, 2.2, 1.6); socket(b, 44.5, 14, 2.2, 1.6); }
+      else if (o.faceless) { for (let k = 0; k < 4; k++) curve(b, 33, 12 + k * 3, 40, 13 + k * 3 + (b.r() - .5) * 2, 47, 12 + k * 3, .5); }
+      else { socket(b, 36, 15, 2, 1); socket(b, 44, 15, 2, 1); b.line(40, 16, 39, 20, .8); b.line(37, 23, 43, 23, 1); b.line(31, 10, 33, 18, .5); }
+    }
+    b.vignette(.6);
+  };
+  E.dolls = (b, o) => {
+    b.fill(.9); for (let k = 0; k < 3; k++) { b.rect(0, 26 + k * 27, 80, 2, .4); b.hatch(0, 28 + k * 27, 80, 3, 1.5, .98, 0); }
+    for (let k = 0; k < 6; k++) { const x = 13 + (k % 3) * 27, y = 12 + Math.floor(k / 3) * 34, tilt = (b.r() - .5) * 3;
+      b.poly([[x - 8, y + 9], [x + 8, y + 9], [x + 11, y + 26], [x - 11, y + 26]], .55); folds(b, x - 9, y + 10, x + 9, y + 26, 5, 1); for (let j = 0; j < 4; j++) b.ellipse(x - 5 + j * 3.5, y + 16 + (j % 2) * 4, .9, .9, .05);
+      sphere(b, x + tilt, y, 7, 8, .02, .35); b.rect(x - 7 + tilt, y - 8, 14, 4, .97); strands(b, x + tilt, y - 7, 15, 14, 13, 1, 1);
+      socket(b, x - 2.6 + tilt, y + 1, 1.3, 1.7); socket(b, x + 2.6 + tilt, y + 1, 1.3, 1.7); b.ellipse(x + tilt, y + 5, .8, .5, .9); if (k % 2) b.line(x - 2 + tilt, y + 3, x - 2.5 + tilt, y + 8, .8); }
+    b.vignette(.7);
+  };
+  E.tree = (b, o) => {
+    glow(b, 40, 40, 60, o.dark ? .5 : .12, .85); for (let k = 0; k < 40; k++) { const x = b.r() * 80; b.line(x, 80, x + (b.r() - .5) * 3, 72 - b.r() * 6, .9); }
+    for (let k = 0; k < 9; k++) { const y = 6 + k * 7, s = k % 2 ? 1 : -1, ex = 40 + s * (26 + b.r() * 16); curve(b, 40, y + 4, 40 + s * 14, y - 2, ex, y - 10 - b.r() * 6, .9, 2.2); curve(b, (40 + ex) / 2, y - 2, (40 + ex) / 2 + s * 4, y - 8, (40 + ex) / 2 + s * 8, y - 14, .9, 1); }
+    sphere(b, 40, 50, 9, 40, .5, .45); for (let k = 0; k < 18; k++) { const x = 32 + k; curve(b, x, 0, x + (b.r() - .5) * 4, 40, x + (b.r() - .5) * 3, 80, 1); }
+    sphere(b, 40, 30, 6.5, 8.5, .1, .5); socket(b, 37.4, 28.5, 1.5, 2); socket(b, 42.6, 28.5, 1.5, 2); b.ellipse(40, 34.5, 1.8, 2.8, .98);
+    strands(b, 40, 21, 14, 18, 30, 1, 4); if (o.dark) for (let k = 0; k < 6; k++) { const x = 8 + k * 13; b.line(x, 0, x, 30 + b.r() * 10, 1); b.ring(x, 34 + b.r() * 6, 2.5, 3, 1); }
+    b.vignette(.6);
+  };
+  E.face = (b, o) => {
+    glow(b, 40, 40, 60, .4, .95); sphere(b, 40, 40, 31, 35, .02, .62);
+    for (let k = 0; k < 6; k++) curve(b, 20, 16 + k * 3, 40, 12 + k * 3, 60, 16 + k * 3, .55);
+    for (const ex of [27, 53]) { curve(b, ex - 10, 24, ex, 19, ex + 10, 24, 1); socket(b, ex, 30, 8, 5); eye(b, ex, 30, 7, 4, ex < 40 ? 2 : -2); for (let k = 0; k < 4; k++) curve(b, ex - 8, 37 + k * 1.5, ex, 39 + k * 1.5, ex + 8, 37 + k * 1.5, .6); }
+    b.line(40, 34, 37, 46, .7); b.line(37, 46, 43, 47, .8); teeth(b, 40, 59, 16, 7, 11); for (let k = 0; k < 6; k++) b.line(26 + k * 6, 66, 26 + k * 6, 72 + b.r() * 6, .9);
+    if (o.bars) for (let k = 0; k < 8; k++) { sphere(b, 5 + k * 10, 40, 1.8, 45, .55, .45); }
+    b.vignette(.5);
+  };
+  E.page = (b, o) => {
+    glow(b, 40, 40, 60, .3, .85);
+    for (let k = 0; k < 16; k++) { const x = 6 + b.r() * 56, y = 4 + b.r() * 60, a = (b.r() - .5) * .8, c = Math.cos(a), s = Math.sin(a), P = [[0, 0], [16, 0], [16, 20], [0, 20]].map(([u, v]) => [x + u * c - v * s, y + u * s + v * c]);
+      b.poly(P, .06); for (let i = 0; i < 4; i++) b.line(P[i][0], P[i][1], P[(i + 1) % 4][0], P[(i + 1) % 4][1], 1); for (let j = 0; j < 7; j++) { const t = (j + 1) / 8; b.line(P[0][0] + (P[3][0] - P[0][0]) * t + 2 * c, P[0][1] + (P[3][1] - P[0][1]) * t + 2 * s, P[1][0] + (P[2][0] - P[1][0]) * t - 3 * c, P[1][1] + (P[2][1] - P[1][1]) * t - 3 * s, .9); } }
+    sphere(b, 40, 46, 16, 12, .6, .4); teeth(b, 40, 47, 12, 6, 10); socket(b, 40, 22, 7, 4.5); eye(b, 40, 22, 6, 3.5, 0);
+    b.vignette(.6);
+  };
+  E.fish = (b, o) => {
+    glow(b, 40, 30, 60, .2, .8); for (let k = 0; k < 12; k++) curve(b, 0, 60 + k * 1.8, 40, 58 + k * 1.8 + (b.r() - .5) * 3, 80, 61 + k * 1.8, k % 3 ? .8 : .1);
+    sphere(b, 40, 44, 17, 30, .25, .55); for (let r = 0; r < 12; r++) for (let c = 0; c < 8; c++) { const x = 27 + c * 3.6 + (r % 2) * 1.8, y = 30 + r * 3.6; curve(b, x - 1.8, y, x, y + 2.2, x + 1.8, y, .95); }
+    sphere(b, 40, 22, 12, 9, .15, .5); for (let k = 0; k < 4; k++) curve(b, 30 + k, 26, 32 + k, 29, 30 + k, 32, 1);
+    socket(b, 33, 21, 3.8, 3.8); socket(b, 47, 21, 3.8, 3.8); b.ellipse(33, 21, 1.4, 1.4, 1); b.ellipse(47, 21, 1.4, 1.4, 1); teeth(b, 40, 28, 7, 1.6, 9);
+    curve(b, 24, 38, 12, 46, 4, 58, .6, 3); curve(b, 56, 38, 68, 46, 76, 58, .6, 3); for (const hx of [4, 76]) for (let f = 0; f < 4; f++) b.line(hx, 58, hx - 3 + f * 2, 64, 1);
+    b.vignette(.6);
+  };
+  E.meat = (b, o) => {
+    b.fill(.7); b.rect(5, 3, 70, 74, .25); b.hatch(5, 3, 70, 74, 2.5, .55, 0); b.frame(5, 3, 70, 74); b.frame(7, 5, 66, 70);
+    for (let k = 0; k < 3; k++) { const x = 17 + k * 23; b.line(x, 5, x, 16, 1, 1.2); b.ring(x, 17, 1.5, 1.5, 1); sphere(b, x, 34, 9, 16, .3, .55); for (let j = 0; j < 7; j++) curve(b, x - 7, 25 + j * 3.2, x, 27 + j * 3.2, x + 7, 25 + j * 3.2, 1); }
+    sphere(b, 40, 61, 19, 11, .35, .55); fur(b, 40, 61, 19, 11, 60, 2, 1); socket(b, 33, 58, 3, 2.2); socket(b, 47, 58, 3, 2.2); teeth(b, 40, 66, 8, 2, 8);
+    b.vignette(.5);
+  };
+  E.boss = (b, o) => {
+    glow(b, 40, 44, 60, .3, 1); b.speed(40, 44, 70, 34, .15);
+    sphere(b, 40, 48, 36, 32, .35, .55); fur(b, 40, 48, 36, 32, 260, 4, 1);
+    for (let k = 0; k < 20; k++) { const x = 6 + k * 3.6; curve(b, x, 70, x + (b.r() - .5) * 14, 76, x + (b.r() - .5) * 18, 80, 1, 1.8); }
+    const pts = [[40, 40, 12, 7], [22, 28, 5, 3], [58, 28, 5, 3], [16, 50, 4, 3], [64, 50, 4, 3], [40, 20, 4, 2.4], [29, 62, 3.5, 2.2], [51, 62, 3.5, 2.2], [30, 20, 2.5, 1.6], [50, 20, 2.5, 1.6], [12, 38, 2.5, 1.6], [68, 38, 2.5, 1.6]];
+    for (const p of pts) { socket(b, p[0], p[1], p[2] + 1, p[3] + 1, false); eye(b, p[0], p[1], p[2], p[3], 0); for (let k = 0; k < 3; k++) curve(b, p[0] - p[2] - 1, p[1] + p[3] + 1 + k * 1.2, p[0], p[1] + p[3] + 2.5 + k * 1.2, p[0] + p[2] + 1, p[1] + p[3] + 1 + k * 1.2, .6); }
+    b.vignette(.4);
+  };
 
   function draw(canvas, id, opt = {}) {
     const [kind, ...mods] = String(id || 'unknown').split(':');
@@ -98,12 +213,64 @@ const Art = (() => {
     render(canvas, b);
   }
   function abstract(b) { b.fill(.9); b.scratch(80, 0, 0, b.w, b.h, 10, .2); for (let k = 0; k < 5; k++) b.ring(b.w / 2, b.h / 2, 6 + k * 7, 4 + k * 5, 1); eye(b, b.w / 2, b.h / 2, 10, 6, 0); b.vignette(.8); }
-  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + .5) / 16);
+  // 濃淡をペン画に変換：濃さに応じて線を重ね（ハッチング→クロスハッチング→ベタ）、形の境目に輪郭線を引く
+  function blur(src, W, H, r) {
+    const tmp = new Float32Array(W * H), out = new Float32Array(W * H), n = 2 * r + 1;
+    for (let y = 0; y < H; y++) { let s = 0; for (let i = -r; i <= r; i++) s += src[y * W + Math.min(W - 1, Math.max(0, i))]; for (let x = 0; x < W; x++) { tmp[y * W + x] = s / n; const a = Math.min(W - 1, x + r + 1), b = Math.max(0, x - r); s += src[y * W + a] - src[y * W + b]; } }
+    for (let x = 0; x < W; x++) { let s = 0; for (let i = -r; i <= r; i++) s += tmp[Math.min(H - 1, Math.max(0, i)) * W + x]; for (let y = 0; y < H; y++) { out[y * W + x] = s / n; const a = Math.min(H - 1, y + r + 1), b = Math.max(0, y - r); s += tmp[a * W + x] - tmp[b * W + x]; } }
+    return out;
+  }
+  const LAYERS = [
+    { a: Math.PI * .28, sp: 3.6, th: .08, len: 26 },
+    { a: -Math.PI * .22, sp: 3.9, th: .3, len: 22 },
+    { a: Math.PI * .04, sp: 3.3, th: .5, len: 18 },
+    { a: Math.PI * .56, sp: 3.0, th: .68, len: 14 },
+  ].map(L => ({ ...L, c: Math.cos(L.a), s: Math.sin(L.a) }));
+  const fract = v => v - Math.floor(v);
+  const h1 = n => fract(Math.sin(n * 127.1 + 311.7) * 43758.5453);
   function render(canvas, b) {
-    canvas.width = b.w; canvas.height = b.h; const ctx = canvas.getContext('2d'); const img = ctx.createImageData(b.w, b.h);
-    for (let y = 0; y < b.h; y++) for (let x = 0; x < b.w; x++) { const v = b.d[y * b.w + x]; const c = v > BAYER[(y & 3) * 4 + (x & 3)] ? INK : PAPER; const i = (y * b.w + x) * 4; img.data[i] = c[0]; img.data[i + 1] = c[1]; img.data[i + 2] = c[2]; img.data[i + 3] = 255; }
+    const W = b.W, H = b.H; canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d'); const img = ctx.createImageData(W, H); const D = img.data;
+    const tone = blur(blur(b.d, W, H, 2), W, H, 2);
+    const edgeSrc = blur(b.d, W, H, 1);
+    const seed = b.r() * 1000;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x; const t = Math.pow(tone[i], 1.7) * .97;
+      // 手描きらしい線のゆらぎ（ゆるやかな曲がり＋細かな震え）
+      const wob = Math.sin(x * .011 + y * .007 + seed) * 4 + Math.sin(x * .043 + Math.sin(y * .021 + seed) * 2.1) * 1.1 + Math.sin(y * .09 + x * .05) * .35;
+      let ink = 0;
+      for (let li = 0; li < LAYERS.length; li++) {
+        const L = LAYERS[li]; if (t <= L.th) continue;
+        const k = Math.min(1, (t - L.th) / .3);
+        const p = x * L.c + y * L.s + wob; const idx = Math.floor(p / L.sp); let d = p - idx * L.sp; d = Math.min(d, L.sp - d);
+        const w = k * L.sp * .28 + .15;
+        // 一本ごとに長さの違う筆致に切る（濃いところほど途切れが少ない）
+        const q = -x * L.s + y * L.c; const ph = fract(q / (L.len * (.6 + h1(idx + li * 97)) ) + h1(idx * 3.7 + li));
+        const gap = .22 * (1 - k * .8); if (ph < gap) continue;
+        const taper = Math.min(1, (ph - gap) * 6, (1 - ph) * 6);
+        ink = Math.max(ink, Math.min(1, Math.max(0, w * (.5 + .5 * taper) - d + .55)));
+      }
+      if (t > .86) ink = Math.max(ink, Math.min(1, (t - .86) * 9));
+      // 輪郭線
+      if (x > 0 && y > 0 && x < W - 1 && y < H - 1) {
+        const gx = edgeSrc[i + 1] - edgeSrc[i - 1], gy = edgeSrc[i + W] - edgeSrc[i - W];
+        const g = Math.hypot(gx, gy); if (g > .12) ink = Math.max(ink, Math.min(1, (g - .12) * 5));
+      }
+      // 紙の質感
+      const paper = 1 - ((Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1 + 1) % 1 * .06;
+      const pr = 236 * paper, pg = 230 * paper, pb = 214 * paper;
+      D[i * 4] = pr + (14 - pr) * ink; D[i * 4 + 1] = pg + (12 - pg) * ink; D[i * 4 + 2] = pb + (12 - pb) * ink; D[i * 4 + 3] = 255;
+    }
     ctx.putImageData(img, 0, 0);
   }
-  function canvas(id, opt = {}) { const c = document.createElement('canvas'); c.className = 'art' + (opt.enemy || E[String(id).split(':')[0]] ? ' enemy' : ''); draw(c, id, opt); return c; }
+  const cache = new Map();
+  function canvas(id, opt = {}) {
+    if (/\.(png|jpe?g|webp|gif|svg)$/i.test(String(id))) { const im = document.createElement('img'); im.className = 'art' + (opt.enemy ? ' enemy' : ''); im.src = id; im.alt = ''; return im; }
+    const c = document.createElement('canvas'); c.className = 'art' + (opt.enemy || E[String(id).split(':')[0]] ? ' enemy' : '');
+    const key = id + '|' + (opt.enemy ? 1 : 0);
+    let src = cache.get(key);
+    if (!src) { src = document.createElement('canvas'); draw(src, id, opt); cache.set(key, src); if (cache.size > 40) cache.delete(cache.keys().next().value); }
+    c.width = src.width; c.height = src.height; c.getContext('2d').drawImage(src, 0, 0); return c;
+  }
   return { draw, canvas, scenes: Object.keys(S), enemies: Object.keys(E) };
 })();

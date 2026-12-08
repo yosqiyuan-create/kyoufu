@@ -46,7 +46,7 @@ const Pad = (() => {
   let active = false, prev = [], lastMove = 0, held = '', heldSince = 0;
   function setActive(v) { if (active === v) return; active = v; document.body.classList.toggle('pad', v); if (v) focusFirst(); }
   function root() { const ms = document.querySelectorAll('.modal'); return ms.length ? ms[ms.length - 1] : document.getElementById('app'); }
-  function items() { const r = root(); return [...r.querySelectorAll('button:not([disabled])')].filter(e => e.offsetParent !== null); }
+  function items() { const r = root(); const list = [...r.querySelectorAll('button:not([disabled])')].filter(e => e.offsetParent !== null); const u = document.getElementById('upd'); if (u && r.id === 'app') list.push(u); return list; }
   function focusFirst() { const list = items(); if (!list.length) return; const def = list.find(e => e.dataset.default) || list[0]; def.focus({ preventScroll: true }); def.scrollIntoView({ block: 'nearest' }); }
   function move(dir) {
     const list = items(); if (!list.length) return; const cur = document.activeElement;

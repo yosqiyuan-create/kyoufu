@@ -2,7 +2,7 @@
   {
     "id": "home",
     "name": "借家",
-    "art": "images/locations/home.png",
+    "art": "images/locations/home.webp",
     "text": "町はずれの古い借家。畳はしめっている。",
     "services": [
       {
@@ -19,13 +19,13 @@
   {
     "id": "school",
     "name": "灰ヶ沢中学校",
-    "art": "images/locations/school.png",
+    "art": "images/locations/school.webp",
     "text": "三年前に閉校した中学校。鍵はなぜか開いている。"
   },
   {
     "id": "hospital",
     "name": "灰ヶ沢病院",
-    "art": "images/locations/hospital.png",
+    "art": "images/locations/hospital.webp",
     "text": "町で唯一の病院。廊下の蛍光灯が一本だけ瞬いている。",
     "services": [
       {
@@ -51,7 +51,7 @@
   {
     "id": "shrine",
     "name": "水分神社",
-    "art": "images/locations/shrine.png",
+    "art": "images/locations/shrine.webp",
     "text": "湖を見下ろす古い神社。狛犬の片方には頭がない。",
     "services": [
       {
@@ -68,7 +68,7 @@
   {
     "id": "shotengai",
     "name": "かすみ通り商店街",
-    "art": "images/locations/shotengai.png",
+    "art": "images/locations/shotengai.webp",
     "text": "シャッターの目立つ商店街。開いている店は数えるほど。",
     "services": [
       {
@@ -83,31 +83,31 @@
   {
     "id": "station",
     "name": "灰ヶ沢駅",
-    "art": "images/locations/station.png",
+    "art": "images/locations/station.webp",
     "text": "一日に四本しか電車が来ない無人駅。"
   },
   {
     "id": "danchi",
     "name": "湖畔団地",
-    "art": "images/locations/danchi.png",
+    "art": "images/locations/danchi.webp",
     "text": "五棟並んだ古い団地。住人は少ないはずなのに、洗濯物が多い。"
   },
   {
     "id": "library",
     "name": "町立図書館",
-    "art": "images/locations/library.png",
+    "art": "images/locations/library.webp",
     "text": "郷土資料がそろった小さな図書館。司書がひとりいる。"
   },
   {
     "id": "forest",
     "name": "裏山の森",
-    "art": "images/locations/forest.png",
+    "art": "images/locations/forest.webp",
     "text": "神社の裏から続く森。昼でも暗い。"
   },
   {
     "id": "dam",
     "name": "灰ヶ沢ダム",
-    "art": "images/locations/dam.png",
+    "art": "images/locations/dam.webp",
     "text": "町の上に広がるダム湖。この下に、かつての村が眠っている。",
     "requires": {
       "flags": [

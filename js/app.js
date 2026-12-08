@@ -1,6 +1,6 @@
 /* 恐怖の町 - 本体 */
 'use strict';
-const VERSION = '1.1.0';
+const VERSION = '1.3.0';
 const SAVE_KEY = 'kyoufu_save_v1', DATA_KEY = 'kyoufu_data_v1';
 const DATA_FILES = ['config', 'locations', 'items', 'enemies', 'events', 'endings'];
 const STAT_NAMES = { hp: '体力', san: '正気度', str: '力', dex: '器用さ', int: '知識', luk: '運' };
@@ -199,7 +199,7 @@ function titleScreen() {
       sv && h('button', { 'data-default': 1, onclick: () => { G = sv; migrate(); townScreen(); } }, 'つづきから'),
       h('button', { onclick: () => { if (sv) confirmBox('はじめから遊ぶと、今のセーブは消えます。', newGame); else newGame(); } }, 'はじめから'),
       h('button', { onclick: settingsScreen }, '設定'),
-      h('button', { onclick: hardUpdate }, '更新')),
+),
   ));
 }
 function confirmBox(msg, yes) { const m = modal(para(msg), h('div', { class: 'row' }, h('button', { onclick: () => { closeModal(m); yes(); } }, 'はい'), h('button', { 'data-back': 1, 'data-default': 1, onclick: () => closeModal(m) }, 'いいえ'))); }
@@ -515,6 +515,7 @@ function endingScreen(id) {
 
 /* ---------- 起動 ---------- */
 (async function boot() {
+  document.body.appendChild(h('button', { id: 'upd', 'aria-label': '更新', onclick: hardUpdate }, '更新'));
   Pad.start();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(e => console.warn(e));
   try { await loadData(); titleScreen(); }

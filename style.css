@@ -69,3 +69,6 @@ ul.fx li { margin: 2px 0; }
 @keyframes shake { 20% { transform: translate(-6px, 2px); } 40% { transform: translate(5px, -3px); } 60% { transform: translate(-4px, 1px); } 80% { transform: translate(3px, 2px); } }
 .loading { text-align: center; font-size: 2rem; }
 @media (min-width: 700px) { .screen.event, .screen.loc, .screen.story { font-size: 1.05rem; } }
+
+#upd { position: fixed; top: calc(env(safe-area-inset-top) + 6px); right: calc(env(safe-area-inset-right) + 6px); z-index: 40; min-height: 30px; padding: 3px 10px; font-size: .8rem; letter-spacing: .05em; opacity: .85; }
+#app { padding-top: 44px; }

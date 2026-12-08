@@ -1,6 +1,6 @@
 /* 恐怖の町 - 本体 */
 'use strict';
-const VERSION = '1.3.0';
+const VERSION = '1.4.0';
 const SAVE_KEY = 'kyoufu_save_v1', DATA_KEY = 'kyoufu_data_v1';
 const DATA_FILES = ['config', 'locations', 'items', 'enemies', 'events', 'endings'];
 const STAT_NAMES = { hp: '体力', san: '正気度', str: '力', dex: '器用さ', int: '知識', luk: '運' };
@@ -93,6 +93,17 @@ function checkData(d) {
   (d.enemies || []).forEach(x => addArt(x.art, `敵「${x.id}」`)); (d.endings || []).forEach(x => addArt(x.art, `エンディング「${x.id}」`));
   const cf = d.config || {}; addArt(cf.titleArt, 'タイトル'); addArt(cf.townArt, '町の画面'); (cf.prologue || []).forEach((p, i) => addArt(p.art, `プロローグ${i + 1}`)); (cf.dayTexts || []).forEach((p, i) => addArt(p.art, `日の終わり${i + 1}`)); ((cf.final || {}).pages || []).forEach((p, i) => addArt(p.art, `最終決戦の前${i + 1}`));
   for (const [src, ws] of Object.entries(artUse)) if (ws.length > 1) errs.push(`絵「${src}」が複数の場面で使われています: ${ws.join('、')}`);
+  // 効果音・BGMの名前チェック
+  if (typeof Snd !== 'undefined') {
+    const S = new Set(Snd.sfxNames), M = new Set(Snd.musicNames);
+    const chkS = (v, w) => [].concat(v || []).forEach(nm => { if (!S.has(nm)) errs.push(`${w}: 効果音「${nm}」はありません`); });
+    (d.events || []).forEach(ev => { chkS(ev.sfx, `事件「${ev.id}」`); (ev.choices || []).forEach((ch, i) => ['result', 'success', 'failure'].forEach(k => ch[k] && chkS(ch[k].sfx, `事件「${ev.id}」選択肢${i + 1}`))); });
+    (d.enemies || []).forEach(e => { chkS(e.sfx, `敵「${e.id}」`); (e.skills || []).forEach(s => chkS(s.sfx, `敵「${e.id}」の技`)); });
+    (d.endings || []).forEach(e => chkS(e.sfx, `エンディング「${e.id}」`));
+    (d.locations || []).forEach(l => { if (l.bgm && !M.has(l.bgm)) errs.push(`場所「${l.id}」: 曲「${l.bgm}」はありません`); (l.services || []).forEach(s => chkS(s.sfx, `場所「${l.id}」の「${s.label}」`)); });
+    const cc = d.config || {}; [...(cc.prologue || []), ...(cc.dayTexts || []), ...((cc.final || {}).pages || [])].forEach((pg, i) => chkS(pg.sfx, `config の文章${i + 1}`));
+    Object.entries(cc.bgm || {}).forEach(([k, v]) => { if (!M.has(v)) errs.push(`config.bgm の「${k}」: 曲「${v}」はありません`); });
+  }
   const c = d.config || {};
   if (c.final && !E[c.final.enemy]) errs.push(`config.final.enemy「${c.final.enemy}」が敵にありません`);
   ['death', 'madness'].forEach(r => { if (!(d.endings || []).some(n => n.when && n.when.result === r)) errs.push(`エンディングに result「${r}」がありません`); });
@@ -186,10 +197,14 @@ function pickEvent(loc) {
   return pool[pool.length - 1];
 }
 
+/* ---------- 音楽の選び方（config.json の bgm で変えられる） ---------- */
+function bgm(k) { const m = D.config.bgm || {}; return m[k] || { title: 'title', battle: 'battle', boss: 'boss', goodEnd: 'good_end', badEnd: 'bad_end', dayEnd: 'night' }[k]; }
+function timeBgm() { const m = D.config.bgm || {}; return m[timeName()] || { 朝: 'morning', 昼: 'noon', 夜: 'night' }[timeName()] || 'night'; }
+
 /* ---------- 画面: タイトル ---------- */
 function brand() { return h('div', { class: 'brand' }, h('span', { class: 'name' }, D ? D.config.title : '恐怖の町'), h('span', { class: 'by' }, `by Urushihara v${VERSION}`)); }
 function titleScreen() {
-  Snd.ambient(true);
+  Snd.music(bgm('title'));
   const sv = loadSave();
   show(h('div', { class: 'screen title' },
     Art.image(D.config.titleArt),
@@ -215,7 +230,7 @@ function newGame() {
     p: { lv: 1, exp: 0, pts: 0, hp: s.hp, maxhp: s.hp, san: s.san, maxsan: s.san, str: s.str, dex: s.dex, int: s.int, luk: s.luk, money: s.money, weapon: s.weapon || null, armor: s.armor || null, charm: s.charm || null, inv: {} } };
   (s.items || []).forEach(id => addItem(id)); save();
   const pages = [].concat(c.prologue || []); let i = 0;
-  const page = () => { if (i >= pages.length) return townScreen(); const pg = pages[i++]; show(h('div', { class: 'screen story' }, Art.image(pg.art), para(pg.text), h('div', { class: 'menu' }, h('button', { onclick: page }, '▶')))); Snd.play('scare'); };
+  const page = () => { if (i >= pages.length) return townScreen(); const pg = pages[i++]; show(h('div', { class: 'screen story' }, Art.image(pg.art), para(pg.text), h('div', { class: 'menu' }, h('button', { onclick: page }, '▶')))); Snd.play(pg.sfx); };
   page();
 }
 
@@ -230,7 +245,7 @@ function hud() {
     h('div', { class: 'hrow small' }, h('span', {}, `Lv${p.lv}`), h('span', {}, `${p.money}円`), h('span', {}, `印 ${G.seals}`)));
 }
 function townScreen() {
-  migrate(); save(); Snd.ambient(true);
+  migrate(); save(); Snd.music(timeBgm(), timeName());
   const locs = D.locations.filter(l => reqOK(l.requires));
   show(h('div', { class: 'screen town' },
     brand(), hud(), Art.image(D.config.townArt),
@@ -241,6 +256,7 @@ function townScreen() {
       h('button', { 'data-back': 1, onclick: titleScreen }, 'タイトル'))));
 }
 function locationScreen(l) {
+  Snd.music(l.bgm || timeBgm(), timeName());
   const services = (l.services || []).filter(s => reqOK(s.requires));
   show(h('div', { class: 'screen loc' }, hud(), Art.image(l.art), h('h2', {}, l.name), l.text && para(l.text),
     h('div', { class: 'menu' },
@@ -251,7 +267,7 @@ function locationScreen(l) {
 function useService(l, s) {
   if (s.shop) return shopScreen(l, s);
   const out = []; if (s.cost) { P().money -= s.cost; }
-  applyFx(s.effects, out); Snd.play('good');
+  applyFx(s.effects, out); Snd.play(s.sfx || 'heal');
   resultScreen({ art: s.art, title: s.label, text: s.text || '', lines: out, after: s.free ? () => locationScreen(l) : finishAction });
 }
 function explore(l) {
@@ -263,7 +279,7 @@ function explore(l) {
 /* ---------- 画面: 事件 ---------- */
 function eventScreen(ev, l) {
   G.done[ev.id] = true; G.last[ev.id] = G.day;
-  if (ev.scare) Snd.play('scare');
+  Snd.play(ev.sfx);
   const choices = (ev.choices || []).filter(c => reqOK(c.requires));
   show(h('div', { class: 'screen event' }, hud(), Art.image(ev.art),
     h('h2', {}, ev.title || ''), para(ev.text),
@@ -279,7 +295,9 @@ function choose(ev, c, l) {
   } else oc = c.result || {};
   const fx = oc.effects || {}, out = [];
   if (c.cost) { P().money = Math.max(0, P().money - c.cost); out.push(`所持金 -${c.cost}円`); }
-  applyFx(fx, out); if (fx.hp < 0 || (typeof fx.hp === 'string' && fx.hp.startsWith('-'))) Snd.play('hurt');
+  applyFx(fx, out); if (fx.hp < 0 || (typeof fx.hp === 'string' && fx.hp.startsWith('-'))) Snd.play('hurt', .2);
+  if (fx.item || fx.items) Snd.play('item', .3);
+  if (oc.sfx) Snd.play(oc.sfx, c.check ? .5 : 0);
   let after = finishAction;
   if (fx.end) after = () => endingScreen(fx.end);
   else if (fx.battle) after = () => startBattle(fx.battle, { onWin: fx.next ? () => eventScreen(D.V[fx.next], l) : finishAction, onFlee: finishAction });
@@ -307,17 +325,17 @@ function endDay() {
   const msg = (c.dayTexts || []).filter(t => G.doom <= t.doom).sort((a, b) => a.doom - b.doom)[0];
   save();
   if (G.doom <= 0) return finalScreen();
+  Snd.music(bgm('dayEnd')); Snd.play(msg && msg.sfx);
   const d = dead();
   show(h('div', { class: 'screen story' }, Art.image(msg && msg.art), h('h2', {}, `目覚めまで あと ${G.doom} 日`), msg && para(msg.text), out.length ? h('ul', { class: 'fx' }, ...out.map(t => h('li', {}, t))) : null,
     h('div', { class: 'menu' }, h('button', { 'data-default': 1, onclick: d ? () => endingScreen(pickEnding(d)) : townScreen }, '▶'))));
-  Snd.play('scare');
 }
 function finalScreen() {
-  const f = D.config.final; Snd.play('scare'); Snd.ambient(false);
+  const f = D.config.final; Snd.music(bgm('boss'));
   const pages = [].concat(f.pages || []); let i = 0;
   const page = () => {
     if (i >= pages.length) return startBattle(f.enemy, { boss: true, onWin: () => endingScreen(pickEnding('win')), onFlee: null });
-    const pg = pages[i++]; show(h('div', { class: 'screen story' }, Art.image(pg.art), para(pg.text), h('div', { class: 'menu' }, h('button', { 'data-default': 1, onclick: page }, '▶'))));
+    const pg = pages[i++]; show(h('div', { class: 'screen story' }, Art.image(pg.art), para(pg.text), h('div', { class: 'menu' }, h('button', { 'data-default': 1, onclick: page }, '▶')))); Snd.play(pg.sfx);
   };
   page();
 }
@@ -330,7 +348,7 @@ function startBattle(id, o = {}) {
   const e = { ...def, maxhp: Math.round(def.hp * mul), atk: Math.round(def.atk * (o.boss ? 1 : mul)), fear: def.fear || 0 };
   e.hp = e.maxhp;
   B = { e, o, log: [def.intro || `${def.name}が現れた！`], busy: false };
-  Snd.play('scare'); battleScreen();
+  Snd.music(bgm(o.boss ? 'boss' : 'battle')); Snd.play(def.sfx || 'sting'); battleScreen();
 }
 function battleScreen(sub) {
   const e = B.e, p = P();
@@ -364,15 +382,15 @@ function act(kind, arg) {
     const cost = D.config.exorciseCost ?? 2; p.san -= cost;
     let dmg = Math.floor(stat('int') * 1.6) + 2 + rnd(4) + holyPower() * 2;
     if (!e.spirit) dmg = Math.floor(dmg * .5);
-    dmg = Math.max(1, dmg); e.hp -= dmg; log.push(`祓いの言葉を唱えた（正気度 -${cost}）。${e.name}に ${dmg} の傷`); Snd.play('hit');
+    dmg = Math.max(1, dmg); e.hp -= dmg; log.push(`祓いの言葉を唱えた（正気度 -${cost}）。${e.name}に ${dmg} の傷`); Snd.play('exorcise');
   } else if (kind === 'item') {
     const it = D.I[arg]; addItem(arg, -1); const out = [];
     if (it.damage) { let dmg = it.damage + rnd(3); if (it.spiritOnly && !e.spirit) dmg = Math.floor(dmg / 3); e.hp -= dmg; log.push(`${it.name}を使った。${e.name}に ${dmg} の傷`); Snd.play('hit'); }
-    else { applyFx(it.effects, out); log.push(`${it.name}を使った。${out.join('、')}`); Snd.play('good'); }
+    else { applyFx(it.effects, out); log.push(`${it.name}を使った。${out.join('、')}`); Snd.play('heal'); }
     if (it.escape && !B.o.boss) { log.push('隙を突いて逃げ出した'); return endBattle('flee'); }
   } else if (kind === 'flee') {
     const ch = clamp(.45 + (stat('dex') - (e.dex || 0)) * .06 + stat('luk') * .01, .15, .9);
-    if (Math.random() < ch) { log.push('なんとか逃げ切った'); return endBattle('flee'); }
+    if (Math.random() < ch) { log.push('なんとか逃げ切った'); Snd.play('flee'); return endBattle('flee'); }
     log.push('逃げられない！');
   }
   if (e.hp <= 0) { e.hp = 0; return endBattle('win'); }
@@ -384,7 +402,7 @@ function enemyTurn() {
   if (sk) {
     log.push(sk.text || `${e.name}の${sk.name}！`);
     if (sk.hp) { const d = Math.max(1, Math.round(sk.hp * (e.atk / (D.E[e.id].atk || 1))) - defPower()); p.hp -= d; log.push(`体力 -${d}`); Snd.play('hurt'); }
-    if (sk.san) { const d = Math.max(1, sk.san - Math.floor(stat('int') / 4) - wardPower()); p.san -= d; log.push(`正気度 -${d}`); Snd.play('scare'); }
+    if (sk.san) { const d = Math.max(1, sk.san - Math.floor(stat('int') / 4) - wardPower()); p.san -= d; log.push(`正気度 -${d}`); Snd.play(sk.sfx || 'whisper'); }
     if (sk.heal) { e.hp = Math.min(e.maxhp, e.hp + sk.heal); log.push(`${e.name}の傷がふさがっていく`); }
   } else {
     const hit = clamp(.62 + ((e.dex || 0) - stat('dex')) * .04, .25, .9);
@@ -438,7 +456,7 @@ function itemDesc(it) {
 function itemBox(id, equipped) {
   const it = D.I[id], p = P(); const slot = it.type;
   const btns = [];
-  if (it.type === 'use' && it.effects && it.field !== false) btns.push(h('button', { onclick: () => { addItem(id, -1); const out = []; applyFx(it.effects, out); save(); closeModal(m); Snd.play('good'); statusScreen(); toast(out.join('　')); } }, '使う'));
+  if (it.type === 'use' && it.effects && it.field !== false) btns.push(h('button', { onclick: () => { addItem(id, -1); const out = []; applyFx(it.effects, out); save(); closeModal(m); Snd.play('heal'); statusScreen(); toast(out.join('　')); } }, '使う'));
   if (SLOT_NAMES[slot]) {
     if (equipped) btns.push(h('button', { onclick: () => { p[slot] = null; addItem(id); save(); closeModal(m); statusScreen(); } }, '外す'));
     else btns.push(h('button', { onclick: () => { if (p[slot]) addItem(p[slot]); p[slot] = id; addItem(id, -1); save(); closeModal(m); statusScreen(); } }, '装備する'));
@@ -467,7 +485,7 @@ function settingsScreen() {
   const custom = !!localStorage.getItem(DATA_KEY);
   show(h('div', { class: 'screen settings' }, brand(), h('h2', {}, '設定'),
     h('div', { class: 'menu' },
-      h('button', { onclick: () => { Snd.setOn(!Snd.on); if (Snd.on) Snd.ambient(true); settingsScreen(); } }, `音：${Snd.on ? 'オン' : 'オフ'}`),
+      h('button', { onclick: () => { Snd.setOn(!Snd.on); settingsScreen(); } }, `音：${Snd.on ? 'オン' : 'オフ'}`),
       h('h3', {}, 'シナリオデータ'),
       h('button', { onclick: () => download('kyoufu-scenario.json', scenarioOnly()) }, '書き出し'),
       h('button', { onclick: importScenario }, '読み込み'),
@@ -507,7 +525,7 @@ function pickEnding(result) {
   return D.endings[0].id;
 }
 function endingScreen(id) {
-  const n = D.N[id] || D.endings[0]; const p = P(); clearSave(); Snd.ambient(false); Snd.play(n.good ? 'level' : 'scare');
+  const n = D.N[id] || D.endings[0]; const p = P(); clearSave(); Snd.music(bgm(n.good ? 'goodEnd' : 'badEnd')); Snd.play(n.sfx);
   show(h('div', { class: 'screen ending' }, Art.image(n.art), h('h1', {}, n.title), para(n.text),
     h('div', { class: 'summary' }, `${G.day}日目　レベル${p.lv}　鎮めの印 ${G.seals}　撃破 ${G.kills}`),
     h('div', { class: 'menu' }, h('button', { 'data-default': 1, onclick: () => { G = null; titleScreen(); } }, 'タイトルへ'))));

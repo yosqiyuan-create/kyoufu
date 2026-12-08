@@ -1,6 +1,6 @@
 /* 恐怖の町 サービスワーカー（オフラインで遊べるようにする） */
-const CACHE = 'kyoufu-1.3.0';
-const ASSETS = ['./', './index.html', './style.css', './manifest.json', './js/art.js', './js/sys.js', './js/app.js',
+const CACHE = 'kyoufu-1.4.0';
+const ASSETS = ['./', './index.html', './style.css', './manifest.json', './js/art.js', './js/audio.js', './js/sys.js', './js/app.js',
   './data/config.json', './data/locations.json', './data/items.json', './data/enemies.json', './data/events.json', './data/endings.json',
   './images/events/r_wallet.webp', './images/locations/home.webp', './images/locations/hospital.webp', './images/locations/shrine.webp', './images/locations/shotengai.webp', './images/locations/school.webp', './images/locations/station.webp', './images/locations/danchi.webp', './images/locations/library.webp', './images/locations/forest.webp', './images/locations/dam.webp', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });

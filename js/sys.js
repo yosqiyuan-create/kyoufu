@@ -1,47 +1,5 @@
-/* 恐怖の町 - 音（WebAudioで合成）とコントローラー操作 */
+/* 恐怖の町 - コントローラー操作 */
 'use strict';
-const Snd = (() => {
-  let ctx = null, drone = null;
-  const KEY = 'kyoufu_sound';
-  let on = localStorage.getItem(KEY) !== '0';
-  function init() { if (ctx || !on) return; try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ctx = null; } }
-  function resume() { init(); if (ctx && ctx.state === 'suspended') ctx.resume(); }
-  function tone(f, d, type = 'square', vol = .05, slide = 0, delay = 0) {
-    if (!on || !ctx) return; const t = ctx.currentTime + delay; const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(20, f + slide), t + d);
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + d + .02);
-  }
-  function noise(d, vol = .08, freq = 800, delay = 0) {
-    if (!on || !ctx) return; const t = ctx.currentTime + delay; const len = Math.floor(ctx.sampleRate * d); const buf = ctx.createBuffer(1, len, ctx.sampleRate); const a = buf.getChannelData(0); for (let i = 0; i < len; i++) a[i] = Math.random() * 2 - 1;
-    const s = ctx.createBufferSource(); s.buffer = buf; const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = freq; const g = ctx.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(f).connect(g).connect(ctx.destination); s.start(t);
-  }
-  const fx = {
-    move: () => tone(660, .03, 'square', .02),
-    ok: () => { tone(440, .06, 'square', .04); tone(880, .08, 'square', .03, 0, .05); },
-    back: () => tone(300, .08, 'square', .03, -120),
-    hit: () => { noise(.15, .12, 1500); tone(120, .15, 'sawtooth', .05, -60); },
-    hurt: () => { noise(.25, .1, 500); tone(90, .3, 'square', .06, -40); },
-    scare: () => { tone(55, 1.2, 'sawtooth', .06, 30); tone(58, 1.2, 'sawtooth', .05, -10); noise(1, .05, 300); },
-    good: () => { [523, 659, 784].forEach((f, i) => tone(f, .12, 'triangle', .05, 0, i * .08)); },
-    bad: () => { [330, 311, 220].forEach((f, i) => tone(f, .18, 'square', .04, 0, i * .12)); },
-    level: () => { [392, 523, 659, 784, 1046].forEach((f, i) => tone(f, .14, 'square', .04, 0, i * .07)); },
-    miss: () => tone(200, .1, 'triangle', .03, 100),
-    coin: () => { tone(988, .05, 'square', .03); tone(1319, .12, 'square', .03, 0, .05); },
-  };
-  function play(n) { try { resume(); fx[n] && fx[n](); } catch (e) { /* 音の失敗は無視 */ } }
-  function ambient(start) {
-    if (!ctx || !on) { start = false; }
-    if (drone) { try { drone.forEach(n => n.stop()); } catch (e) { } drone = null; }
-    if (!start) return;
-    const g = ctx.createGain(); g.gain.value = .018; g.connect(ctx.destination);
-    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), lfo = ctx.createOscillator(), lg = ctx.createGain();
-    o1.type = 'sine'; o1.frequency.value = 49; o2.type = 'triangle'; o2.frequency.value = 73.6; lfo.frequency.value = .13; lg.gain.value = .012;
-    lfo.connect(lg).connect(g.gain); o1.connect(g); o2.connect(g); o1.start(); o2.start(); lfo.start(); drone = [o1, o2, lfo];
-  }
-  function setOn(v) { on = v; localStorage.setItem(KEY, v ? '1' : '0'); if (!v) ambient(false); else resume(); }
-  return { play, resume, ambient, setOn, get on() { return on; } };
-})();
-
 const Pad = (() => {
   let active = false, prev = [], lastMove = 0, held = '', heldSince = 0;
   function setActive(v) { if (active === v) return; active = v; document.body.classList.toggle('pad', v); if (v) focusFirst(); }

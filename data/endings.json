@@ -26,6 +26,7 @@
     "id": "mad_win",
     "title": "新しい眼",
     "art": "images/endings/mad_win.png",
+    "sfx": "laugh",
     "when": {
       "result": "win"
     },
@@ -35,6 +36,7 @@
     "id": "lose",
     "title": "沼の底",
     "art": "images/endings/lose.png",
+    "sfx": "water",
     "when": {
       "result": "lose"
     },
@@ -44,6 +46,7 @@
     "id": "death",
     "title": "灰ヶ沢の行方不明者",
     "art": "images/endings/death.png",
+    "sfx": "scream",
     "when": {
       "result": "death"
     },
@@ -53,6 +56,7 @@
     "id": "madness",
     "title": "目が増える",
     "art": "images/endings/madness.png",
+    "sfx": "laugh",
     "when": {
       "result": "madness"
     },

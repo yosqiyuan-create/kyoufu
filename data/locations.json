@@ -3,6 +3,7 @@
     "id": "home",
     "name": "借家",
     "art": "images/locations/home.webp",
+    "bgm": "home",
     "text": "町はずれの古い借家。畳はしめっている。",
     "services": [
       {
@@ -12,7 +13,8 @@
           "hp": "45%",
           "san": "25%"
         },
-        "art": "images/services/home_1.png"
+        "art": "images/services/home_1.png",
+        "sfx": "heal"
       }
     ]
   },
@@ -20,12 +22,14 @@
     "id": "school",
     "name": "灰ヶ沢中学校",
     "art": "images/locations/school.webp",
+    "bgm": "school",
     "text": "三年前に閉校した中学校。鍵はなぜか開いている。"
   },
   {
     "id": "hospital",
     "name": "灰ヶ沢病院",
     "art": "images/locations/hospital.webp",
+    "bgm": "hospital",
     "text": "町で唯一の病院。廊下の蛍光灯が一本だけ瞬いている。",
     "services": [
       {
@@ -35,7 +39,8 @@
         "effects": {
           "hp": "100%"
         },
-        "art": "images/services/hospital_1.png"
+        "art": "images/services/hospital_1.png",
+        "sfx": "heal"
       },
       {
         "label": "薬をもらう",
@@ -44,7 +49,8 @@
         "effects": {
           "san": "40%"
         },
-        "art": "images/services/hospital_2.png"
+        "art": "images/services/hospital_2.png",
+        "sfx": "heal"
       }
     ]
   },
@@ -52,6 +58,7 @@
     "id": "shrine",
     "name": "水分神社",
     "art": "images/locations/shrine.webp",
+    "bgm": "shrine",
     "text": "湖を見下ろす古い神社。狛犬の片方には頭がない。",
     "services": [
       {
@@ -61,7 +68,8 @@
         "effects": {
           "san": "60%"
         },
-        "art": "images/services/shrine_1.png"
+        "art": "images/services/shrine_1.png",
+        "sfx": "exorcise"
       }
     ]
   },
@@ -84,6 +92,7 @@
     "id": "station",
     "name": "灰ヶ沢駅",
     "art": "images/locations/station.webp",
+    "bgm": "water",
     "text": "一日に四本しか電車が来ない無人駅。"
   },
   {
@@ -108,6 +117,7 @@
     "id": "dam",
     "name": "灰ヶ沢ダム",
     "art": "images/locations/dam.webp",
+    "bgm": "water",
     "text": "町の上に広がるダム湖。この下に、かつての村が眠っている。",
     "requires": {
       "flags": [

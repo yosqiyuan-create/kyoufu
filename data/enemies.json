@@ -3,6 +3,7 @@
     "id": "shadow_dog",
     "name": "影の犬",
     "art": "images/enemies/shadow_dog.png",
+    "sfx": "dog",
     "hp": 14,
     "atk": 4,
     "def": 0,
@@ -21,6 +22,7 @@
     "id": "crow_swarm",
     "name": "目玉のカラス",
     "art": "images/enemies/crow_swarm.png",
+    "sfx": "crow",
     "hp": 12,
     "atk": 3,
     "def": 0,
@@ -34,6 +36,7 @@
     "id": "bug_swarm",
     "name": "黒い虫の群れ",
     "art": "images/enemies/bug_swarm.png",
+    "sfx": "buzz",
     "hp": 18,
     "atk": 4,
     "def": 0,
@@ -47,6 +50,7 @@
     "id": "umbrella_woman",
     "name": "傘の女",
     "art": "images/enemies/umbrella_woman.png",
+    "sfx": "laugh",
     "hp": 20,
     "atk": 5,
     "def": 1,
@@ -61,7 +65,8 @@
         "name": "雨音",
         "rate": 0.2,
         "text": "耳元で雨音が鳴りやまない。",
-        "san": 4
+        "san": 4,
+        "sfx": "rain"
       }
     ],
     "drops": [
@@ -75,6 +80,7 @@
     "id": "faceless",
     "name": "顔のない通行人",
     "art": "images/enemies/faceless.png",
+    "sfx": "steps",
     "hp": 22,
     "atk": 6,
     "def": 1,
@@ -88,6 +94,7 @@
     "id": "grinning_neighbor",
     "name": "笑う隣人",
     "art": "images/enemies/grinning_neighbor.png",
+    "sfx": "laugh",
     "hp": 26,
     "atk": 7,
     "def": 1,
@@ -101,7 +108,8 @@
         "name": "笑い声",
         "rate": 0.2,
         "text": "笑い声が頭の中で反響する。",
-        "san": 4
+        "san": 4,
+        "sfx": "laugh"
       }
     ]
   },
@@ -109,6 +117,7 @@
     "id": "stitched",
     "name": "縫い合わされた患者",
     "art": "images/enemies/stitched.png",
+    "sfx": "heartbeat",
     "hp": 32,
     "atk": 7,
     "def": 2,
@@ -128,6 +137,7 @@
     "id": "headless_carrier",
     "name": "首なし配達人",
     "art": "images/enemies/headless_carrier.png",
+    "sfx": "bikebell",
     "hp": 28,
     "atk": 8,
     "def": 2,
@@ -146,6 +156,7 @@
     "id": "drowned",
     "name": "水底の使い",
     "art": "images/enemies/drowned.png",
+    "sfx": "water",
     "hp": 30,
     "atk": 8,
     "def": 2,
@@ -165,6 +176,7 @@
     "id": "fridge_thing",
     "name": "冷蔵庫の中身",
     "art": "images/enemies/fridge_thing.png",
+    "sfx": "knock",
     "hp": 34,
     "atk": 9,
     "def": 3,
@@ -178,6 +190,7 @@
     "id": "dolls",
     "name": "並ぶ人形たち",
     "art": "images/enemies/dolls.png",
+    "sfx": "musicbox",
     "hp": 30,
     "atk": 6,
     "def": 1,
@@ -192,7 +205,8 @@
         "name": "合唱",
         "rate": 0.25,
         "text": "人形たちが声をそろえて名前を呼ぶ。",
-        "san": 5
+        "san": 5,
+        "sfx": "choir"
       }
     ]
   },
@@ -200,6 +214,7 @@
     "id": "wet_child",
     "name": "濡れた子ども",
     "art": "images/enemies/wet_child.png",
+    "sfx": "cry",
     "hp": 22,
     "atk": 5,
     "def": 0,
@@ -214,6 +229,7 @@
     "id": "tree_woman",
     "name": "樹の女",
     "art": "images/enemies/tree_woman.png",
+    "sfx": "wind",
     "hp": 40,
     "atk": 8,
     "def": 2,
@@ -228,7 +244,8 @@
         "name": "根",
         "rate": 0.25,
         "text": "地面から根が伸び、足に絡みつく！",
-        "hp": 10
+        "hp": 10,
+        "sfx": "scratch"
       }
     ],
     "drops": [
@@ -242,6 +259,7 @@
     "id": "page_eater",
     "name": "頁喰い",
     "art": "images/enemies/page_eater.png",
+    "sfx": "rustle",
     "hp": 36,
     "atk": 7,
     "def": 1,
@@ -256,7 +274,8 @@
         "name": "忘却",
         "rate": 0.25,
         "text": "覚えていたはずのことが、喰われていく。",
-        "san": 6
+        "san": 6,
+        "sfx": "whisper"
       }
     ]
   },
@@ -264,6 +283,7 @@
     "id": "choir_shadow",
     "name": "合唱する影",
     "art": "images/enemies/choir_shadow.png",
+    "sfx": "choir",
     "hp": 36,
     "atk": 7,
     "def": 2,
@@ -278,7 +298,8 @@
         "name": "讃美歌",
         "rate": 0.25,
         "text": "聞いたことのない歌が胸を締めつける。",
-        "san": 6
+        "san": 6,
+        "sfx": "choir"
       }
     ],
     "defeat": "歌声がふつりと途切れた。"
@@ -287,6 +308,7 @@
     "id": "ward_patient",
     "name": "霊安室の主",
     "art": "images/enemies/ward_patient.png",
+    "sfx": "creak",
     "hp": 46,
     "atk": 9,
     "def": 3,
@@ -300,7 +322,8 @@
         "name": "抱擁",
         "rate": 0.2,
         "text": "冷たい腕に締めつけられる！",
-        "hp": 12
+        "hp": 12,
+        "sfx": "heartbeat"
       }
     ],
     "drops": [
@@ -314,6 +337,7 @@
     "id": "hungry_god",
     "name": "飢えた御神体",
     "art": "images/enemies/hungry_god.png",
+    "sfx": "sting",
     "hp": 48,
     "atk": 9,
     "def": 3,
@@ -328,13 +352,15 @@
         "name": "喰らう",
         "rate": 0.2,
         "text": "見えない歯が肩に食い込む！",
-        "hp": 12
+        "hp": 12,
+        "sfx": "hurt"
       },
       {
         "name": "睨む",
         "rate": 0.2,
         "text": "その目に見られると、自分が薄くなる。",
-        "san": 6
+        "san": 6,
+        "sfx": "sting"
       }
     ]
   },
@@ -342,6 +368,7 @@
     "id": "doll_master",
     "name": "人形屋の主人",
     "art": "images/enemies/doll_master.png",
+    "sfx": "laugh",
     "hp": 50,
     "atk": 10,
     "def": 3,
@@ -355,7 +382,8 @@
         "name": "糸",
         "rate": 0.25,
         "text": "見えない糸が体を引き絞る！",
-        "hp": 11
+        "hp": 11,
+        "sfx": "scratch"
       }
     ]
   },
@@ -363,6 +391,7 @@
     "id": "gate_face",
     "name": "改札の顔",
     "art": "images/enemies/gate_face.png",
+    "sfx": "sting",
     "hp": 52,
     "atk": 9,
     "def": 4,
@@ -377,7 +406,8 @@
         "name": "拝見",
         "rate": 0.25,
         "text": "「あなたの行き先は、水底です」",
-        "san": 7
+        "san": 7,
+        "sfx": "dingdong"
       }
     ]
   },
@@ -385,6 +415,7 @@
     "id": "room404",
     "name": "404号室の家族",
     "art": "images/enemies/room404.png",
+    "sfx": "whisper",
     "hp": 52,
     "atk": 9,
     "def": 3,
@@ -398,7 +429,8 @@
         "name": "おかえり",
         "rate": 0.25,
         "text": "「おかえり」その声に、帰りたくなってしまう。",
-        "san": 7
+        "san": 7,
+        "sfx": "whisper"
       }
     ]
   },
@@ -406,6 +438,7 @@
     "id": "library_keeper",
     "name": "禁書の番人",
     "art": "images/enemies/library_keeper.png",
+    "sfx": "rustle",
     "hp": 56,
     "atk": 10,
     "def": 3,
@@ -420,7 +453,8 @@
         "name": "記述",
         "rate": 0.25,
         "text": "あなたの名前が頁に書き込まれていく。",
-        "san": 7
+        "san": 7,
+        "sfx": "rustle"
       }
     ]
   },
@@ -428,6 +462,7 @@
     "id": "hanging_tree",
     "name": "首吊りの大樹",
     "art": "images/enemies/hanging_tree.png",
+    "sfx": "wind",
     "hp": 60,
     "atk": 11,
     "def": 4,
@@ -442,7 +477,8 @@
         "name": "縄",
         "rate": 0.25,
         "text": "縄が首に巻きついた！",
-        "hp": 14
+        "hp": 14,
+        "sfx": "creak"
       }
     ]
   },
@@ -450,6 +486,7 @@
     "id": "bell_keeper",
     "name": "鐘守り",
     "art": "images/enemies/bell_keeper.png",
+    "sfx": "bell",
     "hp": 70,
     "atk": 12,
     "def": 4,
@@ -463,13 +500,15 @@
         "name": "鐘の音",
         "rate": 0.25,
         "text": "ゴォン……頭蓋の内側で鐘が鳴る。",
-        "san": 8
+        "san": 8,
+        "sfx": "bell"
       },
       {
         "name": "引きずり込む",
         "rate": 0.15,
         "text": "水の中へ引きずり込まれる！",
-        "hp": 16
+        "hp": 16,
+        "sfx": "water"
       }
     ]
   },
@@ -477,6 +516,7 @@
     "id": "minasoko",
     "name": "ミナソコ様",
     "art": "images/enemies/minasoko.png",
+    "sfx": "roar",
     "hp": 360,
     "atk": 16,
     "def": 4,
@@ -491,19 +531,22 @@
         "name": "凝視",
         "rate": 0.25,
         "text": "百の目がいっせいにあなたを見た。",
-        "san": 9
+        "san": 9,
+        "sfx": "sting"
       },
       {
         "name": "水圧",
         "rate": 0.2,
         "text": "湖の重さがのしかかる！",
-        "hp": 18
+        "hp": 18,
+        "sfx": "water"
       },
       {
         "name": "呑む",
         "rate": 0.08,
         "text": "泥が傷口のようにふさがっていく。",
-        "heal": 20
+        "heal": 20,
+        "sfx": "roar"
       }
     ]
   }

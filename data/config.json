@@ -9,8 +9,7 @@
   "storyChance": 0.45,
   "enemyGrowth": 0.02,
   "exorciseCost": 2,
-  "townArt": "town",
-  "nightArt": "dam",
+  "townArt": "images/town.png",
   "level": {
     "base": 8,
     "step": 6,
@@ -43,41 +42,47 @@
   },
   "prologue": [
     {
-      "art": "town",
+      "art": "images/prologue/1.png",
       "text": "灰ヶ沢町（はいがさわちょう）。山あいのダム湖のほとりにある、静かな町。\nあなたは十年ぶりにこの町へ戻ってきた。幼なじみの「ミオ」から届いた、一枚のはがきに呼ばれて。"
     },
     {
-      "art": "letter",
+      "art": "images/prologue/2.png",
       "text": "「湖の底で、だれかが目を開けようとしている。\n三十日後の新月の夜。\nわたしはもう、止められない。」\n\nはがきの消印は、二週間前。ミオの家は、もう空き家になっていた。"
     },
     {
-      "art": "dam",
+      "art": "images/prologue/3.png",
       "text": "町の人は口をそろえて言う。「六十年に一度、ミナソコ様がお目覚めになる」と。\n\n目覚めまで、あと三十日。\n町に散らばる「鎮めの印」を集めれば、まだ間に合うかもしれない。"
     }
   ],
   "dayTexts": [
     {
       "doom": 30,
+      "art": "images/night/30.png",
       "text": "夜が明ける。湖のほうから、低い鐘の音が聞こえた気がした。"
     },
     {
       "doom": 20,
+      "art": "images/night/20.png",
       "text": "町の犬が、一晩じゅう湖に向かって吠えていた。"
     },
     {
       "doom": 12,
+      "art": "images/night/12.png",
       "text": "朝、水道の水がかすかに生臭い。町の人の顔色が悪い。"
     },
     {
       "doom": 7,
+      "art": "images/night/7.png",
       "text": "夢の中で、だれかが名前を呼んだ。自分の声だった。"
     },
     {
       "doom": 3,
+      "art": "images/night/3.png",
       "text": "空が低い。湖面がふくらんで見える。もう時間がない。"
     },
     {
       "doom": 1,
+      "art": "images/night/1.png",
       "text": "明日の夜、それは目を開ける。"
     }
   ],
@@ -87,13 +92,14 @@
     "minScale": 0.4,
     "pages": [
       {
-        "art": "dam",
+        "art": "images/final/1.png",
         "text": "新月の夜。ダム湖の水が、音もなく引いていく。\n湖底から現れたのは、沈んだ村の屋根と、無数の鳥居。"
       },
       {
-        "art": "abyss",
+        "art": "images/final/2.png",
         "text": "泥の中で、それはゆっくりと目を開けた。\nひとつ、ふたつ……数えきれない。\nすべての目が、あなたを見ている。"
       }
     ]
-  }
+  },
+  "titleArt": "images/title.png"
 }

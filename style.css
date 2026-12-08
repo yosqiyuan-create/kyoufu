@@ -6,6 +6,7 @@ body { min-height: 100vh; padding: env(safe-area-inset-top) env(safe-area-inset-
 .screen { display: flex; flex-direction: column; gap: 10px; animation: fade .35s ease; }
 @keyframes fade { from { opacity: 0; filter: blur(2px); } to { opacity: 1; } }
 canvas.art, img.art { object-fit: cover; width: 100%; aspect-ratio: 128 / 80; border: 3px solid var(--paper); outline: 2px solid var(--ink); box-shadow: 0 0 0 5px var(--paper); margin: 6px 0; display: block; }
+img.art { aspect-ratio: auto; height: auto; }
 canvas.art.enemy, img.art.enemy { aspect-ratio: 1 / 1; width: min(62%, 300px); margin: 6px auto; }
 h1 { font-size: 2.4rem; letter-spacing: .4em; text-align: center; margin: 8px 0 0; text-shadow: 3px 3px 0 var(--red); }
 h2 { font-size: 1.25rem; margin: 2px 0; letter-spacing: .1em; border-bottom: 2px solid var(--paper); padding-bottom: 4px; }

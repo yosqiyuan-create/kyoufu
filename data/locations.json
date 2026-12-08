@@ -2,7 +2,7 @@
   {
     "id": "home",
     "name": "借家",
-    "art": "home",
+    "art": "images/locations/home.png",
     "text": "町はずれの古い借家。畳はしめっている。",
     "services": [
       {
@@ -11,20 +11,21 @@
         "effects": {
           "hp": "45%",
           "san": "25%"
-        }
+        },
+        "art": "images/services/home_1.png"
       }
     ]
   },
   {
     "id": "school",
     "name": "灰ヶ沢中学校",
-    "art": "school",
+    "art": "images/locations/school.png",
     "text": "三年前に閉校した中学校。鍵はなぜか開いている。"
   },
   {
     "id": "hospital",
     "name": "灰ヶ沢病院",
-    "art": "hospital",
+    "art": "images/locations/hospital.png",
     "text": "町で唯一の病院。廊下の蛍光灯が一本だけ瞬いている。",
     "services": [
       {
@@ -33,7 +34,8 @@
         "text": "無口な医師が、黙って傷を縫った。",
         "effects": {
           "hp": "100%"
-        }
+        },
+        "art": "images/services/hospital_1.png"
       },
       {
         "label": "薬をもらう",
@@ -41,14 +43,15 @@
         "text": "白い錠剤を三つ。飲むと頭の中の雑音が静まった。",
         "effects": {
           "san": "40%"
-        }
+        },
+        "art": "images/services/hospital_2.png"
       }
     ]
   },
   {
     "id": "shrine",
     "name": "水分神社",
-    "art": "shrine",
+    "art": "images/locations/shrine.png",
     "text": "湖を見下ろす古い神社。狛犬の片方には頭がない。",
     "services": [
       {
@@ -57,14 +60,15 @@
         "text": "榊が振られるたび、肩が軽くなっていく。",
         "effects": {
           "san": "60%"
-        }
+        },
+        "art": "images/services/shrine_1.png"
       }
     ]
   },
   {
     "id": "shotengai",
     "name": "かすみ通り商店街",
-    "art": "shotengai",
+    "art": "images/locations/shotengai.png",
     "text": "シャッターの目立つ商店街。開いている店は数えるほど。",
     "services": [
       {
@@ -72,38 +76,38 @@
         "shop": true,
         "free": true,
         "title": "雑貨屋 よろづ",
-        "art": "shotengai"
+        "art": "images/services/shotengai_1.png"
       }
     ]
   },
   {
     "id": "station",
     "name": "灰ヶ沢駅",
-    "art": "station",
+    "art": "images/locations/station.png",
     "text": "一日に四本しか電車が来ない無人駅。"
   },
   {
     "id": "danchi",
     "name": "湖畔団地",
-    "art": "danchi",
+    "art": "images/locations/danchi.png",
     "text": "五棟並んだ古い団地。住人は少ないはずなのに、洗濯物が多い。"
   },
   {
     "id": "library",
     "name": "町立図書館",
-    "art": "library",
+    "art": "images/locations/library.png",
     "text": "郷土資料がそろった小さな図書館。司書がひとりいる。"
   },
   {
     "id": "forest",
     "name": "裏山の森",
-    "art": "forest",
+    "art": "images/locations/forest.png",
     "text": "神社の裏から続く森。昼でも暗い。"
   },
   {
     "id": "dam",
     "name": "灰ヶ沢ダム",
-    "art": "dam",
+    "art": "images/locations/dam.png",
     "text": "町の上に広がるダム湖。この下に、かつての村が眠っている。",
     "requires": {
       "flags": [

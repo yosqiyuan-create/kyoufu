@@ -2,7 +2,7 @@
   {
     "id": "true_dawn",
     "title": "夜明けの湖",
-    "art": "dawn",
+    "art": "images/endings/true_dawn.png",
     "good": true,
     "when": {
       "result": "win",
@@ -14,7 +14,7 @@
   {
     "id": "dawn",
     "title": "眠りの続き",
-    "art": "dawn",
+    "art": "images/endings/dawn.png",
     "good": true,
     "when": {
       "result": "win",
@@ -25,7 +25,7 @@
   {
     "id": "mad_win",
     "title": "新しい眼",
-    "art": "madness",
+    "art": "images/endings/mad_win.png",
     "when": {
       "result": "win"
     },
@@ -34,7 +34,7 @@
   {
     "id": "lose",
     "title": "沼の底",
-    "art": "abyss",
+    "art": "images/endings/lose.png",
     "when": {
       "result": "lose"
     },
@@ -43,7 +43,7 @@
   {
     "id": "death",
     "title": "灰ヶ沢の行方不明者",
-    "art": "death",
+    "art": "images/endings/death.png",
     "when": {
       "result": "death"
     },
@@ -52,7 +52,7 @@
   {
     "id": "madness",
     "title": "目が増える",
-    "art": "madness",
+    "art": "images/endings/madness.png",
     "when": {
       "result": "madness"
     },

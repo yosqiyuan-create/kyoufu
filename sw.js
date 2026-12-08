@@ -1,8 +1,8 @@
 /* 恐怖の町 サービスワーカー（オフラインで遊べるようにする） */
-const CACHE = 'kyoufu-1.0.0';
+const CACHE = 'kyoufu-1.1.0';
 const ASSETS = ['./', './index.html', './style.css', './manifest.json', './js/art.js', './js/sys.js', './js/app.js',
   './data/config.json', './data/locations.json', './data/items.json', './data/enemies.json', './data/events.json', './data/endings.json',
-  './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
+  './images/events/r_wallet.webp', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

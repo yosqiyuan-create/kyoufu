@@ -1,6 +1,6 @@
 /* 恐怖の町 - 本体 */
 'use strict';
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const SAVE_KEY = 'kyoufu_save_v1', DATA_KEY = 'kyoufu_data_v1';
 const DATA_FILES = ['config', 'locations', 'items', 'enemies', 'events', 'endings'];
 const STAT_NAMES = { hp: '体力', san: '正気度', str: '力', dex: '器用さ', int: '知識', luk: '運' };
@@ -87,6 +87,12 @@ function checkData(d) {
   });
   (d.enemies || []).forEach(e => (e.drops || []).forEach(dr => { if (!I[dr.item]) errs.push(`敵「${e.id}」: 落とすアイテム「${dr.item}」がありません`); }));
   (d.locations || []).forEach(l => (l.services || []).forEach(s => chkFx(s.effects, `場所「${l.id}」の「${s.label}」`)));
+  // 絵の使い回しチェック（同じ画像を別の場面に使わない）
+  const artUse = {}; const addArt = (src, where) => { if (!src) return; if (!/\.(png|jpe?g|webp|gif|svg)$/i.test(src)) errs.push(`${where}: 絵「${src}」は画像ファイルの場所ではありません`); (artUse[src] = artUse[src] || []).push(where); };
+  (d.events || []).forEach(x => addArt(x.art, `事件「${x.id}」`)); (d.locations || []).forEach(x => { addArt(x.art, `場所「${x.id}」`); (x.services || []).forEach(s => addArt(s.art, `場所「${x.id}」の「${s.label}」`)); });
+  (d.enemies || []).forEach(x => addArt(x.art, `敵「${x.id}」`)); (d.endings || []).forEach(x => addArt(x.art, `エンディング「${x.id}」`));
+  const cf = d.config || {}; addArt(cf.titleArt, 'タイトル'); addArt(cf.townArt, '町の画面'); (cf.prologue || []).forEach((p, i) => addArt(p.art, `プロローグ${i + 1}`)); (cf.dayTexts || []).forEach((p, i) => addArt(p.art, `日の終わり${i + 1}`)); ((cf.final || {}).pages || []).forEach((p, i) => addArt(p.art, `最終決戦の前${i + 1}`));
+  for (const [src, ws] of Object.entries(artUse)) if (ws.length > 1) errs.push(`絵「${src}」が複数の場面で使われています: ${ws.join('、')}`);
   const c = d.config || {};
   if (c.final && !E[c.final.enemy]) errs.push(`config.final.enemy「${c.final.enemy}」が敵にありません`);
   ['death', 'madness'].forEach(r => { if (!(d.endings || []).some(n => n.when && n.when.result === r)) errs.push(`エンディングに result「${r}」がありません`); });
@@ -186,7 +192,7 @@ function titleScreen() {
   Snd.ambient(true);
   const sv = loadSave();
   show(h('div', { class: 'screen title' },
-    Art.canvas('title'),
+    Art.image(D.config.titleArt),
     h('h1', {}, D.config.title),
     h('div', { class: 'by' }, `by Urushihara  v${VERSION}`),
     h('div', { class: 'menu' },
@@ -209,7 +215,7 @@ function newGame() {
     p: { lv: 1, exp: 0, pts: 0, hp: s.hp, maxhp: s.hp, san: s.san, maxsan: s.san, str: s.str, dex: s.dex, int: s.int, luk: s.luk, money: s.money, weapon: s.weapon || null, armor: s.armor || null, charm: s.charm || null, inv: {} } };
   (s.items || []).forEach(id => addItem(id)); save();
   const pages = [].concat(c.prologue || []); let i = 0;
-  const page = () => { if (i >= pages.length) return townScreen(); const pg = pages[i++]; show(h('div', { class: 'screen story' }, Art.canvas(pg.art || 'town'), para(pg.text), h('div', { class: 'menu' }, h('button', { onclick: page }, '▶')))); Snd.play('scare'); };
+  const page = () => { if (i >= pages.length) return townScreen(); const pg = pages[i++]; show(h('div', { class: 'screen story' }, Art.image(pg.art), para(pg.text), h('div', { class: 'menu' }, h('button', { onclick: page }, '▶')))); Snd.play('scare'); };
   page();
 }
 
@@ -227,7 +233,7 @@ function townScreen() {
   migrate(); save(); Snd.ambient(true);
   const locs = D.locations.filter(l => reqOK(l.requires));
   show(h('div', { class: 'screen town' },
-    brand(), hud(), Art.canvas(D.config.townArt || 'town'),
+    brand(), hud(), Art.image(D.config.townArt),
     h('div', { class: 'grid' }, ...locs.map(l => h('button', { class: 'loc', onclick: () => locationScreen(l) }, l.name))),
     h('div', { class: 'row' },
       h('button', { onclick: statusScreen }, 'ステータス' + (P().pts ? ' ★' : '')),
@@ -236,7 +242,7 @@ function townScreen() {
 }
 function locationScreen(l) {
   const services = (l.services || []).filter(s => reqOK(s.requires));
-  show(h('div', { class: 'screen loc' }, hud(), Art.canvas(l.art || l.id), h('h2', {}, l.name), l.text && para(l.text),
+  show(h('div', { class: 'screen loc' }, hud(), Art.image(l.art), h('h2', {}, l.name), l.text && para(l.text),
     h('div', { class: 'menu' },
       !l.noEvents && h('button', { 'data-default': 1, onclick: () => explore(l) }, '調べる'),
       ...services.map(s => h('button', { disabled: s.cost && P().money < s.cost, onclick: () => useService(l, s) }, s.label + (s.cost ? `（${s.cost}円）` : ''))),
@@ -246,11 +252,11 @@ function useService(l, s) {
   if (s.shop) return shopScreen(l, s);
   const out = []; if (s.cost) { P().money -= s.cost; }
   applyFx(s.effects, out); Snd.play('good');
-  resultScreen({ art: l.art || l.id, title: s.label, text: s.text || '', lines: out, after: s.free ? () => locationScreen(l) : finishAction });
+  resultScreen({ art: s.art, title: s.label, text: s.text || '', lines: out, after: s.free ? () => locationScreen(l) : finishAction });
 }
 function explore(l) {
   const ev = pickEvent(l.id);
-  if (!ev) { const e = D.config.emptyEvent || { text: '何も起こらなかった。' }; return resultScreen({ art: l.art || l.id, title: l.name, text: e.text, lines: [], after: finishAction }); }
+  if (!ev) { const e = D.config.emptyEvent || { text: '何も起こらなかった。' }; return resultScreen({ art: null, title: l.name, text: e.text, lines: [], after: finishAction }); }
   eventScreen(ev, l);
 }
 
@@ -259,7 +265,7 @@ function eventScreen(ev, l) {
   G.done[ev.id] = true; G.last[ev.id] = G.day;
   if (ev.scare) Snd.play('scare');
   const choices = (ev.choices || []).filter(c => reqOK(c.requires));
-  show(h('div', { class: 'screen event' }, hud(), Art.canvas(ev.art || (l && (l.art || l.id)) || 'unknown'),
+  show(h('div', { class: 'screen event' }, hud(), Art.image(ev.art),
     h('h2', {}, ev.title || ''), para(ev.text),
     h('div', { class: 'menu' }, ...choices.map(c => h('button', { onclick: () => choose(ev, c, l) }, c.label + (c.check ? `【${STAT_NAMES[c.check.stat]}】` : ''))))));
 }
@@ -279,12 +285,12 @@ function choose(ev, c, l) {
   else if (fx.battle) after = () => startBattle(fx.battle, { onWin: fx.next ? () => eventScreen(D.V[fx.next], l) : finishAction, onFlee: finishAction });
   else if (fx.next) after = () => eventScreen(D.V[fx.next], l);
   save();
-  resultScreen({ art: ev.art || (l && (l.art || l.id)), title: ev.title, text: oc.text, check: checkLine, lines: out, after, battle: !!fx.battle });
+  resultScreen({ art: ev.art, title: ev.title, text: oc.text, check: checkLine, lines: out, after, battle: !!fx.battle });
 }
 function resultScreen(o) {
   const d = dead();
   const after = d ? () => endingScreen(pickEnding(d)) : o.after;
-  show(h('div', { class: 'screen event' }, hud(), Art.canvas(o.art || 'unknown'), h('h2', {}, o.title || ''),
+  show(h('div', { class: 'screen event' }, hud(), Art.image(o.art), h('h2', {}, o.title || ''),
     o.check && h('div', { class: 'check' }, o.check), para(o.text),
     o.lines && o.lines.length ? h('ul', { class: 'fx' }, ...o.lines.map(t => h('li', {}, t))) : null,
     h('div', { class: 'menu' }, h('button', { 'data-default': 1, onclick: after }, o.battle && !d ? '戦う' : '▶'))));
@@ -302,7 +308,7 @@ function endDay() {
   save();
   if (G.doom <= 0) return finalScreen();
   const d = dead();
-  show(h('div', { class: 'screen story' }, Art.canvas(c.nightArt || 'dam'), h('h2', {}, `目覚めまで あと ${G.doom} 日`), msg && para(msg.text), out.length ? h('ul', { class: 'fx' }, ...out.map(t => h('li', {}, t))) : null,
+  show(h('div', { class: 'screen story' }, Art.image(msg && msg.art), h('h2', {}, `目覚めまで あと ${G.doom} 日`), msg && para(msg.text), out.length ? h('ul', { class: 'fx' }, ...out.map(t => h('li', {}, t))) : null,
     h('div', { class: 'menu' }, h('button', { 'data-default': 1, onclick: d ? () => endingScreen(pickEnding(d)) : townScreen }, '▶'))));
   Snd.play('scare');
 }
@@ -311,7 +317,7 @@ function finalScreen() {
   const pages = [].concat(f.pages || []); let i = 0;
   const page = () => {
     if (i >= pages.length) return startBattle(f.enemy, { boss: true, onWin: () => endingScreen(pickEnding('win')), onFlee: null });
-    const pg = pages[i++]; show(h('div', { class: 'screen story' }, Art.canvas(pg.art || 'abyss'), para(pg.text), h('div', { class: 'menu' }, h('button', { 'data-default': 1, onclick: page }, '▶'))));
+    const pg = pages[i++]; show(h('div', { class: 'screen story' }, Art.image(pg.art), para(pg.text), h('div', { class: 'menu' }, h('button', { 'data-default': 1, onclick: page }, '▶'))));
   };
   page();
 }
@@ -341,7 +347,7 @@ function battleScreen(sub) {
       h('button', { disabled: B.busy || B.o.boss, onclick: () => act('flee') }, '逃げる'));
   }
   show(h('div', { class: 'screen battle' }, hud(),
-    h('div', { class: 'foe' }, Art.canvas(e.art || 'human', { enemy: true }), h('h2', {}, e.name), bar(e.hp, e.maxhp, 'ehp')),
+    h('div', { class: 'foe' }, Art.image(e.art, { enemy: true }), h('h2', {}, e.name), bar(e.hp, e.maxhp, 'ehp')),
     logBox, cmds));
 }
 function act(kind, arg) {
@@ -394,14 +400,14 @@ function enemyTurn() {
 function endBattle(r) {
   const e = B.e, o = B.o;
   if (r === 'lose') { const d = dead(); B = null; return endingScreen(pickEnding(o.boss ? 'lose' : d)); }
-  if (r === 'flee') { B = null; save(); return resultScreen({ art: e.art, title: '逃走', text: `${e.name}から逃げ延びた。`, lines: [], after: o.onFlee || finishAction }); }
+  if (r === 'flee') { B = null; save(); return resultScreen({ art: null, title: '逃走', text: `${e.name}から逃げ延びた。`, lines: [], after: o.onFlee || finishAction }); }
   const out = []; G.kills++;
   if (o.boss) { B = null; save(); return o.onWin(); }
   const money = Math.round((e.money || 0) * (0.8 + Math.random() * .4)); if (money) { P().money += money; out.push(`${money}円を拾った`); }
   for (const dr of e.drops || []) if (Math.random() < (dr.rate ?? 1)) { addItem(dr.item); out.push(`「${D.I[dr.item].name}」を手に入れた`); }
   const exp = e.exp || 0; out.unshift(`経験 +${exp}`); gainExp(exp, out);
   B = null; save(); Snd.play('good');
-  resultScreen({ art: e.art, title: '勝利', text: e.defeat || `${e.name}は崩れ落ちた。`, lines: out, after: o.onWin || finishAction });
+  resultScreen({ art: null, title: '勝利', text: e.defeat || `${e.name}は崩れ落ちた。`, lines: out, after: o.onWin || finishAction });
 }
 
 /* ---------- ステータス・持ち物 ---------- */
@@ -449,7 +455,7 @@ function shopScreen(l, s, tab = 'buy') {
   const list = tab === 'buy'
     ? goods.map(it => h('button', { class: 'shopitem', disabled: p.money < it.price, onclick: () => { p.money -= it.price; addItem(it.id); save(); Snd.play('coin'); shopScreen(l, s, tab); toast(`「${it.name}」を買った`); } }, h('span', {}, it.name), h('small', {}, itemDesc(it)), h('b', {}, `${it.price}円`)))
     : Object.keys(p.inv).filter(id => D.I[id] && D.I[id].type !== 'key').map(id => { const it = D.I[id]; const pr = Math.floor((it.price || it.value || 10) / 2); return h('button', { class: 'shopitem', onclick: () => { p.money += pr; addItem(id, -1); save(); Snd.play('coin'); shopScreen(l, s, tab); } }, h('span', {}, `${it.name} ×${p.inv[id]}`), h('small', {}, itemDesc(it)), h('b', {}, `${pr}円`)); });
-  show(h('div', { class: 'screen shop' }, hud(), Art.canvas(s.art || 'shotengai'), h('h2', {}, s.title || s.label),
+  show(h('div', { class: 'screen shop' }, hud(), Art.image(s.art), h('h2', {}, s.title || s.label),
     h('div', { class: 'row' }, h('button', { class: tab === 'buy' ? 'on' : '', onclick: () => shopScreen(l, s, 'buy') }, '買う'), h('button', { class: tab === 'sell' ? 'on' : '', onclick: () => shopScreen(l, s, 'sell') }, '売る')),
     h('div', { class: 'list' }, ...list),
     h('div', { class: 'menu' }, h('button', { 'data-back': 1, onclick: () => locationScreen(l) }, '戻る'))));
@@ -502,7 +508,7 @@ function pickEnding(result) {
 }
 function endingScreen(id) {
   const n = D.N[id] || D.endings[0]; const p = P(); clearSave(); Snd.ambient(false); Snd.play(n.good ? 'level' : 'scare');
-  show(h('div', { class: 'screen ending' }, Art.canvas(n.art || 'abyss'), h('h1', {}, n.title), para(n.text),
+  show(h('div', { class: 'screen ending' }, Art.image(n.art), h('h1', {}, n.title), para(n.text),
     h('div', { class: 'summary' }, `${G.day}日目　レベル${p.lv}　鎮めの印 ${G.seals}　撃破 ${G.kills}`),
     h('div', { class: 'menu' }, h('button', { 'data-default': 1, onclick: () => { G = null; titleScreen(); } }, 'タイトルへ'))));
 }

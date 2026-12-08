@@ -3,8 +3,8 @@
     "id": "school_1",
     "location": "school",
     "title": "放課後の合唱",
+    "art": "images/events/school_1.png",
     "story": true,
-    "art": "school",
     "requires": {
       "notFlags": "school_1"
     },
@@ -66,8 +66,8 @@
     "id": "school_2",
     "location": "school",
     "title": "名簿にない生徒",
+    "art": "images/events/school_2.png",
     "story": true,
-    "art": "letter",
     "requires": {
       "flags": "school_1",
       "notFlags": "school_2",
@@ -123,8 +123,8 @@
     "id": "school_3",
     "location": "school",
     "title": "音楽室の鏡",
+    "art": "images/events/school_3.png",
     "story": true,
-    "art": "mirror",
     "scare": true,
     "requires": {
       "flags": "school_2",
@@ -193,8 +193,8 @@
     "id": "school_3b",
     "location": "school",
     "title": "最後の一人",
+    "art": "images/events/school_3b.png",
     "hidden": true,
-    "art": "school",
     "text": "歌声が止んだ。\nピアノの上に、白く光る印が残されていた。名簿の塗りつぶしは消え、ただの空欄になっている。",
     "choices": [
       {
@@ -215,6 +215,7 @@
     "id": "hospital_1",
     "location": "hospital",
     "title": "閉鎖病棟のカルテ",
+    "art": "images/events/hospital_1.png",
     "story": true,
     "requires": {
       "notFlags": "hospital_1"
@@ -268,6 +269,7 @@
     "id": "hospital_2",
     "location": "hospital",
     "title": "夜勤の看護師",
+    "art": "images/events/hospital_2.png",
     "story": true,
     "requires": {
       "flags": "hospital_1",
@@ -321,6 +323,7 @@
     "id": "hospital_3",
     "location": "hospital",
     "title": "地下の霊安室",
+    "art": "images/events/hospital_3.png",
     "story": true,
     "scare": true,
     "requires": {
@@ -369,6 +372,7 @@
     "id": "hospital_3b",
     "location": "hospital",
     "title": "眠りについた者",
+    "art": "images/events/hospital_3b.png",
     "hidden": true,
     "text": "布の下には、古い手術着だけが残った。\nポケットの中で、白い印が光っている。",
     "choices": [
@@ -390,6 +394,7 @@
     "id": "shrine_1",
     "location": "shrine",
     "title": "割れた狐面",
+    "art": "images/events/shrine_1.png",
     "story": true,
     "requires": {
       "notFlags": "shrine_1"
@@ -441,8 +446,8 @@
     "id": "shrine_2",
     "location": "shrine",
     "title": "神主の日記",
+    "art": "images/events/shrine_2.png",
     "story": true,
-    "art": "letter",
     "requires": {
       "flags": "shrine_1",
       "notFlags": "shrine_2",
@@ -496,8 +501,8 @@
     "id": "shrine_3",
     "location": "shrine",
     "title": "本殿の奥",
+    "art": "images/events/shrine_3.png",
     "story": true,
-    "art": "shrine:dark",
     "scare": true,
     "requires": {
       "flags": "shrine_2",
@@ -554,6 +559,7 @@
     "id": "shrine_3b",
     "location": "shrine",
     "title": "乾いた御神体",
+    "art": "images/events/shrine_3b.png",
     "hidden": true,
     "text": "木像はひび割れ、ただの木切れになった。中から白い印がこぼれ落ちる。\n祭壇の奥には、真っ白な装束がたたまれていた。",
     "choices": [
@@ -575,8 +581,8 @@
     "id": "shotengai_1",
     "location": "shotengai",
     "title": "閉まらない店",
+    "art": "images/events/shotengai_1.png",
     "story": true,
-    "art": "doll",
     "requires": {
       "notFlags": "shotengai_1"
     },
@@ -627,8 +633,8 @@
     "id": "shotengai_2",
     "location": "shotengai",
     "title": "人形屋の主人",
+    "art": "images/events/shotengai_2.png",
     "story": true,
-    "art": "doll",
     "requires": {
       "flags": "shotengai_1",
       "notFlags": "shotengai_2",
@@ -695,8 +701,8 @@
     "id": "shotengai_3",
     "location": "shotengai",
     "title": "シャッターの向こう",
+    "art": "images/events/shotengai_3.png",
     "story": true,
-    "art": "shotengai:dark",
     "scare": true,
     "requires": {
       "flags": "shotengai_2",
@@ -744,6 +750,7 @@
     "id": "shotengai_3b",
     "location": "shotengai",
     "title": "糸の切れた店",
+    "art": "images/events/shotengai_3b.png",
     "hidden": true,
     "text": "糸が切れ、人形たちはただの人形に戻った。\n崩れた山の中に印と、見覚えのある髪留めが落ちていた。",
     "choices": [
@@ -765,6 +772,7 @@
     "id": "station_1",
     "location": "station",
     "title": "来ないはずの電車",
+    "art": "images/events/station_1.png",
     "story": true,
     "requires": {
       "notFlags": "station_1"
@@ -816,8 +824,8 @@
     "id": "station_2",
     "location": "station",
     "title": "切符の行き先",
+    "art": "images/events/station_2.png",
     "story": true,
-    "art": "station",
     "requires": {
       "flags": "station_1",
       "notFlags": "station_2",
@@ -872,8 +880,8 @@
     "id": "station_3",
     "location": "station",
     "title": "終点・水底",
+    "art": "images/events/station_3.png",
     "story": true,
-    "art": "station:dark",
     "scare": true,
     "requires": {
       "flags": "station_2",
@@ -929,6 +937,7 @@
     "id": "station_3b",
     "location": "station",
     "title": "行き先の変更",
+    "art": "images/events/station_3b.png",
     "hidden": true,
     "text": "顔が砕けると、切符の行き先が「灰ヶ沢」に戻っていた。\n改札の奥に印と、手書きの地図が落ちている。",
     "choices": [
@@ -953,8 +962,8 @@
     "id": "danchi_1",
     "location": "danchi",
     "title": "表札のない部屋",
+    "art": "images/events/danchi_1.png",
     "story": true,
-    "art": "door",
     "requires": {
       "notFlags": "danchi_1"
     },
@@ -1005,8 +1014,8 @@
     "id": "danchi_2",
     "location": "danchi",
     "title": "回覧板",
+    "art": "images/events/danchi_2.png",
     "story": true,
-    "art": "letter",
     "requires": {
       "flags": "danchi_1",
       "notFlags": "danchi_2",
@@ -1061,8 +1070,8 @@
     "id": "danchi_3",
     "location": "danchi",
     "title": "404号室",
+    "art": "images/events/danchi_3.png",
     "story": true,
-    "art": "door:dark",
     "scare": true,
     "requires": {
       "flags": "danchi_2",
@@ -1119,6 +1128,7 @@
     "id": "danchi_3b",
     "location": "danchi",
     "title": "空き家",
+    "art": "images/events/danchi_3b.png",
     "hidden": true,
     "text": "部屋は急に古びて、ほこりだらけの空き家になった。\n食卓の上に印と、曇った手鏡が残っていた。",
     "choices": [
@@ -1140,8 +1150,8 @@
     "id": "library_1",
     "location": "library",
     "title": "貸出カード",
+    "art": "images/events/library_1.png",
     "story": true,
-    "art": "letter",
     "requires": {
       "notFlags": "library_1"
     },
@@ -1192,6 +1202,7 @@
     "id": "library_2",
     "location": "library",
     "title": "郷土史の空白",
+    "art": "images/events/library_2.png",
     "story": true,
     "requires": {
       "flags": "library_1",
@@ -1270,8 +1281,8 @@
     "id": "library_3",
     "location": "library",
     "title": "禁帯出書庫",
+    "art": "images/events/library_3.png",
     "story": true,
-    "art": "library:dark",
     "scare": true,
     "requires": {
       "flags": "library_2",
@@ -1318,6 +1329,7 @@
     "id": "library_3b",
     "location": "library",
     "title": "舞い散る頁",
+    "art": "images/events/library_3b.png",
     "hidden": true,
     "text": "番人は崩れ、頁が雪のように舞った。\nその中に印と、一枚の手記。「印は九つ。最後は湖にある」",
     "choices": [
@@ -1341,6 +1353,7 @@
     "id": "forest_1",
     "location": "forest",
     "title": "木に打たれた釘",
+    "art": "images/events/forest_1.png",
     "story": true,
     "requires": {
       "notFlags": "forest_1"
@@ -1403,8 +1416,8 @@
     "id": "forest_2",
     "location": "forest",
     "title": "迷い道の祠",
+    "art": "images/events/forest_2.png",
     "story": true,
-    "art": "well",
     "requires": {
       "flags": "forest_1",
       "notFlags": "forest_2",
@@ -1446,8 +1459,8 @@
     "id": "forest_3",
     "location": "forest",
     "title": "首吊りの大樹",
+    "art": "images/events/forest_3.png",
     "story": true,
-    "art": "forest:dark",
     "scare": true,
     "requires": {
       "flags": "forest_2",
@@ -1494,6 +1507,7 @@
     "id": "forest_3b",
     "location": "forest",
     "title": "倒れた大樹",
+    "art": "images/events/forest_3b.png",
     "hidden": true,
     "text": "大樹は音を立てて倒れた。根元の土の中に、白い印が埋まっていた。",
     "choices": [
@@ -1515,6 +1529,7 @@
     "id": "dam_1",
     "location": "dam",
     "title": "湖面の鳥居",
+    "art": "images/events/dam_1.png",
     "story": true,
     "requires": {
       "notFlags": "dam_1"
@@ -1567,8 +1582,8 @@
     "id": "dam_2",
     "location": "dam",
     "title": "沈んだ村の鐘",
+    "art": "images/events/dam_2.png",
     "story": true,
-    "art": "dam",
     "requires": {
       "flags": "dam_1",
       "notFlags": "dam_2",
@@ -1624,8 +1639,8 @@
     "id": "dam_3",
     "location": "dam",
     "title": "水底からの呼び声",
+    "art": "images/events/dam_3.png",
     "story": true,
-    "art": "dam:dark",
     "scare": true,
     "requires": {
       "flags": "dam_2",
@@ -1658,6 +1673,7 @@
     "id": "dam_3b",
     "location": "dam",
     "title": "鐘の中",
+    "art": "images/events/dam_3b.png",
     "hidden": true,
     "text": "鐘守りは湖に沈んだ。鐘の中に、ひときわ強く光る印があった。\n湖面が少しだけ静まる。",
     "choices": [
@@ -1685,7 +1701,7 @@
       "school"
     ],
     "title": "鳴る公衆電話",
-    "art": "phone",
+    "art": "images/events/r_phone.png",
     "cooldown": 3,
     "text": "だれもいない公衆電話が鳴っている。",
     "choices": [
@@ -1724,7 +1740,7 @@
     "id": "r_eyes",
     "location": "*",
     "title": "視線",
-    "art": "eye",
+    "art": "images/events/r_eyes.png",
     "weight": 0.8,
     "cooldown": 2,
     "text": "だれかに見られている。それも、すぐ後ろから。",
@@ -1764,7 +1780,7 @@
     "id": "r_dogs",
     "location": "*",
     "title": "影の犬",
-    "art": "town",
+    "art": "images/events/r_dogs.png",
     "requires": {
       "time": "夜"
     },
@@ -1805,7 +1821,7 @@
     "id": "r_wallet",
     "location": "*",
     "title": "落とし物",
-    "art": "letter",
+    "art": "images/events/r_wallet.webp",
     "cooldown": 5,
     "text": "道に、ぐっしょり濡れた財布が落ちている。",
     "choices": [
@@ -1835,7 +1851,7 @@
     "id": "r_rain",
     "location": "*",
     "title": "晴れた日の雨",
-    "art": "eye",
+    "art": "images/events/r_rain.png",
     "requires": {
       "minDay": 3
     },
@@ -1894,7 +1910,7 @@
       "home"
     ],
     "title": "縁側の老人",
-    "art": "home",
+    "art": "images/events/r_oldman.png",
     "cooldown": 4,
     "text": "縁側で、老人が手招きしている。\n「若いの、ミナソコ様の話を聞いていかんか」",
     "choices": [
@@ -1929,6 +1945,7 @@
       "school"
     ],
     "title": "黒い虫",
+    "art": "images/events/r_bugs.png",
     "cooldown": 3,
     "text": "床板のすき間から、黒い虫がぞろぞろと湧いてきた。",
     "choices": [
@@ -1966,7 +1983,7 @@
     "id": "r_nosebleed",
     "location": "*",
     "title": "鼻血",
-    "art": "hand",
+    "art": "images/events/r_nosebleed.png",
     "weight": 0.6,
     "cooldown": 6,
     "text": "ふと気づくと、鼻血が出ていた。\n地面に落ちた血が、文字の形に広がっていく。",
@@ -2016,7 +2033,7 @@
       "dam"
     ],
     "title": "目玉のカラス",
-    "art": "eye",
+    "art": "images/events/r_crows.png",
     "cooldown": 3,
     "text": "電線のカラスたちが、いっせいに振り向いた。\n顔の真ん中に、大きな目玉がひとつ。",
     "choices": [
@@ -2059,6 +2076,7 @@
       "hospital"
     ],
     "title": "自動販売機",
+    "art": "images/events/r_vending.png",
     "cooldown": 3,
     "text": "錆びた自動販売機。「あたり付き」の文字が点滅している。",
     "choices": [
@@ -2108,7 +2126,7 @@
       "station"
     ],
     "title": "夜の配達",
-    "art": "station",
+    "art": "images/events/r_carrier.png",
     "requires": {
       "time": "夜",
       "minDay": 4
@@ -2155,7 +2173,7 @@
       "danchi"
     ],
     "title": "水たまり",
-    "art": "hand",
+    "art": "images/events/r_drowned.png",
     "requires": {
       "minDay": 8
     },
@@ -2196,7 +2214,7 @@
     "id": "sc_specimen",
     "location": "school",
     "title": "理科室の標本",
-    "art": "eye",
+    "art": "images/events/sc_specimen.png",
     "cooldown": 4,
     "text": "理科室のホルマリン漬けの目玉が、瓶の中でこちらを向いた。",
     "choices": [
@@ -2242,6 +2260,7 @@
     "id": "sc_ball",
     "location": "school",
     "title": "体育館のボール",
+    "art": "images/events/sc_ball.png",
     "cooldown": 3,
     "text": "真っ暗な体育館から、バスケットボールが一つ転がってきた。",
     "choices": [
@@ -2280,7 +2299,7 @@
     "id": "sc_letter",
     "location": "school",
     "title": "屋上の手紙",
-    "art": "letter",
+    "art": "images/events/sc_letter.png",
     "once": true,
     "requires": {
       "minDay": 4
@@ -2310,6 +2329,7 @@
     "id": "hp_number",
     "location": "hospital",
     "title": "待合室の番号札",
+    "art": "images/events/hp_number.png",
     "cooldown": 3,
     "text": "待合室に呼び出しの声が響く。「四十四番の方」\n手の中に、いつの間にか「44」の札が握られていた。",
     "choices": [
@@ -2348,6 +2368,7 @@
     "id": "hp_storage",
     "location": "hospital",
     "title": "薬品庫",
+    "art": "images/events/hp_storage.png",
     "cooldown": 5,
     "text": "薬品庫の鍵が開いている。",
     "choices": [
@@ -2387,6 +2408,7 @@
     "id": "hp_wheelchair",
     "location": "hospital",
     "title": "ついてくる車椅子",
+    "art": "images/events/hp_wheelchair.png",
     "cooldown": 3,
     "text": "だれも乗っていない車椅子が、きい、きい、と後をついてくる。",
     "choices": [
@@ -2425,6 +2447,7 @@
     "id": "hp_stitched",
     "location": "hospital",
     "title": "包帯の患者",
+    "art": "images/events/hp_stitched.png",
     "requires": {
       "minDay": 5
     },
@@ -2465,6 +2488,7 @@
     "id": "sr_pray",
     "location": "shrine",
     "title": "お参り",
+    "art": "images/events/sr_pray.png",
     "cooldown": 2,
     "text": "拝殿の前に立つ。湖から吹く風が冷たい。",
     "choices": [
@@ -2508,6 +2532,7 @@
     "id": "sr_omikuji",
     "location": "shrine",
     "title": "おみくじ",
+    "art": "images/events/sr_omikuji.png",
     "cooldown": 3,
     "text": "おみくじの箱がある。",
     "choices": [
@@ -2549,7 +2574,7 @@
     "id": "sr_water",
     "location": "shrine",
     "title": "御神水",
-    "art": "well",
+    "art": "images/events/sr_water.png",
     "cooldown": 6,
     "text": "手水舎の脇に、湧き水が流れている。",
     "choices": [
@@ -2578,7 +2603,7 @@
     "id": "sr_training",
     "location": "shrine",
     "title": "石段の修行",
-    "art": "shrine",
+    "art": "images/events/sr_training.png",
     "cooldown": 5,
     "text": "神社の長い石段。神主が毎朝上り下りしていたという。",
     "choices": [
@@ -2631,6 +2656,7 @@
     "id": "sg_antique",
     "location": "shotengai",
     "title": "骨董屋の老婆",
+    "art": "images/events/sg_antique.png",
     "cooldown": 4,
     "text": "骨董屋の老婆が、店先で煙管をくゆらせている。\n「何か探しものかい」",
     "choices": [
@@ -2674,6 +2700,7 @@
     "id": "sg_fortune",
     "location": "shotengai",
     "title": "路地の占い師",
+    "art": "images/events/sg_fortune.png",
     "cooldown": 3,
     "text": "路地の奥に、黒い布をかぶった占い師がいる。",
     "choices": [
@@ -2706,7 +2733,7 @@
     "id": "sg_fridge",
     "location": "shotengai",
     "title": "閉店した肉屋",
-    "art": "shotengai:dark",
+    "art": "images/events/sg_fridge.png",
     "requires": {
       "minDay": 6
     },
@@ -2737,6 +2764,7 @@
     "id": "sg_lottery",
     "location": "shotengai",
     "title": "福引き",
+    "art": "images/events/sg_lottery.png",
     "cooldown": 5,
     "text": "商店街の福引きが、だれもいないのに回っている。",
     "choices": [
@@ -2766,6 +2794,7 @@
     "id": "sg_part",
     "location": "shotengai",
     "title": "店番の手伝い",
+    "art": "images/events/sg_part.png",
     "cooldown": 2,
     "weight": 1.2,
     "text": "八百屋の店主が腰を痛めて困っている。",
@@ -2817,6 +2846,7 @@
     "id": "st_locker",
     "location": "station",
     "title": "コインロッカー",
+    "art": "images/events/st_locker.png",
     "cooldown": 5,
     "text": "一つだけ、扉の開いたコインロッカーがある。",
     "choices": [
@@ -2855,7 +2885,7 @@
     "id": "st_lastrain",
     "location": "station",
     "title": "最終電車の乗客",
-    "art": "station",
+    "art": "images/events/st_lastrain.png",
     "requires": {
       "time": "夜"
     },
@@ -2885,6 +2915,7 @@
     "id": "st_child",
     "location": "station",
     "title": "線路の子ども",
+    "art": "images/events/st_child.png",
     "cooldown": 6,
     "text": "線路の上に、小さな子どもが座り込んでいる。遠くで警笛が鳴った。",
     "choices": [
@@ -2923,7 +2954,7 @@
     "id": "dc_elevator",
     "location": "danchi",
     "title": "十三階",
-    "art": "door",
+    "art": "images/events/dc_elevator.png",
     "cooldown": 4,
     "text": "五階建ての団地のエレベーターに、「13」のボタンがある。",
     "choices": [
@@ -2953,6 +2984,7 @@
     "id": "dc_laundry",
     "location": "danchi",
     "title": "ベランダの洗濯物",
+    "art": "images/events/dc_laundry.png",
     "cooldown": 4,
     "text": "どのベランダにも、同じ子ども服が干してある。",
     "choices": [
@@ -2988,7 +3020,7 @@
     "id": "dc_dinner",
     "location": "danchi",
     "title": "隣人の夕食会",
-    "art": "door",
+    "art": "images/events/dc_dinner.png",
     "requires": {
       "time": "夜"
     },
@@ -3030,7 +3062,7 @@
     "id": "lb_study",
     "location": "library",
     "title": "閲覧室",
-    "art": "library",
+    "art": "images/events/lb_study.png",
     "cooldown": 5,
     "weight": 1.2,
     "text": "静かな閲覧室で、資料を読みふける。",
@@ -3085,6 +3117,7 @@
     "id": "lb_whisper",
     "location": "library",
     "title": "司書のささやき",
+    "art": "images/events/lb_whisper.png",
     "cooldown": 4,
     "text": "背後から、司書がささやいた。\n「ねえ、その本、もう返した？」",
     "choices": [
@@ -3127,6 +3160,7 @@
     "id": "lb_pages",
     "location": "library",
     "title": "動く頁",
+    "art": "images/events/lb_pages.png",
     "requires": {
       "minDay": 6
     },
@@ -3155,6 +3189,7 @@
     "id": "fr_herbs",
     "location": "forest",
     "title": "山菜",
+    "art": "images/events/fr_herbs.png",
     "cooldown": 3,
     "text": "木陰に山菜が群生している。",
     "choices": [
@@ -3191,6 +3226,7 @@
     "id": "fr_hut",
     "location": "forest",
     "title": "猟師小屋",
+    "art": "images/events/fr_hut.png",
     "requires": {
       "notItems": "shotgun",
       "minDay": 5
@@ -3231,6 +3267,7 @@
     "id": "fr_training",
     "location": "forest",
     "title": "森の鍛錬",
+    "art": "images/events/fr_training.png",
     "cooldown": 5,
     "weight": 1.2,
     "text": "人のいない森の中。体を鍛えるにはちょうどいい。",
@@ -3287,7 +3324,7 @@
     "id": "fr_treewoman",
     "location": "forest",
     "title": "樹の女",
-    "art": "forest",
+    "art": "images/events/fr_treewoman.png",
     "requires": {
       "minDay": 5
     },
@@ -3328,6 +3365,7 @@
     "id": "dm_fisher",
     "location": "dam",
     "title": "釣り人",
+    "art": "images/events/dm_fisher.png",
     "cooldown": 3,
     "text": "ダムの縁で、老人が釣り糸を垂れている。\n「この湖じゃ、目玉しか釣れねえよ」",
     "choices": [
@@ -3366,6 +3404,7 @@
     "id": "dm_corpse",
     "location": "dam",
     "title": "打ち上げられたもの",
+    "art": "images/events/dm_corpse.png",
     "requires": {
       "minDay": 10
     },
@@ -3394,7 +3433,7 @@
     "id": "hm_call",
     "location": "home",
     "title": "ミオからの電話",
-    "art": "phone",
+    "art": "images/events/hm_call.png",
     "once": true,
     "requires": {
       "minDay": 10
@@ -3418,7 +3457,7 @@
     "id": "hm_closet",
     "location": "home",
     "title": "押し入れの音",
-    "art": "door",
+    "art": "images/events/hm_closet.png",
     "cooldown": 4,
     "text": "押し入れの中から、かりかりと引っかく音がする。",
     "choices": [
@@ -3456,7 +3495,7 @@
     "id": "hm_training",
     "location": "home",
     "title": "借家での鍛錬",
-    "art": "home",
+    "art": "images/events/hm_training.png",
     "cooldown": 4,
     "weight": 1.3,
     "text": "狭い部屋で、できることをする。",
@@ -3532,7 +3571,7 @@
     "id": "hm_mirror",
     "location": "home",
     "title": "洗面所の鏡",
-    "art": "mirror",
+    "art": "images/events/hm_mirror.png",
     "requires": {
       "minDay": 7
     },

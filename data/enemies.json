@@ -2,7 +2,7 @@
   {
     "id": "shadow_dog",
     "name": "影の犬",
-    "art": "dog",
+    "art": "images/enemies/shadow_dog.png",
     "hp": 14,
     "atk": 4,
     "def": 0,
@@ -20,7 +20,7 @@
   {
     "id": "crow_swarm",
     "name": "目玉のカラス",
-    "art": "swarm",
+    "art": "images/enemies/crow_swarm.png",
     "hp": 12,
     "atk": 3,
     "def": 0,
@@ -33,7 +33,7 @@
   {
     "id": "bug_swarm",
     "name": "黒い虫の群れ",
-    "art": "swarm",
+    "art": "images/enemies/bug_swarm.png",
     "hp": 18,
     "atk": 4,
     "def": 0,
@@ -46,7 +46,7 @@
   {
     "id": "umbrella_woman",
     "name": "傘の女",
-    "art": "ghost:umbrella",
+    "art": "images/enemies/umbrella_woman.png",
     "hp": 20,
     "atk": 5,
     "def": 1,
@@ -74,7 +74,7 @@
   {
     "id": "faceless",
     "name": "顔のない通行人",
-    "art": "human:faceless",
+    "art": "images/enemies/faceless.png",
     "hp": 22,
     "atk": 6,
     "def": 1,
@@ -87,7 +87,7 @@
   {
     "id": "grinning_neighbor",
     "name": "笑う隣人",
-    "art": "human:grin",
+    "art": "images/enemies/grinning_neighbor.png",
     "hp": 26,
     "atk": 7,
     "def": 1,
@@ -108,7 +108,7 @@
   {
     "id": "stitched",
     "name": "縫い合わされた患者",
-    "art": "human:stitched",
+    "art": "images/enemies/stitched.png",
     "hp": 32,
     "atk": 7,
     "def": 2,
@@ -127,7 +127,7 @@
   {
     "id": "headless_carrier",
     "name": "首なし配達人",
-    "art": "human:headless:cap",
+    "art": "images/enemies/headless_carrier.png",
     "hp": 28,
     "atk": 8,
     "def": 2,
@@ -145,7 +145,7 @@
   {
     "id": "drowned",
     "name": "水底の使い",
-    "art": "fish",
+    "art": "images/enemies/drowned.png",
     "hp": 30,
     "atk": 8,
     "def": 2,
@@ -164,7 +164,7 @@
   {
     "id": "fridge_thing",
     "name": "冷蔵庫の中身",
-    "art": "meat",
+    "art": "images/enemies/fridge_thing.png",
     "hp": 34,
     "atk": 9,
     "def": 3,
@@ -177,7 +177,7 @@
   {
     "id": "dolls",
     "name": "並ぶ人形たち",
-    "art": "dolls",
+    "art": "images/enemies/dolls.png",
     "hp": 30,
     "atk": 6,
     "def": 1,
@@ -199,7 +199,7 @@
   {
     "id": "wet_child",
     "name": "濡れた子ども",
-    "art": "ghost:faceless",
+    "art": "images/enemies/wet_child.png",
     "hp": 22,
     "atk": 5,
     "def": 0,
@@ -213,7 +213,7 @@
   {
     "id": "tree_woman",
     "name": "樹の女",
-    "art": "tree",
+    "art": "images/enemies/tree_woman.png",
     "hp": 40,
     "atk": 8,
     "def": 2,
@@ -241,7 +241,7 @@
   {
     "id": "page_eater",
     "name": "頁喰い",
-    "art": "page",
+    "art": "images/enemies/page_eater.png",
     "hp": 36,
     "atk": 7,
     "def": 1,
@@ -263,7 +263,7 @@
   {
     "id": "choir_shadow",
     "name": "合唱する影",
-    "art": "ghost",
+    "art": "images/enemies/choir_shadow.png",
     "hp": 36,
     "atk": 7,
     "def": 2,
@@ -286,7 +286,7 @@
   {
     "id": "ward_patient",
     "name": "霊安室の主",
-    "art": "human:stitched:dark",
+    "art": "images/enemies/ward_patient.png",
     "hp": 46,
     "atk": 9,
     "def": 3,
@@ -313,7 +313,7 @@
   {
     "id": "hungry_god",
     "name": "飢えた御神体",
-    "art": "face",
+    "art": "images/enemies/hungry_god.png",
     "hp": 48,
     "atk": 9,
     "def": 3,
@@ -341,7 +341,7 @@
   {
     "id": "doll_master",
     "name": "人形屋の主人",
-    "art": "human:grin:dark",
+    "art": "images/enemies/doll_master.png",
     "hp": 50,
     "atk": 10,
     "def": 3,
@@ -362,7 +362,7 @@
   {
     "id": "gate_face",
     "name": "改札の顔",
-    "art": "face:bars",
+    "art": "images/enemies/gate_face.png",
     "hp": 52,
     "atk": 9,
     "def": 4,
@@ -384,7 +384,7 @@
   {
     "id": "room404",
     "name": "404号室の家族",
-    "art": "human:faceless:dark",
+    "art": "images/enemies/room404.png",
     "hp": 52,
     "atk": 9,
     "def": 3,
@@ -405,7 +405,7 @@
   {
     "id": "library_keeper",
     "name": "禁書の番人",
-    "art": "page",
+    "art": "images/enemies/library_keeper.png",
     "hp": 56,
     "atk": 10,
     "def": 3,
@@ -427,7 +427,7 @@
   {
     "id": "hanging_tree",
     "name": "首吊りの大樹",
-    "art": "tree:dark",
+    "art": "images/enemies/hanging_tree.png",
     "hp": 60,
     "atk": 11,
     "def": 4,
@@ -449,7 +449,7 @@
   {
     "id": "bell_keeper",
     "name": "鐘守り",
-    "art": "fish",
+    "art": "images/enemies/bell_keeper.png",
     "hp": 70,
     "atk": 12,
     "def": 4,
@@ -476,7 +476,7 @@
   {
     "id": "minasoko",
     "name": "ミナソコ様",
-    "art": "boss",
+    "art": "images/enemies/minasoko.png",
     "hp": 360,
     "atk": 16,
     "def": 4,
